@@ -180,7 +180,7 @@ export const racesCopy = {
   intro:
     'A general picture of the race meta, observed from WoWSims data. Some races pull ahead on shorter encounters and others on longer ones. A few races deal increased damage to certain mob types, so they generally perform better in encounters against those types. And as your gear improves, stat caps can come into play and change how much a race brings.',
   learnMore: 'Learn more about racials on Wowhead ↗',
-  tip: "Every race is within about 1% of the others, and some will be better in certain raids. Don't stress about choosing wrong. If you enjoy the vibes of one, play it.",
+  tip: "Every race is within about 1-2% of the others, and some will be better in certain raids. Don't stress about choosing wrong. If you enjoy the vibes of one, play it.",
   listTitle: 'Racial meta',
   listLabel: 'Races ranked by meta grade',
   sims: {

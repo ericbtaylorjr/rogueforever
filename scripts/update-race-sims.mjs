@@ -29,12 +29,13 @@ if (!src) {
  * talent link must match the row's `talents_string`. Add a line when a new preset shows up.
  */
 const PRESETS = {
-  'Asn Muti': { id: 'assassination_mutilate', name: 'Assassination Mutilate', build: 'assassination/mutilate' },
+  'Asn Muti': { id: 'assassination_mutilate', name: 'Assassination Mutilate', build: 'assassination/mutilate', also: ['00530311231251031-32030302020103-001'] },
   'Combat SS': { id: 'combat_sinister_strike', name: 'Combat Sinister Strike', build: 'combat/sinister-strike' },
   // `also`: talents the sims used that differ trivially from the build's link (the owner accepted them, Nov 16 2026).
   'Combat BS': { id: 'combat_backstab', name: 'Combat Backstab', build: 'combat/backstab', also: ['005203002-3203130202012321351-005'] },
   'Combat Venom': { id: 'combat_venom', name: 'Combat Venom', build: 'combat/venom' },
   'Subtlety Hemo': { id: 'subtlety_hemo', name: 'Subtlety Hemo', build: 'subtlety/hemo' },
+  'Hemo Seal Fate': { id: 'subtlety_hemo_seal_fate', name: 'Subtlety Hemo Seal Fate', build: 'subtlety/hemo-seal-fate' },
 };
 
 const isSkyborne = (name) => /Skyborne$/.test(name);

@@ -257,7 +257,7 @@ export const subtlety: Build[] = [
     talentNote:
       'A Subtlety bleed build: Garrote is kept up (Ghostly Strike makes the next one free of Stealth), Hemorrhage builds combo points, and Shank adds 2 more through Boot Knife. Rupture and Death Mark finish, with Slice and Dice up. Open from Stealth with Premeditation, Garrote, Shank and Death Mark.',
     keyTalents: [],
-    link: 'https://www.wowhead.com/forever/talent-calc/rogue/v200530301-320003-305230031321001151_t5',
+    link: 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd00530301-320003-005233031321001151_t5',
     stats: hemoStats,
     gear: preRaidGear({
       trinket: trinkets.handOfJustice,

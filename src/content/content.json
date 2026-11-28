@@ -753,6 +753,10 @@
   ],
   "changelog": [
     {
+      "date": "Nov 28th, 2026",
+      "text": "Updated the Pre-raid BiS performance table and the Race performance chart with fresh sims, run after several improvements and bug fixes to WoWSims. Numbers have shifted, so check the best build and race at each encounter length. The Subtlety Hemo talents now match the sim, and the Races note now says races are within about 1-2% of each other."
+    },
+    {
       "date": "Nov 27th, 2026",
       "text": "Updated the Consumables section. It now lists a smaller, curated set: Major Frenzy Potion, Thistle Tea, Flask of Natural Precision, Elixir of the Mongoose and Elixir of Greater Fortitude, plus the food, Engineering, stones, rank-specific poisons, Blasted Lands and Zandalar buffs, and protection potions worth carrying. Rumsey Rum Black Label, Bogling Root, Elixir of Greater Defense, Living Action Potion, Juju Flurry, Restorative Potion and Purification Potion are marked as sweaty. The tentative-list note is gone from Consumables and from Buffs & debuffs. Combat Sinister Strike and Combat Venom now list Persuader as their Pre-raid BiS main hand, with Teebu's Blazing Longsword moved to an alternative."
     },
