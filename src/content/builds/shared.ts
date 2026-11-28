@@ -169,6 +169,13 @@ const satyrsBow: GearAlternative = {
   source: 'Zevrim Thornhoof (Dire Maul)',
 };
 
+const deepJungleRifle: GearAlternative = {
+  itemId: 280020,
+  name: 'Deep Jungle Rifle',
+  quality: 'rare',
+  source: "Thunderhoof (The Shaper's Terrace)",
+};
+
 const quest = (text: string, id: number, slug: string) => ({ text, href: `https://www.wowhead.com/forever/quest=${id}/${slug}` });
 const undermineReals = {
   text: 'Tarnished Undermine Reals',
@@ -289,7 +296,7 @@ const preRaidShared: Record<string, GearItem> = {
   feet: { slot: 'Feet', itemId: 226831, name: 'Darkmantle Footpads', quality: 'epic', ...darkmantleSource, enchant: 'Minor Speed', enchantSpellId: 13889, alternatives: [shadowcraftBoots] },
   ring1: { slot: 'Ring 1', itemId: 19325, name: "Don Julio's Band", quality: 'epic', source: 'Alterac Valley exalted reputation', alternatives: [blackstoneRing, tarnishedElvenRing] },
   ring2: { slot: 'Ring 2', itemId: 272408, name: "Cutthroat's Signet", quality: 'rare', source: 'Tarnished Undermine Reals', sourceLinks: [{ text: 'Tarnished Undermine Reals', href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real', wowhead: { kind: 'currency', id: 3469 } }] },
-  ranged: { slot: 'Ranged', itemId: 2100, name: 'Precisely Calibrated Boomstick', quality: 'epic', source: 'BoE Drop', alternatives: [satyrsBow] },
+  ranged: { slot: 'Ranged', itemId: 2100, name: 'Precisely Calibrated Boomstick', quality: 'epic', source: 'BoE Drop', alternatives: [satyrsBow, deepJungleRifle] },
 };
 
 const stormshroudShoulders: GearAlternative = { itemId: 15058, name: 'Stormshroud Shoulders', quality: 'rare', source: 'Elemental Leatherworking (BoE)' };

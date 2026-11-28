@@ -439,6 +439,11 @@
     "icon": "inv_weapon_bow_03",
     "kind": "item"
   },
+  "item:280020": {
+    "id": 280020,
+    "icon": "inv_weapon_rifle_04",
+    "kind": "item"
+  },
   "item:22150": {
     "id": 22150,
     "icon": "inv_jewelry_amulet_05",
