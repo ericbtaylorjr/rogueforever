@@ -304,10 +304,9 @@ npm run audit:security                                # CSP, dependencies, patte
 
 **Holiday theme (`data-theme="christmas"`).** A dark pine-green theme with candy-cane red, snowfall,
 string lights, a Santa hat on the logo, holly after section titles and snowflakes instead of the hero's
-poison drips. It is an easter egg: never applied automatically, only chosen. The toggle cycles
+poison drips. It is the default for a visitor who hasn't chosen yet (28 Nov 2026 onwards); the toggle cycles
 dark → holiday → light → dark, and its icon is the destination, so in dark mode it is a snowflake that
-pulses frost three times (a 5 second cap, WCAG 2.2.2) and then rests with a faint glow. A light-mode
-visitor sees the moon, so they reach it by going dark first. Palette and decorations live in
+pulses frost three times (a 5 second cap, WCAG 2.2.2) and then rests with a faint glow. Palette and decorations live in
 `styles/index.css` (every text token is ≥4.5:1 on all three greens, checked with the maths in
 `lib/tone.ts`; `tone()` uses `CHRISTMAS_SURFACES`); the snow, lights, hat and flake are in
 `components/shell/Christmas.tsx`. The decorations are `aria-hidden` and `pointer-events: none`, reduced
@@ -315,12 +314,12 @@ motion removes the snow, and a round button bottom-right pauses the snow and lig
 To take it out, delete `Christmas.tsx`, the `christmas` block in `styles/index.css` and the `christmas`
 entries in `ThemeProvider.tsx`, `theme-init.js`, `lib/theme.ts` and `ThemeToggle.tsx`.
 
-Dark is the default; light is a papyrus "bounty letter"; there is also a holiday theme (below). Which one you get: a choice made
-with the sidebar toggle (`localStorage['rc:theme']`) → the device's `prefers-color-scheme`
-(followed live until the toggle is used) → dark. `src/theme-init.js` (inlined into `index.html` at build, allowed by its CSP hash) resolves this before
+The holiday theme is the default; dark and light are one toggle press away (light is a papyrus "bounty letter"). Which one you get: a choice made
+with the sidebar toggle (`localStorage['rc:theme']`, saved as `<theme>@<tag>` and kept for every later visit, so someone who switches away is never
+switched back) → the holiday theme. A saved choice only counts while its tag (`CHOICE_TAG` in `ThemeProvider.tsx` and the matching string in `theme-init.js`, currently `xmas26`) is the current one, so bumping the tag shows everyone the default once more without losing choices made afterwards. The device's `prefers-color-scheme` is no longer consulted. `src/theme-init.js` (inlined into `index.html` at build, allowed by its CSP hash) resolves this before
 first paint (no flash) and `src/state/ThemeProvider.tsx` owns it afterwards; both write
-`data-theme` on `<html>`. Note browsers report "light" for a device with *no* preference, so
-"unset" can't be told apart from "light" — that's a platform limit, not a bug.
+`data-theme` on `<html>`. To go back to following the device, restore the `prefers-color-scheme` lookup in both
+(see git history before this change).
 
 - **Tokens, not hex.** Every colour comes from a CSS variable defined twice in
   `styles/index.css` (`:root` = dark, `:root[data-theme="light"]` = light). Tints are

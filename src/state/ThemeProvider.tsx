@@ -22,38 +22,36 @@ interface ThemeState {
 }
 
 const STORE_KEY = 'rc:theme';
+/**
+ * A choice is saved as "<theme>@<tag>" and only honoured while its tag is this one. Bumping the tag makes
+ * every visitor see DEFAULT_THEME once more; their next toggle press saves a choice under the new tag.
+ * Keep it in sync with src/theme-init.js.
+ */
+const CHOICE_TAG = 'xmas26';
 const META_COLOR: Record<Theme, string> = { dark: '#0B0B0D', light: '#EBDEB6', christmas: '#0B1F15' };
-/** Dark → holiday → light → dark. The holiday theme is only ever chosen, never picked for you. */
+/** Dark → holiday → light → dark. */
 const NEXT: Record<Theme, Theme> = { dark: 'christmas', christmas: 'light', light: 'dark' };
-const LIGHT_QUERY = '(prefers-color-scheme: light)';
+/** What a first-time visitor gets. Any choice made with the toggle is stored and wins from then on. */
+const DEFAULT_THEME: Theme = 'christmas';
 
 const Ctx = createContext<ThemeState | null>(null);
 
 /** A choice made with the toggle, if any. Anything else in storage is ignored. */
 function readStored(): Theme | null {
   try {
-    const v = localStorage.getItem(STORE_KEY);
-    return v === 'light' || v === 'dark' || v === 'christmas' ? v : null;
+    const [v, tag] = (localStorage.getItem(STORE_KEY) ?? '').split('@');
+    return tag === CHOICE_TAG && (v === 'light' || v === 'dark' || v === 'christmas') ? v : null;
   } catch {
     return null;
   }
 }
 
-/** Device setting, defaulting to dark when it can't tell us. Mirrors src/theme-init.js. */
-function deviceTheme(): Theme {
-  try {
-    return window.matchMedia(LIGHT_QUERY).matches ? 'light' : 'dark';
-  } catch {
-    return 'dark';
-  }
-}
-
 function initialTheme(): Theme {
-  if (typeof document === 'undefined') return 'dark';
+  if (typeof document === 'undefined') return DEFAULT_THEME;
   // theme-init.js already resolved this before first paint; trust it so React can't disagree.
   const applied = document.documentElement.getAttribute('data-theme');
   if (applied === 'light' || applied === 'dark' || applied === 'christmas') return applied;
-  return readStored() ?? deviceTheme();
+  return readStored() ?? DEFAULT_THEME;
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -64,25 +62,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', META_COLOR[theme]);
   }, [theme]);
 
-  // With no explicit choice, keep following the device (e.g. OS switches at sunset).
-  useEffect(() => {
-    let mq: MediaQueryList;
-    try {
-      mq = window.matchMedia(LIGHT_QUERY);
-    } catch {
-      return;
-    }
-    const onChange = () => {
-      if (!readStored()) setTheme(mq.matches ? 'light' : 'dark');
-    };
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
   const toggleTheme = useCallback(() => {
     const next = NEXT[theme];
     try {
-      localStorage.setItem(STORE_KEY, next);
+      localStorage.setItem(STORE_KEY, `${next}@${CHOICE_TAG}`);
     } catch {
       /* a preference, not a requirement */
     }
