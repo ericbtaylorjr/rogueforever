@@ -19,9 +19,9 @@
     "icon": "inv_potion_32",
     "kind": "item"
   },
-  "Elixir of Greater Fortitude": {
-    "id": 250335,
-    "icon": "inv_potion_45",
+  "Elixir of the Phalanx": {
+    "id": 250329,
+    "icon": "trade_alchemy_dpotion_a25",
     "kind": "item"
   },
   "Swiftstrike Steak": {
@@ -84,9 +84,9 @@
     "icon": "inv_misc_monsterscales_11",
     "kind": "item"
   },
-  "Bogling Root": {
-    "id": 5206,
-    "icon": "inv_misc_herb_07",
+  "Elixir of Minor Force": {
+    "id": 247755,
+    "icon": "inv_potion_77",
     "kind": "item"
   },
   "Mind-numbing Poison III": {
@@ -102,11 +102,6 @@
   "Crippling Poison II": {
     "id": 3776,
     "icon": "ability_poisonsting",
-    "kind": "item"
-  },
-  "Elixir of Greater Defense": {
-    "id": 13445,
-    "icon": "inv_potion_66",
     "kind": "item"
   },
   "Flash Powder": {
