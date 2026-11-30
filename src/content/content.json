@@ -279,6 +279,12 @@
       "note": "Blind reagent. Keep a stack, nothing more."
     },
     {
+      "n": "Oil of Immolation",
+      "s": true,
+      "k": "Misc",
+      "note": "Deals 50 fire damage every 3 seconds to enemies within 5 yards for 15 seconds. Extra AoE damage on big pulls."
+    },
+    {
       "n": "Living Action Potion",
       "s": true,
       "k": "Potion",
@@ -324,12 +330,6 @@
       "n": "Juju Ember",
       "k": "Zandalar",
       "note": "Fire resistance. Pairs with a Greater Fire Protection Potion."
-    },
-    {
-      "n": "Restorative Potion",
-      "s": true,
-      "k": "Potion",
-      "note": "Removes a magic, curse, poison or disease effect from you every 5 seconds for 30 seconds. Saves healer globals."
     },
     {
       "n": "Purification Potion",
@@ -748,7 +748,7 @@
   "changelog": [
     {
       "date": "Nov 29th, 2026",
-      "text": "Optimized the Consumables recommendations. Bogling Root is replaced by Elixir of Minor Force (sweaty), and Elixir of Greater Fortitude and Elixir of Greater Defense are replaced by Elixir of the Phalanx, which gives both health and armor in a single elixir."
+      "text": "Optimized the Consumables recommendations. Oil of Immolation is added (sweaty), Restorative Potion is removed, Bogling Root is replaced by Elixir of Minor Force (sweaty), and Elixir of Greater Fortitude and Elixir of Greater Defense are replaced by Elixir of the Phalanx, which gives both health and armor in a single elixir."
     },
     {
       "date": "Nov 28th, 2026",

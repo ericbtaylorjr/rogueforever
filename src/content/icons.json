@@ -109,6 +109,11 @@
     "icon": "inv_misc_powder_purple",
     "kind": "item"
   },
+  "Oil of Immolation": {
+    "id": 8956,
+    "icon": "inv_potion_11",
+    "kind": "item"
+  },
   "Living Action Potion": {
     "id": 20008,
     "icon": "inv_potion_07",
@@ -152,11 +157,6 @@
   "Juju Ember": {
     "id": 12455,
     "icon": "inv_misc_monsterscales_15",
-    "kind": "item"
-  },
-  "Restorative Potion": {
-    "id": 9030,
-    "icon": "inv_potion_01",
     "kind": "item"
   },
   "Purification Potion": {
