@@ -29,6 +29,11 @@
     "icon": "inv_misc_food_49",
     "kind": "item"
   },
+  "Flank au Poivre": {
+    "id": 250069,
+    "icon": "inv_misc_food_meat_cooked_06",
+    "kind": "item"
+  },
   "Dragonbreath Chili": {
     "id": 12217,
     "icon": "inv_drink_17",

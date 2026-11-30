@@ -197,6 +197,11 @@
       "note": "Well Fed: +20 Agility for 15 minutes, and 5% more experience from kills. Level 45 food."
     },
     {
+      "n": "Flank au Poivre",
+      "k": "Food",
+      "note": "Well Fed: +20 Agility for 15 minutes, and 5% more experience from kills."
+    },
+    {
       "n": "Dragonbreath Chili",
       "k": "Food",
       "note": "Proc fire damage on melee hits. Not worth a bag slot unless you are chasing the last fraction of a percent."
@@ -748,7 +753,7 @@
   "changelog": [
     {
       "date": "Nov 29th, 2026",
-      "text": "Optimized the Consumables recommendations. Oil of Immolation is added (sweaty), Restorative Potion is removed, Bogling Root is replaced by Elixir of Minor Force (sweaty), and Elixir of Greater Fortitude and Elixir of Greater Defense are replaced by Elixir of the Phalanx, which gives both health and armor in a single elixir."
+      "text": "Optimized the Consumables recommendations. Oil of Immolation is added (sweaty), Flank au Poivre is added, Restorative Potion is removed, Bogling Root is replaced by Elixir of Minor Force (sweaty), and Elixir of Greater Fortitude and Elixir of Greater Defense are replaced by Elixir of the Phalanx, which gives both health and armor in a single elixir."
     },
     {
       "date": "Nov 28th, 2026",
