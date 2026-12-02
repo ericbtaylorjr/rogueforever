@@ -16,13 +16,6 @@ export const hero = {
   eyebrow: 'A Rogue guide for World of Warcraft: Forever',
   titleTop: 'Rogue',
   titleBottom: 'Handbook',
-  disclaimer: {
-    label: 'Heads up:',
-    before:
-      "everything here is based on the level 30 beta. I'll update leveling and endgame as the full game opens up. If something's off, let us know in the ",
-    link: 'Rogue Classic Discord',
-    after: '.',
-  },
   lede: 'The Rogue Handbook is a single, curated page with everything you need to play a Rogue well in WoW Forever: talents, gear, rotation, poisons, consumables and raids. No digging through threads, spreadsheets and old forum posts, just what actually matters, kept current as the game changes.',
   support: {
     before: 'Most of it is sourced from the ',

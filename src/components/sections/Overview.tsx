@@ -4,7 +4,6 @@ import { links, wowsimsLink } from '../../content/links';
 import { useHandbook } from '../../state/HandbookProvider';
 import { useTheme } from '../../state/ThemeProvider';
 import { Flake } from '../shell/Christmas';
-import { Callout } from '../ui/Callout';
 import { LinkedText } from '../ui/LinkedText';
 import { StarIcon } from '../ui/StarIcon';
 import { XIcon, YouTubeIcon } from '../ui/SocialIcons';
@@ -131,21 +130,6 @@ export function Overview() {
           {hero.titleBottom}
         </span>
       </h1>
-
-      <div className="relative mt-[16px] max-w-[62ch]">
-        <Callout tone="accent" label={hero.disclaimer.label}>
-          {hero.disclaimer.before}
-          <a
-            href={links.discord}
-            target="_blank"
-            rel="noreferrer"
-            className="text-accent underline underline-offset-2"
-          >
-            {hero.disclaimer.link}
-          </a>
-          {hero.disclaimer.after}
-        </Callout>
-      </div>
 
       {theme === 'christmas' ? <SnowDrip /> : <PoisonDrip />}
 
