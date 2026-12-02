@@ -192,6 +192,12 @@
       "note": "+400 health and +500 armor for 30 minutes. Cheap insurance against one mistake."
     },
     {
+      "n": "Greater Arcane Elixir",
+      "s": true,
+      "k": "Elixir",
+      "note": "Increases spell damage by up to 35 for 1 hour. Only for chasing the last fraction of a percent."
+    },
+    {
       "n": "Swiftstrike Steak",
       "k": "Food",
       "note": "Well Fed: +20 Agility for 15 minutes, and 5% more experience from kills. Level 45 food."
@@ -216,6 +222,11 @@
       "n": "Goblin Sapper Charge",
       "k": "Engineering",
       "note": "450 to 750 Fire damage to everything nearby, and 375 to 625 to you. 5 minute cooldown. Requires Engineering (205)."
+    },
+    {
+      "n": "SAF-T Clever Dynamite",
+      "k": "Engineering",
+      "note": "340 to 460 Fire damage in a 5 yard radius. 1 minute cooldown, so it can be used on every pull."
     },
     {
       "n": "Dense Sharpening Stone",
@@ -752,8 +763,12 @@
   ],
   "changelog": [
     {
+      "date": "Dec 2nd, 2026",
+      "text": "Adjusted the Assassination Mutilate Pre-raid BiS. The chest is now Stormshroud Armor, with Darkmantle Tunic moved to an alternative, and the legs are Darkmantle Pants instead of Stormshroud Pants, as the acquisition source is still unknown. Also repopulated the Pre-raid BiS performance chart and the Race performance chart with fresh sims, to reflect the recent hotfixes and WoWSims improvements."
+    },
+    {
       "date": "Nov 29th, 2026",
-      "text": "Optimized the Consumables recommendations. Oil of Immolation is added (sweaty), Flank au Poivre is added, Restorative Potion is removed, Bogling Root is replaced by Elixir of Minor Force (sweaty), and Elixir of Greater Fortitude and Elixir of Greater Defense are replaced by Elixir of the Phalanx, which gives both health and armor in a single elixir."
+      "text": "Optimized the Consumables recommendations. Oil of Immolation is added (sweaty), Flank au Poivre, SAF-T Clever Dynamite and Greater Arcane Elixir (sweaty) are added, Restorative Potion is removed, Bogling Root is replaced by Elixir of Minor Force (sweaty), and Elixir of Greater Fortitude and Elixir of Greater Defense are replaced by Elixir of the Phalanx, which gives both health and armor in a single elixir."
     },
     {
       "date": "Nov 28th, 2026",

@@ -289,7 +289,7 @@ const preRaidShared: Record<string, GearItem> = {
   neck: { slot: 'Neck', itemId: 15411, name: 'Mark of Fordring', quality: 'rare', source: 'Quest: In Dreams', sourceLinks: [{ text: 'In Dreams', href: 'https://www.wowhead.com/forever/quest=5944' }], alternatives: [beadsOfOgreMight], enchant: '+5 Agility', enchantSpellId: 13365 },
   shoulders: { slot: 'Shoulders', itemId: 15058, name: 'Stormshroud Shoulders', quality: 'rare', source: 'Elemental Leatherworking (BoE)', alternatives: [theramorePauldrons, darkspearPauldrons] },
   back: { slot: 'Back', itemId: 272414, name: "Howler's Furs", quality: 'rare', source: 'Tarnished Undermine Reals', sourceLinks: [{ text: 'Tarnished Undermine Reals', href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real', wowhead: { kind: 'currency', id: 3469 } }], enchant: '+5 Agility', enchantSpellId: 1219587, alternatives: [capeOfTheBlackBaron] },
-  chest: { slot: 'Chest', itemId: 226825, name: 'Darkmantle Tunic', quality: 'epic', ...darkmantleSource, enchant: 'Greater Stats', enchantSpellId: 19988, alternatives: [shadowcraftTunic] },
+  chest: { slot: 'Chest', itemId: 15056, name: 'Stormshroud Armor', quality: 'rare', source: 'Elemental Leatherworking (BoE)', enchant: 'Greater Stats', enchantSpellId: 19988, alternatives: [{ itemId: 226825, name: 'Darkmantle Tunic', quality: 'epic', ...darkmantleSource }, shadowcraftTunic] },
   wrists: { slot: 'Wrists', itemId: 226830, name: 'Darkmantle Bracers', quality: 'rare', ...darkmantleSource, enchant: '+9 Agility', enchantSpellId: 1248599, alternatives: [shadowcraftBracers] },
   hands: { slot: 'Hands', itemId: 21278, name: 'Stormshroud Gloves', quality: 'rare', source: 'Elemental Leatherworking (BoE)', enchant: '+10 Agility', enchantSpellId: 20012, alternatives: [devilsaurGauntlets] },
   waist: { slot: 'Waist', itemId: 272395, name: "Assassin's Waistguard", quality: 'epic', source: 'Tarnished Undermine Reals', sourceLinks: [{ text: 'Tarnished Undermine Reals', href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real', wowhead: { kind: 'currency', id: 3469 } }], alternatives: [mightOfTheTimbermaw, defilersLeatherGirdle, highlandersLeatherGirdle, darkmantleBelt] },
@@ -311,7 +311,7 @@ const devilsaurSlots = {
   legs: { slot: 'Legs', itemId: 15062, name: 'Devilsaur Leggings', quality: 'rare', source: 'Leatherworking', enchant: '+8 Agility', enchantSpellId: 15401, alternatives: [stormshroudPantsAlt] },
 } as const satisfies Record<string, GearItem>;
 
-const stormshroudPants: Piece = { itemId: 15057, name: 'Stormshroud Pants', quality: 'rare', source: 'Elemental Leatherworking (BoE)' };
+const darkmantlePants: Piece = { itemId: 226827, name: 'Darkmantle Pants', quality: 'rare', ...darkmantleSource };
 /** The leg enchants the builds use (none is also an option). */
 const legEnchant = {
   none: {},
@@ -387,7 +387,7 @@ export const preRaidGear = (b: PreRaid): Record<GearSetId, GearItem[]> => {
   return {
     prebis: [
       p.head, p.neck, d ? d.shoulders : p.shoulders, p.back, d ? d.chest : p.chest, p.wrists, d ? d.hands : p.hands, p.waist,
-      d ? d.legs : { slot: 'Legs', ...stormshroudPants, ...legEnchant[b.legs], alternatives: [devilsaurLeggings] },
+      d ? d.legs : { slot: 'Legs', ...darkmantlePants, ...legEnchant[b.legs], alternatives: [devilsaurLeggings] },
       p.feet, p.ring1, p.ring2,
       { slot: 'Trinket 1', ...trinkets.heartOfWyrmthalak },
       { slot: 'Trinket 2', ...b.trinket, alternatives: trinketAlternatives.filter((a) => a.itemId !== b.trinket.itemId) },

@@ -24,6 +24,11 @@
     "icon": "trade_alchemy_dpotion_a25",
     "kind": "item"
   },
+  "Greater Arcane Elixir": {
+    "id": 13454,
+    "icon": "inv_potion_109",
+    "kind": "item"
+  },
   "Swiftstrike Steak": {
     "id": 250072,
     "icon": "inv_misc_food_49",
@@ -47,6 +52,11 @@
   "Goblin Sapper Charge": {
     "id": 10646,
     "icon": "spell_fire_selfdestruct",
+    "kind": "item"
+  },
+  "SAF-T Clever Dynamite": {
+    "id": 260814,
+    "icon": "inv_misc_bomb_06",
     "kind": "item"
   },
   "Dense Sharpening Stone": {
@@ -579,6 +589,11 @@
     "icon": "inv_misc_cape_10",
     "kind": "item"
   },
+  "item:15056": {
+    "id": 15056,
+    "icon": "inv_chest_leather_08",
+    "kind": "item"
+  },
   "item:226825": {
     "id": 226825,
     "icon": "inv_chest_leather_07",
@@ -632,6 +647,11 @@
   "item:252483": {
     "id": 252483,
     "icon": "inv_chest_leather_08",
+    "kind": "item"
+  },
+  "item:226827": {
+    "id": 226827,
+    "icon": "inv_pants_02",
     "kind": "item"
   },
   "item:22321": {
@@ -1337,11 +1357,6 @@
   "item:11686": {
     "id": 11686,
     "icon": "inv_belt_12",
-    "kind": "item"
-  },
-  "item:15056": {
-    "id": 15056,
-    "icon": "inv_chest_leather_08",
     "kind": "item"
   },
   "item:15065": {
