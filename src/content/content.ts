@@ -54,5 +54,8 @@ export const guideCats = ['All', ...new Set(guide.map((c) => c.cat))];
 export const guideCatCount = (cat: string) =>
   cat === 'All' ? guide.length : guide.filter((c) => c.cat === cat).length;
 
+/** Sweaty entries only show with sweaty tips on; casual stand-ins only with them off. */
+export const consumableVisible = (c: { s?: boolean; c?: boolean }, sweaty: boolean) => (sweaty ? !c.c : !c.s);
+
 export const consumableCatCount = (cat: string, sweaty: boolean) =>
-  consumables.filter((c) => (cat === 'All' || c.k === cat) && (sweaty || !c.s)).length;
+  consumables.filter((c) => (cat === 'All' || c.k === cat) && consumableVisible(c, sweaty)).length;

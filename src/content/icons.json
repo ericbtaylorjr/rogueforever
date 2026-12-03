@@ -19,6 +19,11 @@
     "icon": "inv_potion_32",
     "kind": "item"
   },
+  "Elixir of Greater Strength": {
+    "id": 9206,
+    "icon": "inv_potion_59",
+    "kind": "item"
+  },
   "Elixir of the Phalanx": {
     "id": 250329,
     "icon": "trade_alchemy_dpotion_a25",
@@ -127,6 +132,11 @@
   "Flash Powder": {
     "id": 5140,
     "icon": "inv_misc_powder_purple",
+    "kind": "item"
+  },
+  "Winterfall Firewater": {
+    "id": 12820,
+    "icon": "inv_potion_92",
     "kind": "item"
   },
   "Oil of Immolation": {

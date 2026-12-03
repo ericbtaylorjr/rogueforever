@@ -146,6 +146,8 @@ export interface Consumable {
   note: string;
   /** sweaty-only */
   s?: boolean;
+  /** casual-only: a simpler stand-in listed only while sweaty tips are off */
+  c?: boolean;
 }
 
 export interface BuffGroup {

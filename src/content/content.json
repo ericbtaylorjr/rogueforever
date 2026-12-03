@@ -187,6 +187,12 @@
       "note": "+25 Agility and +2% crit for 30 minutes. The default battle elixir for a raiding Rogue."
     },
     {
+      "n": "Elixir of Greater Strength",
+      "c": true,
+      "k": "Elixir",
+      "note": "Increases your Strength by 25 for 1 hour. An easy-to-get stand-in when you skip the sweaty consumables."
+    },
+    {
       "n": "Elixir of the Phalanx",
       "k": "Elixir",
       "note": "+400 health and +500 armor for 30 minutes. Cheap insurance against one mistake."
@@ -306,6 +312,12 @@
       "note": "Blind reagent. Keep a stack, nothing more."
     },
     {
+      "n": "Winterfall Firewater",
+      "c": true,
+      "k": "Misc",
+      "note": "Increases your melee attack power by 35 and your size for 20 minutes. An easy-to-get stand-in when you skip the sweaty consumables."
+    },
+    {
       "n": "Oil of Immolation",
       "s": true,
       "k": "Misc",
@@ -319,6 +331,7 @@
     },
     {
       "n": "Limited Invulnerability Potion",
+      "s": true,
       "k": "Potion",
       "note": "Physical immunity for a few seconds. A real panic button."
     },
@@ -781,12 +794,16 @@
   ],
   "changelog": [
     {
+      "date": "Dec 3rd, 2026",
+      "text": "Consumables are now conditional on the Sweaty toggle. With sweaty tips on, you see the full list, including the sweaty recommendations. With them off, the sweaty consumables are hidden and casual recommendations are listed in their place, starting with Elixir of Greater Strength and Winterfall Firewater. Limited Invulnerability Potion is now marked as sweaty."
+    },
+    {
       "date": "Dec 2nd, 2026",
       "text": "Adjusted the Assassination Mutilate Pre-raid BiS. The chest is now Stormshroud Armor, with Darkmantle Tunic moved to an alternative, and the legs are Darkmantle Pants instead of Stormshroud Pants, as the acquisition source is still unknown. Also repopulated the Pre-raid BiS performance chart and the Race performance chart with fresh sims, to reflect the recent hotfixes and WoWSims improvements."
     },
     {
       "date": "Nov 29th, 2026",
-      "text": "Optimized the Consumables recommendations. Oil of Immolation is added (sweaty), Flank au Poivre, SAF-T Clever Dynamite, Greater Arcane Elixir (sweaty) and Elixir of Fire Power (sweaty) are added, Restorative Potion is removed, Bogling Root is replaced by Elixir of Minor Force (sweaty), and Elixir of Greater Fortitude and Elixir of Greater Defense are replaced by Elixir of the Phalanx, which gives both health and armor in a single elixir. Dragonbreath Chili, Goblin Sapper Charge, SAF-T Clever Dynamite, Juju Ember, Juju Might and Juju Power are now marked as sweaty."
+      "text": "Optimized the Consumables recommendations. Oil of Immolation is added (sweaty), Flank au Poivre, SAF-T Clever Dynamite, Greater Arcane Elixir (sweaty) and Elixir of Fire Power (sweaty) are added, Restorative Potion is removed, Bogling Root is replaced by Elixir of Minor Force (sweaty), and Elixir of Greater Fortitude and Elixir of Greater Defense are replaced by Elixir of the Phalanx, which gives both health and armor in a single elixir. Dragonbreath Chili, Goblin Sapper Charge, SAF-T Clever Dynamite, Juju Ember, Juju Might, Juju Power and Limited Invulnerability Potion are now marked as sweaty."
     },
     {
       "date": "Nov 28th, 2026",

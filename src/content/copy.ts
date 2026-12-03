@@ -350,7 +350,7 @@ export const consumablesCopy = {
     icon: 'Droplet',
     before: ' represents the ',
     strong: 'sweaty',
-    after: ' consumables, which most players can skip, as they may be too expensive or difficult to acquire to justify the effort for.',
+    after: ' consumables, which most players can skip, as they may be too expensive or difficult to acquire to justify the effort for. With sweaty tips off, a few simpler, easier-to-get alternatives are listed instead.',
   },
 } as const;
 

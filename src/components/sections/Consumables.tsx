@@ -1,4 +1,4 @@
-import { consumableCatCount, consumableCats, consumables } from '../../content/content';
+import { consumableCatCount, consumableCats, consumables, consumableVisible } from '../../content/content';
 import { consumablesCopy as copy } from '../../content/copy';
 import { useHandbook } from '../../state/HandbookProvider';
 import { Droplet } from '../ui/Droplet';
@@ -12,7 +12,7 @@ export function Consumables() {
   const { bind } = useTooltip();
 
   const shown = consumables.filter(
-    (c) => (consumeFilter === 'All' || c.k === consumeFilter) && (sweaty || !c.s),
+    (c) => (consumeFilter === 'All' || c.k === consumeFilter) && consumableVisible(c, sweaty),
   );
 
   return (
