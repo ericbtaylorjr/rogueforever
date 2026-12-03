@@ -198,6 +198,12 @@
       "note": "Increases spell damage by up to 35 for 1 hour. Only for chasing the last fraction of a percent."
     },
     {
+      "n": "Elixir of Fire Power",
+      "s": true,
+      "k": "Elixir",
+      "note": "Increases spell fire damage by up to 10 for 30 minutes. Only for chasing the last fraction of a percent."
+    },
+    {
       "n": "Swiftstrike Steak",
       "k": "Food",
       "note": "Well Fed: +20 Agility for 15 minutes, and 5% more experience from kills. Level 45 food."
@@ -209,6 +215,7 @@
     },
     {
       "n": "Dragonbreath Chili",
+      "s": true,
       "k": "Food",
       "note": "Eat for the buff AFTER your normal stat food."
     },
@@ -220,11 +227,13 @@
     },
     {
       "n": "Goblin Sapper Charge",
+      "s": true,
       "k": "Engineering",
       "note": "450 to 750 Fire damage to everything nearby, and 375 to 625 to you. 5 minute cooldown. Requires Engineering (205)."
     },
     {
       "n": "SAF-T Clever Dynamite",
+      "s": true,
       "k": "Engineering",
       "note": "340 to 460 Fire damage in a 5 yard radius. 1 minute cooldown, so it can be used on every pull."
     },
@@ -260,11 +269,13 @@
     },
     {
       "n": "Juju Might",
+      "s": true,
       "k": "Zandalar",
       "note": "Attack power. Stacks with your elixirs, which is the whole reason to farm it."
     },
     {
       "n": "Juju Power",
+      "s": true,
       "k": "Zandalar",
       "note": "Strength. Same deal — extra stat outside the elixir slots."
     },
@@ -344,6 +355,7 @@
     },
     {
       "n": "Juju Ember",
+      "s": true,
       "k": "Zandalar",
       "note": "Fire resistance. Pairs with a Greater Fire Protection Potion."
     },
@@ -774,7 +786,7 @@
     },
     {
       "date": "Nov 29th, 2026",
-      "text": "Optimized the Consumables recommendations. Oil of Immolation is added (sweaty), Flank au Poivre, SAF-T Clever Dynamite and Greater Arcane Elixir (sweaty) are added, Restorative Potion is removed, Bogling Root is replaced by Elixir of Minor Force (sweaty), and Elixir of Greater Fortitude and Elixir of Greater Defense are replaced by Elixir of the Phalanx, which gives both health and armor in a single elixir."
+      "text": "Optimized the Consumables recommendations. Oil of Immolation is added (sweaty), Flank au Poivre, SAF-T Clever Dynamite, Greater Arcane Elixir (sweaty) and Elixir of Fire Power (sweaty) are added, Restorative Potion is removed, Bogling Root is replaced by Elixir of Minor Force (sweaty), and Elixir of Greater Fortitude and Elixir of Greater Defense are replaced by Elixir of the Phalanx, which gives both health and armor in a single elixir. Dragonbreath Chili, Goblin Sapper Charge, SAF-T Clever Dynamite, Juju Ember, Juju Might and Juju Power are now marked as sweaty."
     },
     {
       "date": "Nov 28th, 2026",

@@ -29,6 +29,11 @@
     "icon": "inv_potion_109",
     "kind": "item"
   },
+  "Elixir of Fire Power": {
+    "id": 6373,
+    "icon": "inv_potion_55",
+    "kind": "item"
+  },
   "Swiftstrike Steak": {
     "id": 250072,
     "icon": "inv_misc_food_49",
