@@ -9,6 +9,7 @@ import { useTheme } from '../../state/ThemeProvider';
 import { GameIcon } from '../ui/GameIcon';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Tip } from '../ui/Tip';
+import { WowheadText } from '../ui/WowheadText';
 import { useTooltip } from '../ui/Tooltip';
 
 /** A chevron in a ring, centred on the row; it turns over when the panel opens. */
@@ -79,15 +80,13 @@ function EncounterCard({
 }) {
   return (
     <section className="panel-inner p-[15px]" aria-label={title}>
-      <h6 className="flex items-center gap-[8px] text-[12.5px] font-semibold text-ink">
-        <span
-          aria-hidden="true"
-          className="size-[6px] shrink-0 rounded-full"
-          style={{ background: hue }}
-        />
+      <h6
+        className="border-b-2 pb-[7px] text-[11.5px] font-bold uppercase tracking-[0.12em] text-ink"
+        style={{ borderColor: hue }}
+      >
         {title}
       </h6>
-      <div className="mt-[10px]">
+      <div className="mt-[12px]">
         {empty ? (
           <p className="text-[12.5px] italic leading-[1.55] text-faint">{copy.soon}</p>
         ) : (
@@ -111,25 +110,43 @@ function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
             className="mt-[6px] size-[4px] shrink-0 rounded-full"
             style={{ background: hue }}
           />
-          {l}
+          <span>
+            <WowheadText text={l} />
+          </span>
         </li>
       ))}
     </ul>
   );
   return (
     <div className="flex flex-col gap-[12px]">
+      <dl className="grid gap-[12px] [grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))]">
+        {(
+          [
+            [copy.mobType, e.mobType],
+            [copy.biome, e.biome],
+          ] as const
+        ).map(([label, value]) => (
+          <div key={label} className="panel-inner flex items-baseline justify-between gap-[10px] px-[15px] py-[11px]">
+            <dt className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-faint">{label}</dt>
+            <dd className={`text-[13px] font-semibold ${value ? 'text-ink' : 'italic text-faint'}`}>
+              {value ?? copy.unknown}
+            </dd>
+          </div>
+        ))}
+      </dl>
       <div className="grid gap-[12px] [grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))]">
         <EncounterCard title={copy.strategy} hue={hue} empty={e.strategy.length === 0}>
-          <div className="flex flex-col gap-[8px]">
-            {e.strategy.map((p) => (
-              <p key={p} className="text-[12.5px] leading-[1.6] text-prose">
-                {p}
-              </p>
+          <div className="flex flex-col">
+            {e.strategy.map((ph) => (
+              <div
+                key={ph.heading}
+                className="flex flex-col gap-[8px] border-t border-line pt-[14px] mt-[14px] first:mt-0 first:border-0 first:pt-0"
+              >
+                <h5 className="text-[12.5px] font-semibold text-ink">{ph.heading}</h5>
+                {bullets(ph.lines)}
+              </div>
             ))}
           </div>
-        </EncounterCard>
-        <EncounterCard title={copy.tips} hue={hue} empty={e.tips.length === 0}>
-          {bullets(e.tips)}
         </EncounterCard>
         <EncounterCard title={copy.drops} hue={hue} empty={e.drops.length === 0}>
           <ul className="flex flex-col gap-[10px]">

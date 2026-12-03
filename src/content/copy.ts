@@ -384,15 +384,18 @@ export const exposeArmor = {
 
 export const raidsCopy = {
   intro:
-    "The three raids that unlock December 9th, 2026. Each lists its encounters. Open one for a quick strategy, Rogue tips, notable drops and gear to consider as they're added; sections that aren't written yet say so.",
+    "The three raids that unlock December 9th, 2026. Each lists its encounters. Open one for a quick Rogue strategy, notable drops and gear to consider as they're added; sections that aren't written yet say so.",
   /** Rendered with <Tip>, which adds the "Tip:" label. */
   tip: "Each raid's encounters will be filled in after the raid is released, once the guidance has been tested and verified.",
   encounters: 'Encounters',
-  strategy: 'Strategy',
-  tips: 'Rogue tips',
+  strategy: 'Rogue Strategy',
   drops: 'Notable drops',
   gear: 'Gear to consider',
   soon: 'Coming soon.',
+  mobType: 'Mob type',
+  biome: 'Biome type',
+  /** Shown until an encounter's mob or biome type is confirmed. */
+  unknown: 'TBD',
 } as const;
 
 export const pvpCopy = {

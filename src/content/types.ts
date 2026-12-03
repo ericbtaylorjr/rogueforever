@@ -168,13 +168,21 @@ export interface EncounterItem {
   note?: string;
 }
 
+/** One phase of a fight's strategy: a sub-heading (with the health % where it matters) and short bullets. */
+export interface StrategyPhase {
+  heading: string;
+  lines: string[];
+}
+
 /** One boss fight. Empty sections render a "coming soon" line, so an encounter can be filled in piece by piece. */
 export interface Encounter {
   name: string;
-  /** A quick strategy: one short paragraph per entry. */
-  strategy: string[];
-  /** Rogue tips for better performance on this fight. */
-  tips: string[];
+  /** Creature type (Beast, Dragonkin...). Forever's conditional affixes key off it. Shown as "TBD" until set. */
+  mobType?: string;
+  /** Biome type (Grassland...). Same: conditional affixes key off it. Shown as "TBD" until set. */
+  biome?: string;
+  /** A quick strategy, one entry per phase: a sub-heading and brief bullets, with the Rogue-specific tips folded in. */
+  strategy: StrategyPhase[];
   /** Notable drops from this encounter. */
   drops: EncounterItem[];
   /** Gear worth considering for this fight (resistance, immunity, utility). */

@@ -504,91 +504,78 @@
         {
           "name": "Bandalar",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Ancient of Decay",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Time-Lost Battalion",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Sylvestris Dusksong",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Old Gloomlurker",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Gharalis the Abyssal",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Kathris the Haunted",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Anara Chillwind",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Elder Minderel",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Tracker Stillwind",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Council of Thorns",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Nythus the Dreambound",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "The Wild King",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         }
@@ -605,56 +592,48 @@
         {
           "name": "Chillhowl",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Elder Tangleclaw",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Khalith the Dreadspinner",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Well of Sorrow",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Amethrax",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Del'lynar Songwood",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Ravus and Darlissa",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         },
         {
           "name": "Sonya Darkhallow",
           "strategy": [],
-          "tips": [],
           "drops": [],
           "gear": []
         }
@@ -692,8 +671,35 @@
       "encounters": [
         {
           "name": "Onyxia",
-          "strategy": [],
-          "tips": [],
+          "mobType": "Dragonkin",
+          "strategy": [
+            {
+              "heading": "Starting ground phase (100%)",
+              "lines": [
+                "Stay away from the head and tail. Let the tank secure threat before you engage.",
+                "Burn cooldowns on engage for full uptime, and so they are back for phase 3."
+              ]
+            },
+            {
+              "heading": "Air phase (65%)",
+              "lines": [
+                "Follow the boss to keep your uptime while it is in the air.",
+                "Stay away from the tank, so you don't wipe their threat if Fireball targets you.",
+                "If the raid lead asks you to kill adds, go for it.",
+                "Save Sprint for Breath: run to the sides immediately, then get back on the boss."
+              ]
+            },
+            {
+              "heading": "Final ground phase (40%)",
+              "lines": [
+                "When the boss lands it casts Bellowing Roar. Use Vanish just before it ends.",
+                "Vanish drops any threat you have, but timed properly you also won't get feared.",
+                "If done properly, start burning the boss immediately.",
+                "Stay on the side of the boss and reposition after fears.",
+                "Kill adds if the raid lead asks you to, otherwise kill the boss."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         }
