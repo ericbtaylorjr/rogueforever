@@ -696,6 +696,7 @@
       "encounters": [
         {
           "name": "Onyxia",
+          "tip": "This strategy reflects the Classic encounter. It will be refined to the Forever version once it's live and we have the data.",
           "mobType": "Dragonkin",
           "strategy": [
             {

@@ -183,6 +183,8 @@ export interface Encounter {
   mobType?: string;
   /** Biome type (Grassland...). Same: conditional affixes key off it. Shown as "TBD" until set. */
   biome?: string;
+  /** A tip shown at the top of the encounter, e.g. a caveat about how current the strategy is. */
+  tip?: string;
   /** A quick strategy, one entry per phase: a sub-heading and brief bullets, with the Rogue-specific tips folded in. */
   strategy: StrategyPhase[];
   /** Notable drops from this encounter. */

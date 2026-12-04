@@ -119,6 +119,7 @@ function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
   );
   return (
     <div className="flex flex-col gap-[12px]">
+      {e.tip && <Tip>{e.tip}</Tip>}
       <dl className="grid gap-[12px] [grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))]">
         {(
           [
