@@ -330,6 +330,10 @@ function EndgameMeta({ sims }: { sims: boolean }) {
         builds={rankedBuilds}
       />
 
+      <div className="mt-[14px]">
+        <Tip>{specBoard.endgameTip}</Tip>
+      </div>
+
       <GearSims />
 
       {sims && (

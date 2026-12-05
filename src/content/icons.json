@@ -194,6 +194,11 @@
     "icon": "inv_potion_31",
     "kind": "item"
   },
+  "Dragonfire Potion": {
+    "id": 250953,
+    "icon": "inv_potion_33",
+    "kind": "item"
+  },
   "Instant Poison": {
     "id": 8928,
     "icon": "ability_poisons",
@@ -819,24 +824,9 @@
     "icon": "inv_sword_43",
     "kind": "item"
   },
-  "item:12939": {
-    "id": 12939,
-    "icon": "inv_sword_40",
-    "kind": "item"
-  },
-  "item:12783": {
-    "id": 12783,
-    "icon": "inv_sword_17",
-    "kind": "item"
-  },
   "item:14555": {
     "id": 14555,
     "icon": "inv_sword_34",
-    "kind": "item"
-  },
-  "item:12709": {
-    "id": 12709,
-    "icon": "inv_sword_33",
     "kind": "item"
   },
   "item:13368": {
@@ -844,9 +834,24 @@
     "icon": "inv_weapon_shortblade_12",
     "kind": "item"
   },
+  "item:12939": {
+    "id": 12939,
+    "icon": "inv_sword_40",
+    "kind": "item"
+  },
   "item:19324": {
     "id": 19324,
     "icon": "inv_sword_29",
+    "kind": "item"
+  },
+  "item:12783": {
+    "id": 12783,
+    "icon": "inv_sword_17",
+    "kind": "item"
+  },
+  "item:12709": {
+    "id": 12709,
+    "icon": "inv_sword_33",
     "kind": "item"
   },
   "item:286613": {

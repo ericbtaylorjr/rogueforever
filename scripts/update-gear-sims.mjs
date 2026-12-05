@@ -25,7 +25,7 @@ const PRESETS = {
   // WoWSims renamed this preset from "Subtlety Hemo" to "Subtlety Death Mark"; both map to the Hemo Death Mark build.
   'Subtlety Hemo': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
   'Subtlety Death Mark': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
-  'Hemo Seal Fate': { id: 'subtlety_hemo_seal_fate', name: 'Subtlety Hemo Seal Fate', build: 'subtlety/hemo-seal-fate' },
+  'Hemo Seal Fate': { id: 'assassination_hemo_seal_fate', name: 'Assassination Hemo Seal Fate', build: 'assassination/hemo-seal-fate' },
 };
 const warn = (m) => console.warn(`! ${m}`);
 

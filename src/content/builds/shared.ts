@@ -30,6 +30,9 @@ export const shankStep: RotationStep = {
   note: "On cooldown, whenever you won't cap energy.",
 };
 
+/** Garrote as both end game Hemo builds (Subtlety Death Mark, Assassination Seal Fate) word it. */
+export const endgameGarroteStep: RotationStep = { press: 'Garrote', note: 'Keep up at all times. Use Ghostly Strike as prio to allow reapply, else save Vanish as a backup if not available to reapply.' };
+
 export const sliceAndDiceStep: RotationStep = {
   press: 'Slice and Dice',
   note: "Only once it has fallen off, with however many combo points you have. Don't refresh it early.",
@@ -325,7 +328,7 @@ const stormshroudShoulders: GearAlternative = { itemId: 15058, name: 'Stormshrou
 const stormshroudGloves: GearAlternative = { itemId: 21278, name: 'Stormshroud Gloves', quality: 'rare', source: 'Elemental Leatherworking (BoE)' };
 const stormshroudPantsAlt: GearAlternative = { itemId: 15057, name: 'Stormshroud Pants', quality: 'rare', source: 'Elemental Leatherworking (BoE)' };
 
-/** The slots the Devilsaur builds (Combat, Subtlety) swap out of the Stormshroud set, with Dawn Armor. */
+/** The slots the Devilsaur builds (Combat and both Hemo builds) swap out of the Stormshroud set, with Dawn Armor. */
 const devilsaurSlots = {
   shoulders: { slot: 'Shoulders', itemId: 226826, name: 'Darkmantle Spaulders', quality: 'rare', ...darkmantleSource, alternatives: [stormshroudShoulders, theramorePauldrons, darkspearPauldrons, shadowcraftSpaulders] },
   chest: { slot: 'Chest', itemId: 252483, name: 'Dawn Armor', quality: 'epic', boe: true, source: 'Leatherworking', enchant: 'Greater Stats', enchantSpellId: 19988, alternatives: [{ itemId: 226825, name: 'Darkmantle Tunic', quality: 'epic', ...darkmantleSource }, shadowcraftTunic, timbermawTunic] },
@@ -358,7 +361,7 @@ export const weapons = {
   flurryAxe: { itemId: 871, name: 'Flurry Axe', quality: 'epic', source: 'BoE Drop' },
 } as const satisfies Record<string, Piece>;
 
-/** Main hand alternatives for the Combat Sinister Strike, Venom and both Subtlety Hemo builds. Sword of Zeal has no source in the database; it's a BoE drop. */
+/** Main hand alternatives for the Combat Sinister Strike, Venom and both Hemo builds. Sword of Zeal has no source in the database; it's a BoE drop. */
 export const combatMainHandAlternatives: GearAlternative[] = [
   weapons.teebus,
   { itemId: 6622, name: 'Sword of Zeal', quality: 'rare', source: 'BoE Drop' },
@@ -389,7 +392,7 @@ export const daggerMainHandAlternatives: GearAlternative[] = [
   bonescraper,
 ];
 export const backstabMainHandAlternatives: GearAlternative[] = [...daggerMainHandAlternatives, heartseeker];
-/** Off hand alternatives for both Subtlety Hemo builds, ahead of Distracting Dagger. */
+/** Off hand alternatives for both Hemo builds, ahead of Distracting Dagger. */
 export const hemoOffHandAlternatives: GearAlternative[] = [weapons.flurryAxe, bonescraper];
 export const mutilateMainHandAlternatives: GearAlternative[] = [
   ...daggerMainHandAlternatives,

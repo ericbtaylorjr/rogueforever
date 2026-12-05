@@ -235,7 +235,7 @@ export const combat: Build[] = [
     phase: 'endgame',
     name: 'Venom',
     grade: 'A',
-    rank: 5,
+    rank: 3,
     talents: points(21, 30, 0),
     talentNote:
       'Combat with Venom: Shank, your off-hand strike, applies Venom (more poison damage and a better poison chance for 6 seconds), so it is used on cooldown whenever you won\'t cap energy while poisons do extra work. Blade Flurry opens the fight. Keep Slice and Dice up, Sinister Strike to 5 combo points, then Cold Blood and Eviscerate.',
@@ -260,7 +260,7 @@ export const combat: Build[] = [
     phase: 'endgame',
     name: 'Sinister Strike',
     grade: 'A',
-    rank: 4,
+    rank: 2,
     talents: points(16, 35, 0),
     talentNote:
       'The traditional Classic Rogue Combat build: steady melee damage from Sinister Strike builders into Eviscerate, with Blade Flurry before the pull and Adrenaline Rush once Slice and Dice is up. Shank, your new off-hand strike, is used on cooldown whenever you won\'t cap energy. Keep Slice and Dice up, Sinister Strike to 5 combo points, then Cold Blood and Eviscerate.',
@@ -283,7 +283,7 @@ export const combat: Build[] = [
     spec: 'combat',
     phase: 'endgame',
     name: 'Backstab',
-    grade: 'B',
+    grade: 'C',
     rank: 6,
     talents: points(13, 33, 5),
     talentNote:

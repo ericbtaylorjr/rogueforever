@@ -84,6 +84,8 @@ export const specBoard = {
   rankingTitle: 'Spec Meta',
   rankingMeta: 'Level 60 · end game',
   rankingLabel: 'Level 60 end game builds, ranked',
+  endgameTip:
+    'Combat builds gain the most on fights with more than one target, thanks to Blade Flurry. On longer single target fights, both Assassination builds, Mutilate and Hemo Seal Fate, sim ahead of them.',
   cols: { rank: 'RANK', index: 'INDEX · vs top' },
   tableLabel: 'Damage index by spec',
   pending: {

@@ -103,8 +103,8 @@ tips. The `update-talents` skill covers the whole talent update (link, order, po
    damage and a threat reset) are also hand-edited; keep them.
    Every other build follows that pattern: one "(-1s)" step with Evasion, Major Frenzy
    Potion, Trinket and Racial (plus Blade Flurry when known), then the APL's presses to
-   the first Eviscerate. Combat and Assassination skip Stealth and Garrote (Vanish into
-   Garrote is the sweaty tip). Subtlety keeps the APL's stealth opener, since its talents
+   the first Eviscerate. Combat and Assassination Mutilate skip Stealth and Garrote (Vanish into
+   Garrote is the sweaty tip). Subtlety and Assassination Hemo Seal Fate keep the APL's stealth opener, since their talents
    are built on it: "Premeditation (-2s)", "Stealth + ... (-1s)", then Garrote or Ambush.
 4. Check that every APL row the build can fire ended up in `steps`, `tips` or `opener`.
    Name items exactly (the sim's potion, e.g. "Major Frenzy Potion", not "Potion").
