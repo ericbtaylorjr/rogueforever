@@ -796,7 +796,10 @@
   "changelog": [
     {
       "date": "Dec 5th, 2026",
-      "text": "Renamed the Subtlety Hemo end game build to Subtlety Hemo Death Mark, to distinguish it from Hemo Seal Fate. Updated the Pre-raid BiS performance chart with fresh sims, where it now leads at 2, 3 and 5 minutes. Both Hemo builds now list Persuader and Flurry Axe as their Pre-raid BiS weapons, with Felstriker and Distracting Dagger moved to alternatives. Older shared links to the old build name open the default Subtlety build instead."
+      "text": "Updated the Handbook for the December 4th, 2026 Rogue buffs: Eviscerate +11%, Deadly Poison +35%, Instant Poison +20%, and Rupture and Garrote +18%. Mutilate now deals 100% weapon damage and 50% more to poisoned targets, Aggression now adds 10/20/30% to Eviscerate and Sinister Strike, and Hemorrhage, Boot Knife and Death Mark were also buffed. Made slight tweaks to the Subtlety rotations from the updated APL, including openers, pro tips and build summaries. Repopulated both the Race performance and Pre-raid BiS performance comparison charts. Revised the alternative gear for all end game builds, repopulated their stat weights, and revised the projected end game Spec Meta. Renamed the Subtlety Hemo build to Subtlety Hemo Death Mark, and both Hemo builds now use Persuader and Felstriker in their Pre-raid BiS. Older shared links to the old build name open the default Subtlety build instead.",
+      "links": {
+        "December 4th, 2026 Rogue buffs": "https://www.wowhead.com/forever/news/rogues-buffs-and-tank-threat-changes-upcoming-class-tuning-before-wow-forever-384100"
+      }
     },
     {
       "date": "Dec 3rd, 2026",
