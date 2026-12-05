@@ -1,6 +1,6 @@
 import { levelingGearFor } from '../gear';
 import type { Build, Rotation, StatPriority } from '../types';
-import { backstabMainHandAlternatives, combatMainHandAlternatives, combatOffHandAlternatives, points, preRaidGear, trinkets, weapons, racialTips, shankStep, sliceAndDiceStep, tip, withRiposte } from './shared';
+import { backstabMainHandAlternatives, combatMainHandAlternatives, combatOffHandAlternatives, mutilateOffHandAlternatives, points, preRaidGear, theLobotomizer, trinkets, weapons, racialTips, shankStep, sliceAndDiceStep, tip, withRiposte } from './shared';
 
 const nonDaggerTip = {
   text: 'Use a non-dagger main hand. Daggers do not work well with Sinister Strike.',
@@ -91,15 +91,15 @@ const dungeonsStats: StatPriority = {
 const venomStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
-    { stat: 'Expertise Rating', ep: 2.49 },
-    { stat: 'Hit Rating', ep: 2.13, op: '>' },
-    { stat: 'Agility', ep: 1.88, op: '>' },
-    { stat: 'Crit Rating', ep: 1.62, op: '>' },
-    { stat: 'Haste Rating', ep: 1.42, op: '>' },
+    { stat: 'Expertise Rating', ep: 2.24 },
+    { stat: 'Hit Rating', ep: 1.93, op: '>' },
+    { stat: 'Agility', ep: 1.87, op: '>' },
+    { stat: 'Crit Rating', ep: 1.63, op: '>' },
+    { stat: 'Haste Rating', ep: 1.28, op: '>' },
     { stat: 'Strength', ep: 1.1, op: '>' },
     { stat: 'Attack Power', ep: 1.0, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.63, op: '>' },
-    { stat: 'Armor Penetration', ep: 0.38, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.72, op: '>' },
+    { stat: 'Armor Penetration', ep: 0.36, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
 };
@@ -108,15 +108,15 @@ const venomStats: StatPriority = {
 const sinisterStrikeStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
-    { stat: 'Expertise Rating', ep: 2.52 },
-    { stat: 'Hit Rating', ep: 1.98, op: '>' },
-    { stat: 'Agility', ep: 1.9, op: '>' },
-    { stat: 'Crit Rating', ep: 1.58, op: '>' },
-    { stat: 'Haste Rating', ep: 1.36, op: '>' },
+    { stat: 'Expertise Rating', ep: 2.16 },
+    { stat: 'Hit Rating', ep: 1.89, op: '>' },
+    { stat: 'Agility', ep: 1.89, op: '=' },
+    { stat: 'Crit Rating', ep: 1.6, op: '>' },
+    { stat: 'Haste Rating', ep: 1.33, op: '>' },
     { stat: 'Strength', ep: 1.1, op: '>' },
     { stat: 'Attack Power', ep: 1.0, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.4, op: '>' },
-    { stat: 'Armor Penetration', ep: 0.39, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.47, op: '>' },
+    { stat: 'Armor Penetration', ep: 0.38, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
 };
@@ -126,14 +126,14 @@ const backstabStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
     { stat: 'Expertise Rating', ep: 2.46 },
-    { stat: 'Hit Rating', ep: 1.88, op: '>' },
-    { stat: 'Agility', ep: 1.83, op: '>' },
-    { stat: 'Haste Rating', ep: 1.67, op: '>' },
-    { stat: 'Crit Rating', ep: 1.45, op: '>' },
+    { stat: 'Hit Rating', ep: 1.93, op: '>' },
+    { stat: 'Agility', ep: 1.88, op: '>' },
+    { stat: 'Haste Rating', ep: 1.6, op: '>' },
+    { stat: 'Crit Rating', ep: 1.55, op: '>' },
     { stat: 'Strength', ep: 1.1, op: '>' },
     { stat: 'Attack Power', ep: 1.0, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.42, op: '>' },
-    { stat: 'Armor Penetration', ep: 0.42, op: '=' },
+    { stat: 'Spell Piercing', ep: 0.52, op: '>' },
+    { stat: 'Armor Penetration', ep: 0.4, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
 };
@@ -147,7 +147,7 @@ const sinisterStrikeRotation: Rotation = {
   opener: [
     'Blade Flurry (-1s)',
     { text: 'Evasion + Major Frenzy Potion + Trinket + Racial + Sinister Strike', icon: 'Sinister Strike' },
-    'Vanish + Garrote',
+    { text: 'Vanish + Garrote', icon: 'Garrote' },
     'Shank',
     'Slice and Dice',
     'Adrenaline Rush',
@@ -177,7 +177,7 @@ const backstabRotation: Rotation = {
   opener: [
     'Blade Flurry (-1s)',
     { text: 'Evasion + Major Frenzy Potion + Trinket + Racial + Backstab', icon: 'Backstab' },
-    'Vanish + Garrote',
+    { text: 'Vanish + Garrote', icon: 'Garrote' },
     'Shank',
     'Slice and Dice',
     'Adrenaline Rush',
@@ -206,7 +206,7 @@ const venomRotation: Rotation = {
   opener: [
     'Blade Flurry (-1s)',
     { text: 'Evasion + Major Frenzy Potion + Trinket + Racial + Sinister Strike', icon: 'Sinister Strike' },
-    'Vanish + Garrote',
+    { text: 'Vanish + Garrote', icon: 'Garrote' },
     'Shank',
     'Slice and Dice',
     'Sinister Strike until 5CP',
@@ -249,7 +249,8 @@ export const combat: Build[] = [
       mainHand: [weapons.persuader, 'crusader'],
       mainHandAlternatives: combatMainHandAlternatives,
       offHand: [weapons.flurryAxe, 'crusader'],
-      offHandAlternatives: combatOffHandAlternatives,
+      // Everything Assassination Mutilate lists too, without listing Bonescraper twice.
+      offHandAlternatives: [...combatOffHandAlternatives, ...mutilateOffHandAlternatives.filter((a) => !combatOffHandAlternatives.some((c) => c.itemId === a.itemId))],
     }),
     rotation: venomRotation,
   },
@@ -295,7 +296,7 @@ export const combat: Build[] = [
       legs: 'agility',
       devilsaur: true,
       mainHand: [weapons.felstriker, 'crusader'],
-      mainHandAlternatives: backstabMainHandAlternatives,
+      mainHandAlternatives: [...backstabMainHandAlternatives, theLobotomizer],
       offHand: [weapons.distractingDagger, 'crusader'],
     }),
     rotation: backstabRotation,

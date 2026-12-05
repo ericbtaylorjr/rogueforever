@@ -33,7 +33,7 @@ A build's talents are its calculator `link` in `src/content/builds/<spec>.ts`, p
 4. **Riposte.** If the new link takes Riposte (Combat tree, row 3, rank 1; `v<version>…-<combat digits>`
    has a `1` in the 8th place of the Combat digits), wrap the build's rotation in
    `withRiposte(rotation, '<builder>')` from `shared.ts`: Mutilate, Sinister Strike, Hemorrhage
-   (Subtlety Hemo and Questing) or Backstab. It adds the Pro tip "Macro Riposte with <builder>
+   (Subtlety Hemo Death Mark and Questing) or Backstab. It adds the Pro tip "Macro Riposte with <builder>
    so it fires whenever it's available after a parry." before the pooling tip. If the new link
    drops Riposte, remove the wrapper. Check this on every talent update; as of now Assassination
    Questing and Dungeons, Combat Questing and Subtlety Questing take it.

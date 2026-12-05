@@ -34,7 +34,9 @@ const PRESETS = {
   // `also`: talents the sims used that differ trivially from the build's link (the owner accepted them, Nov 16 2026).
   'Combat BS': { id: 'combat_backstab', name: 'Combat Backstab', build: 'combat/backstab', also: ['005203002-3203130202012321351-005'] },
   'Combat Venom': { id: 'combat_venom', name: 'Combat Venom', build: 'combat/venom' },
-  'Subtlety Hemo': { id: 'subtlety_hemo', name: 'Subtlety Hemo', build: 'subtlety/hemo' },
+  // WoWSims renamed this preset from "Subtlety Hemo" to "Subtlety Death Mark"; both map to the Hemo Death Mark build.
+  'Subtlety Hemo': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
+  'Subtlety Death Mark': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
   'Hemo Seal Fate': { id: 'subtlety_hemo_seal_fate', name: 'Subtlety Hemo Seal Fate', build: 'subtlety/hemo-seal-fate' },
 };
 

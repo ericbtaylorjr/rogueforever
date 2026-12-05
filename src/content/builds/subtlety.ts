@@ -1,20 +1,20 @@
 import { levelingGearFor } from '../gear';
 import type { Build, ProTip, Rotation, RotationStep, StatPriority } from '../types';
-import { backstabMainHandAlternatives, points, preRaidGear, trinkets, weapons, racialTips, shankStep, sliceAndDiceStep, tip, withRiposte } from './shared';
+import { combatMainHandAlternatives, hemoOffHandAlternatives, points, preRaidGear, trinkets, weapons, racialTips, shankStep, tip, withRiposte } from './shared';
 
-/** Subtlety Hemo (slow main hand) weights from its own WoWSims run. */
-const hemoStats: StatPriority = {
+/** Subtlety Hemo Death Mark (slow main hand) weights from its own WoWSims run. */
+const hemoDeathMarkStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
-    { stat: 'Expertise Rating', ep: 2.29 },
-    { stat: 'Agility', ep: 1.88, op: '>' },
-    { stat: 'Hit Rating', ep: 1.82, op: '>' },
-    { stat: 'Haste Rating', ep: 1.6, op: '>' },
-    { stat: 'Crit Rating', ep: 1.57, op: '>' },
+    { stat: 'Agility', ep: 1.98 },
+    { stat: 'Expertise Rating', ep: 1.94, op: '>' },
+    { stat: 'Crit Rating', ep: 1.73, op: '>' },
+    { stat: 'Hit Rating', ep: 1.54, op: '>' },
+    { stat: 'Haste Rating', ep: 1.21, op: '>' },
     { stat: 'Strength', ep: 1.1, op: '>' },
     { stat: 'Attack Power', ep: 1.0, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.44, op: '>' },
-    { stat: 'Armor Penetration', ep: 0.25, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.36, op: '>' },
+    { stat: 'Armor Penetration', ep: 0.24, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
 };
@@ -24,14 +24,14 @@ const hemoSealFateStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
     { stat: 'Expertise Rating', ep: 2.34 },
-    { stat: 'Agility', ep: 1.9, op: '>' },
-    { stat: 'Hit Rating', ep: 1.71, op: '>' },
-    { stat: 'Crit Rating', ep: 1.67, op: '>' },
-    { stat: 'Haste Rating', ep: 1.44, op: '>' },
+    { stat: 'Agility', ep: 1.98, op: '>' },
+    { stat: 'Hit Rating', ep: 1.86, op: '>' },
+    { stat: 'Crit Rating', ep: 1.85, op: '>' },
     { stat: 'Strength', ep: 1.1, op: '>' },
+    { stat: 'Haste Rating', ep: 1.06, op: '>' },
     { stat: 'Attack Power', ep: 1.0, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.71, op: '>' },
-    { stat: 'Armor Penetration', ep: 0.3, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.68, op: '>' },
+    { stat: 'Armor Penetration', ep: 0.29, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
 };
@@ -74,56 +74,50 @@ const dungeonsStats: StatPriority = {
 const preparationTip: ProTip = {
   text: "Preparation when Vanish, Ghostly Strike and Premeditation are all on cooldown and you're at 85 energy or less.",
 };
+/** Garrote as both end game Hemo builds word it, and Hemo Death Mark's Rupture. */
+const endgameGarroteStep: RotationStep = { press: 'Garrote', note: 'Keep up at all times. Use Ghostly Strike as prio to allow reapply, else save Vanish as a backup if not available to reapply.' };
+const endgameRuptureStep: RotationStep = { press: 'Rupture', note: "With 4 or more combo points, whenever it isn't on the target, with more than 6s left in encounter." };
 const ruptureStep = { press: 'Rupture', note: "With 3 or more combo points, whenever it isn't on the target." };
-/** Death Mark replaces Eviscerate in Hemo's talents, and the APL stops refreshing bleeds and Slice and Dice at the end. */
-const hemoFightEnd: ProTip = {
-  text: 'In the last 6s of the fight, stop refreshing Slice and Dice and Rupture.',
-  sweaty: true,
-};
 
 /**
- * "Subtlety Hemo" (slow main hand, Start In Stealth on, Death Mark and Boot Knife talented, Ghostly Strike
- * for Garrote): `npm run apl -- subtlety/hemo`. No Eviscerate or Cold Blood in these talents.
+ * "Subtlety Hemo Death Mark" (slow main hand, Start In Stealth on, Death Mark and Boot Knife talented, Ghostly Strike
+ * for Garrote): `npm run apl -- subtlety/hemo-death-mark`. No Eviscerate or Cold Blood in these talents.
  */
-const hemoRotation: Rotation = {
+const hemoDeathMarkRotation: Rotation = {
   opener: [
-    'Premeditation (-3s)',
     'Sprint (-2s)',
-    'Slice and Dice (-1s)',
-    { text: 'Evasion + Major Frenzy Potion + Trinket + Racial + Vanish + Garrote', icon: 'Vanish' },
-    'Shank',
-    'Death Mark',
-    'Hemorrhage',
+    'Premeditation (-1s)',
     'Ghostly Strike',
-    'Preparation',
-    'Premeditation + Rupture',
+    { text: 'Evasion + Major Frenzy Potion + Trinket + Racial + Garrote', icon: 'Garrote' },
+    'Death Mark',
+    'Shank',
+    '2x Hemorrhage',
+    'Rupture',
   ],
   steps: [
-    { press: 'Garrote', note: "Whenever it isn't on the target. Ghostly Strike beforehand means it needs no Stealth." },
+    endgameGarroteStep,
     {
       press: 'Shank',
       note: "On cooldown, whenever you won't cap energy, at 3 combo points or fewer. Boot Knife adds 2 combo points.",
     },
     { press: 'Death Mark', note: 'With 4 or more combo points.' },
-    ruptureStep,
-    sliceAndDiceStep,
+    endgameRuptureStep,
     {
       press: 'Ghostly Strike',
-      note: 'With under 5 combo points, when Garrote has 4s or less left, so the next Garrote needs no Stealth. Also when Garrote has 21s or more left and Hemorrhage has 2s or more left on the target.',
+      note: 'With under 5 combo points, when Garrote has 4s or less left, so the next Garrote needs no Stealth.',
     },
     {
       press: 'Hemorrhage',
-      note: "Until you have 5 combo points, while Garrote has 8s or more left and Ghostly Strike's buff is down. Hold it while Ghostly Strike is ready and Garrote has 21s or more left. At 75+ energy, use it whenever you have under 5 combo points.",
+      note: 'With under 5 combo points, while Garrote has 6s or more left or you have more than 75 energy.',
     },
   ],
   tips: [
     tip.meleeUptime,
     tip.premeditation,
-    tip.trinkets,
+    { text: 'Trinkets on cooldown. Trolls use Berserking on cooldown too.' },
     ...racialTips({ adrenalineRush: false, coldBlood: false, bladeFlurry: false }),
     { text: 'Thistle Tea at 25 energy or less, while Death Mark is up and you have under 3 combo points.' },
     preparationTip,
-    hemoFightEnd,
   ],
 };
 
@@ -133,32 +127,31 @@ const hemoRotation: Rotation = {
  */
 const hemoSealFateRotation: Rotation = {
   opener: [
-    'Premeditation (-3s)',
-    'Sprint (-2s)',
+    'Sprint (-3s)',
+    'Premeditation (-2s)',
     'Slice and Dice (-1s)',
-    { text: 'Evasion + Major Frenzy Potion + Trinket + Racial + Vanish + Garrote', icon: 'Vanish' },
+    { text: 'Evasion + Major Frenzy Potion + Trinket + Racial + Vanish + Garrote', icon: 'Garrote' },
     'Shank',
-    'Rupture',
     'Hemorrhage',
-    'Ghostly Strike',
-    'Ambush',
+    'Rupture',
+    'Hemorrhage to 5CP',
     'Cold Blood + Eviscerate',
   ],
   steps: [
-    {
-      press: 'Hemorrhage',
-      note: "Your combo point builder, until you have 5 combo points, while Garrote has 8s or more left and Ghostly Strike's buff is down. Hold it while Ghostly Strike is ready and Garrote has 21s or more left. At 75+ energy, use it whenever you have under 5 combo points.",
-    },
+    endgameGarroteStep,
     shankStep,
-    {
-      press: 'Ghostly Strike',
-      note: 'With under 5 combo points, when Garrote has 4s or less left, so the next Garrote needs no Stealth. Also when Garrote has 21s or more left and Hemorrhage has 2s or more left on the target.',
-    },
-    { press: 'Garrote', note: "Whenever it isn't on the target. Ghostly Strike beforehand means it needs no Stealth." },
-    ruptureStep,
-    sliceAndDiceStep,
+    { press: 'Rupture', note: "With 3 or more combo points, whenever it isn't on the target, with more than 6s left in encounter." },
+    { press: 'Slice and Dice', note: "Only once it has fallen off, with however many combo points you have. Don't refresh it early or with less than 6s left in the encounter." },
     { press: 'Cold Blood', note: "If it's off cooldown and you have 5 combo points." },
     { press: 'Eviscerate', note: 'With 5 combo points, as long as Rupture has 3s or more left.' },
+    {
+      press: 'Ghostly Strike',
+      note: 'With under 5 combo points, when Garrote has 4s or less left, so the next Garrote needs no Stealth.',
+    },
+    {
+      press: 'Hemorrhage',
+      note: "Your combo point builder, with under 5 combo points, while Garrote has 6s or more left or you're at 75+ energy.",
+    },
   ],
   tips: [
     tip.meleeUptime,
@@ -166,9 +159,8 @@ const hemoSealFateRotation: Rotation = {
     tip.trinkets,
     ...racialTips({ adrenalineRush: false, bladeFlurry: false }),
     tip.thistleTea,
-    tip.vanishGarroteWhenReady,
     {
-      text: 'In the last 6s of the fight, Eviscerate at 3+ combo points and stop refreshing Slice and Dice and Rupture.',
+      text: 'In the last 6s of the fight, Eviscerate at 3+ combo points.',
       sweaty: true,
     },
   ],
@@ -247,27 +239,28 @@ const levelingDungeonsRotation: Rotation = {
 
 export const subtlety: Build[] = [
   {
-    id: 'hemo',
+    id: 'hemo-death-mark',
     spec: 'subtlety',
     phase: 'endgame',
-    name: 'Hemo',
+    name: 'Hemo Death Mark',
     grade: 'A',
     rank: 2,
     talents: points(12, 8, 31),
     talentNote:
-      'A Subtlety bleed build: Garrote is kept up (Ghostly Strike makes the next one free of Stealth), Hemorrhage builds combo points, and Shank adds 2 more through Boot Knife. Rupture and Death Mark finish, with Slice and Dice up. Open from Stealth with Premeditation, Garrote, Shank and Death Mark.',
+      'A Subtlety bleed build: Garrote is kept up at all times (Ghostly Strike lets you reapply it, with Vanish as a backup), Hemorrhage builds combo points, and Shank adds 2 more through Boot Knife. Death Mark and Rupture finish. Open with Premeditation, Ghostly Strike, Garrote, Death Mark, Shank, two Hemorrhages and Rupture.',
     keyTalents: [],
-    link: 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd00530301-320003-005233031321001151_t5',
-    stats: hemoStats,
+    link: 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd005320011-320003-025210231321101151_t5/0CDEhj1AB2bbCeDGHjKpnMsrTv1F',
+    stats: hemoDeathMarkStats,
     gear: preRaidGear({
       trinket: trinkets.handOfJustice,
       legs: 'agility',
       devilsaur: true,
-      mainHand: [weapons.felstriker, 'crusader'],
-      mainHandAlternatives: backstabMainHandAlternatives,
-      offHand: [weapons.distractingDagger, 'crusader'],
+      mainHand: [weapons.persuader, 'crusader'],
+      mainHandAlternatives: [weapons.felstriker, ...combatMainHandAlternatives],
+      offHand: [weapons.felstriker, 'crusader'],
+      offHandAlternatives: hemoOffHandAlternatives,
     }),
-    rotation: hemoRotation,
+    rotation: hemoDeathMarkRotation,
   },
   {
     id: 'hemo-seal-fate',
@@ -278,7 +271,7 @@ export const subtlety: Build[] = [
     rank: 3,
     talents: points(28, 2, 21),
     talentNote:
-      'A Subtlety bleed build with Seal Fate: Garrote is kept up (Ghostly Strike makes the next one free of Stealth), Hemorrhage and Shank build combo points, and Rupture and Slice and Dice stay up. Cold Blood and Eviscerate finish at 5 combo points. Open from Stealth with Premeditation, Garrote, Shank and Slice and Dice.',
+      'A Subtlety bleed build with Seal Fate: Garrote is kept up at all times (Ghostly Strike lets you reapply it, with Vanish as a backup), Hemorrhage builds combo points, Shank is used on cooldown whenever you won\'t cap energy, and Rupture and Slice and Dice stay up. Cold Blood and Eviscerate finish at 5 combo points. Open with Premeditation, Slice and Dice, Garrote, Shank, Hemorrhage and Rupture, then build to Cold Blood and Eviscerate.',
     keyTalents: [],
     link: 'https://www.wowhead.com/forever/talent-calc/rogue/vkndmh0053031121135102-02-0052030313210001_t0/2CFDHjKnMs0CFDghJnnnmkPqss1B',
     stats: hemoSealFateStats,
@@ -286,9 +279,10 @@ export const subtlety: Build[] = [
       trinket: trinkets.handOfJustice,
       legs: 'agility',
       devilsaur: true,
-      mainHand: [weapons.felstriker, 'crusader'],
-      mainHandAlternatives: backstabMainHandAlternatives,
-      offHand: [weapons.distractingDagger, 'crusader'],
+      mainHand: [weapons.persuader, 'crusader'],
+      mainHandAlternatives: [weapons.felstriker, ...combatMainHandAlternatives],
+      offHand: [weapons.felstriker, 'crusader'],
+      offHandAlternatives: hemoOffHandAlternatives,
     }),
     rotation: hemoSealFateRotation,
   },

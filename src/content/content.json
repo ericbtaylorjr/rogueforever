@@ -795,6 +795,10 @@
   ],
   "changelog": [
     {
+      "date": "Dec 5th, 2026",
+      "text": "Renamed the Subtlety Hemo end game build to Subtlety Hemo Death Mark, to distinguish it from Hemo Seal Fate. Updated the Pre-raid BiS performance chart with fresh sims, where it now leads at 2, 3 and 5 minutes. Both Hemo builds now list Persuader and Flurry Axe as their Pre-raid BiS weapons, with Felstriker and Distracting Dagger moved to alternatives. Older shared links to the old build name open the default Subtlety build instead."
+    },
+    {
       "date": "Dec 3rd, 2026",
       "text": "Consumables are now conditional on the Sweaty toggle. With sweaty tips on, you see the full list, including the sweaty recommendations. With them off, the sweaty consumables are hidden and casual recommendations are listed in their place, starting with Elixir of Greater Strength and Winterfall Firewater. Limited Invulnerability Potion is now marked as sweaty."
     },

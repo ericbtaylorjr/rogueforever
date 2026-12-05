@@ -88,7 +88,7 @@ await p.goto(`${URL_BASE}/?spec=combat&build=backstab`, { waitUntil: 'networkidl
 const steps = [
   ['Meta tab: Leveling', '#tab-leveling'],
   ['Meta tab: Level 60', '#tab-endgame'],
-  ['Build picker: Subtlety Hemo', 'ol[aria-label] button:has-text("Hemo")'],
+  ['Build picker: Subtlety Hemo Death Mark', 'ol[aria-label] button:has-text("Hemo Death Mark")'],
   ['Build picker: Combat Backstab', 'ol[aria-label] button:has-text("Combat")'],
   ['Meta tab: Leveling again', '#tab-leveling'],
 ];

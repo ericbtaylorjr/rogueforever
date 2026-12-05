@@ -1,20 +1,20 @@
 import { levelingGearFor } from '../gear';
 import type { Build, Rotation, StatPriority } from '../types';
-import { daggerMainHandAlternatives, points, preRaidGear, trinkets, weapons, racialTips, shankStep, sliceAndDiceStep, tip } from './shared';
+import { mutilateMainHandAlternatives, mutilateOffHandAlternatives, points, preRaidGear, trinkets, weapons, racialTips, shankStep, sliceAndDiceStep, tip } from './shared';
 
 /** Assassination Mutilate (daggers in both hands) weights from its own WoWSims run. */
 const mutilateStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
-    { stat: 'Expertise Rating', ep: 2.92 },
-    { stat: 'Hit Rating', ep: 2.02, op: '>' },
-    { stat: 'Agility', ep: 2.01, op: '>' },
-    { stat: 'Crit Rating', ep: 1.89, op: '>' },
-    { stat: 'Haste Rating', ep: 1.6, op: '>' },
+    { stat: 'Expertise Rating', ep: 2.82 },
+    { stat: 'Hit Rating', ep: 2.41, op: '>' },
+    { stat: 'Agility', ep: 2.12, op: '>' },
+    { stat: 'Crit Rating', ep: 2.06, op: '>' },
+    { stat: 'Haste Rating', ep: 1.46, op: '>' },
     { stat: 'Strength', ep: 1.1, op: '>' },
     { stat: 'Attack Power', ep: 1.0, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.87, op: '>' },
-    { stat: 'Armor Penetration', ep: 0.45, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.9, op: '>' },
+    { stat: 'Armor Penetration', ep: 0.42, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
 };
@@ -62,7 +62,7 @@ const dungeonsStats: StatPriority = {
 const mutilateRotation: Rotation = {
   opener: [
     { text: 'Evasion + Major Frenzy Potion + Trinket + Racial + Mutilate', icon: 'Mutilate' },
-    'Vanish + Garrote',
+    { text: 'Vanish + Garrote', icon: 'Garrote' },
     'Slice and Dice',
     'Shank',
     'Mutilate',
@@ -124,8 +124,9 @@ export const assassination: Build[] = [
       trinket: trinkets.handOfJustice,
       legs: 'agility',
       mainHand: [weapons.felstriker, 'crusader'],
-      mainHandAlternatives: daggerMainHandAlternatives,
+      mainHandAlternatives: mutilateMainHandAlternatives,
       offHand: [weapons.distractingDagger, 'crusader'],
+      offHandAlternatives: mutilateOffHandAlternatives,
     }),
     rotation: mutilateRotation,
   },

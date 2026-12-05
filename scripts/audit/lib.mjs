@@ -46,7 +46,7 @@ export async function launch() {
 export const PAGES = [
   { name: 'combat/backstab (level 60)', query: '?spec=combat&build=backstab' },
   { name: 'assassination/mutilate (level 60)', query: '?spec=assassination&build=mutilate' },
-  { name: 'subtlety/hemo (level 60)', query: '?spec=subtlety&build=hemo' },
+  { name: 'subtlety/hemo-death-mark (level 60)', query: '?spec=subtlety&build=hemo-death-mark' },
   { name: 'combat/questing (leveling)', query: '?spec=combat&build=questing' },
   { name: 'assassination/dungeons (leveling)', query: '?spec=assassination&build=dungeons' },
   { name: 'subtlety/questing (leveling)', query: '?spec=subtlety&build=questing' },

@@ -229,6 +229,28 @@ const darkmantleSource = {
   sourceLinks: [{ text: 'Tier 0.5 upgrade', href: 'https://www.wowhead.com/forever/item-set=512/darkmantle-armor#comments' }],
 } satisfies Pick<GearAlternative, 'source' | 'sourceLinks'>;
 
+/** Dungeon, crafted, reputation and BoE alternatives every end game build lists under the matching slot. */
+const eyeOfRend: GearAlternative = { itemId: 12587, name: 'Eye of Rend', quality: 'rare', source: 'Warchief Rend Blackhand (Blackrock Spire)' };
+const maskOfTheUnforgiven: GearAlternative = { itemId: 13404, name: 'Mask of the Unforgiven', quality: 'rare', source: 'The Unforgiven (Stratholme)' };
+const pendantOfCelerity: GearAlternative = { itemId: 22340, name: 'Pendant of Celerity', quality: 'rare', source: 'Lord Valthalak (Blackrock Spire)' };
+const imperialJewel: GearAlternative = { itemId: 11933, name: 'Imperial Jewel', quality: 'rare', source: 'Emperor Dagran Thaurissan (Blackrock Depths)' };
+const darkmantleSpaulders: GearAlternative = { itemId: 22008, name: 'Darkmantle Spaulders', quality: 'rare', ...darkmantleSource };
+const shadowcraftSpaulders: GearAlternative = { itemId: 16708, name: 'Shadowcraft Spaulders', quality: 'rare', source: 'Cannon Master Willey (Stratholme)' };
+const cloakOfTheHonorGuard: GearAlternative = { itemId: 20073, name: 'Cloak of the Honor Guard', quality: 'epic', source: 'Arathi Basin exalted reputation', faction: 'Alliance' };
+const deathguardsCloak: GearAlternative = { itemId: 20068, name: "Deathguard's Cloak", quality: 'epic', source: 'Arathi Basin exalted reputation', faction: 'Horde' };
+const blackveilCape: GearAlternative = { itemId: 11626, name: 'Blackveil Cape', quality: 'rare', source: 'High Interrogator Gerstahn (Blackrock Depths)' };
+const dawnArmor: GearAlternative = { itemId: 252483, name: 'Dawn Armor', quality: 'epic', boe: true, source: 'Leatherworking' };
+const timbermawTunic: GearAlternative = { itemId: 252484, name: 'Timbermaw Tunic', quality: 'epic', source: 'Leatherworking' };
+const bracersOfTheEclipse: GearAlternative = { itemId: 18375, name: 'Bracers of the Eclipse', quality: 'rare', source: 'Prince Tortheldrin (Dire Maul)' };
+const deepfuryBracers: GearAlternative = { itemId: 13120, name: 'Deepfury Bracers', quality: 'rare', boe: true, source: 'BoE Drop' };
+const darkmantleGrips: GearAlternative = { itemId: 226828, name: 'Darkmantle Grips', quality: 'epic', ...darkmantleSource };
+const shadowcraftGloves: GearAlternative = { itemId: 16712, name: 'Shadowcraft Gloves', quality: 'rare', source: "Shadow Hunter Vosh'gajin (Blackrock Spire)" };
+const shadowcraftBelt: GearAlternative = { itemId: 16713, name: 'Shadowcraft Belt', quality: 'rare', source: 'Blackrock Spire trash' };
+const shadowcraftPants: GearAlternative = { itemId: 16709, name: 'Shadowcraft Pants', quality: 'rare', source: 'Baron Rivendare (Stratholme)' };
+const swiftwalkerBoots: GearAlternative = { itemId: 12553, name: 'Swiftwalker Boots', quality: 'rare', source: 'Princess Moira Bronzebeard (Blackrock Depths)' };
+const mongooseBoots: GearAlternative = { itemId: 18506, name: 'Mongoose Boots', quality: 'rare', source: 'Leatherworking' };
+const blackcrow: GearAlternative = { itemId: 12651, name: 'Blackcrow', quality: 'rare', source: "Shadow Hunter Vosh'gajin (Blackrock Spire)" };
+
 const mightOfTheTimbermaw: GearAlternative = { itemId: 19044, name: 'Might of the Timbermaw', quality: 'rare', source: 'BoE Drop' };
 const defilersLeatherGirdle: GearAlternative = {
   itemId: 20190,
@@ -285,18 +307,18 @@ const trinketAlternatives: GearAlternative[] = [
 ];
 
 const preRaidShared: Record<string, GearItem> = {
-  head: { slot: 'Head', itemId: 226829, name: 'Darkmantle Cap', quality: 'epic', ...darkmantleSource, enchant: '+8 Agility', enchantSpellId: 15401, alternatives: [shadowcraftCap] },
-  neck: { slot: 'Neck', itemId: 15411, name: 'Mark of Fordring', quality: 'rare', source: 'Quest: In Dreams', sourceLinks: [{ text: 'In Dreams', href: 'https://www.wowhead.com/forever/quest=5944' }], alternatives: [beadsOfOgreMight], enchant: '+5 Agility', enchantSpellId: 13365 },
-  shoulders: { slot: 'Shoulders', itemId: 15058, name: 'Stormshroud Shoulders', quality: 'rare', source: 'Elemental Leatherworking (BoE)', alternatives: [theramorePauldrons, darkspearPauldrons] },
-  back: { slot: 'Back', itemId: 272414, name: "Howler's Furs", quality: 'rare', source: 'Tarnished Undermine Reals', sourceLinks: [{ text: 'Tarnished Undermine Reals', href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real', wowhead: { kind: 'currency', id: 3469 } }], enchant: '+5 Agility', enchantSpellId: 1219587, alternatives: [capeOfTheBlackBaron] },
-  chest: { slot: 'Chest', itemId: 15056, name: 'Stormshroud Armor', quality: 'rare', source: 'Elemental Leatherworking (BoE)', enchant: 'Greater Stats', enchantSpellId: 19988, alternatives: [{ itemId: 226825, name: 'Darkmantle Tunic', quality: 'epic', ...darkmantleSource }, shadowcraftTunic] },
-  wrists: { slot: 'Wrists', itemId: 226830, name: 'Darkmantle Bracers', quality: 'rare', ...darkmantleSource, enchant: '+9 Agility', enchantSpellId: 1248599, alternatives: [shadowcraftBracers] },
-  hands: { slot: 'Hands', itemId: 21278, name: 'Stormshroud Gloves', quality: 'rare', source: 'Elemental Leatherworking (BoE)', enchant: '+10 Agility', enchantSpellId: 20012, alternatives: [devilsaurGauntlets] },
-  waist: { slot: 'Waist', itemId: 272395, name: "Assassin's Waistguard", quality: 'epic', source: 'Tarnished Undermine Reals', sourceLinks: [{ text: 'Tarnished Undermine Reals', href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real', wowhead: { kind: 'currency', id: 3469 } }], alternatives: [mightOfTheTimbermaw, defilersLeatherGirdle, highlandersLeatherGirdle, darkmantleBelt] },
-  feet: { slot: 'Feet', itemId: 226831, name: 'Darkmantle Footpads', quality: 'epic', ...darkmantleSource, enchant: 'Minor Speed', enchantSpellId: 13889, alternatives: [shadowcraftBoots] },
-  ring1: { slot: 'Ring 1', itemId: 19325, name: "Don Julio's Band", quality: 'epic', source: 'Alterac Valley exalted reputation', alternatives: [blackstoneRing, tarnishedElvenRing] },
-  ring2: { slot: 'Ring 2', itemId: 272408, name: "Cutthroat's Signet", quality: 'rare', source: 'Tarnished Undermine Reals', sourceLinks: [{ text: 'Tarnished Undermine Reals', href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real', wowhead: { kind: 'currency', id: 3469 } }] },
-  ranged: { slot: 'Ranged', itemId: 2100, name: 'Precisely Calibrated Boomstick', quality: 'epic', source: 'BoE Drop', alternatives: [satyrsBow, deepJungleRifle] },
+  head: { slot: 'Head', itemId: 226829, name: 'Darkmantle Cap', quality: 'epic', ...darkmantleSource, enchant: '+8 Agility', enchantSpellId: 15401, alternatives: [shadowcraftCap, eyeOfRend, maskOfTheUnforgiven] },
+  neck: { slot: 'Neck', itemId: 15411, name: 'Mark of Fordring', quality: 'rare', source: 'Quest: In Dreams', sourceLinks: [{ text: 'In Dreams', href: 'https://www.wowhead.com/forever/quest=5944' }], alternatives: [beadsOfOgreMight, pendantOfCelerity, imperialJewel], enchant: '+5 Agility', enchantSpellId: 13365 },
+  shoulders: { slot: 'Shoulders', itemId: 15058, name: 'Stormshroud Shoulders', quality: 'rare', source: 'Elemental Leatherworking (BoE)', alternatives: [theramorePauldrons, darkspearPauldrons, darkmantleSpaulders, shadowcraftSpaulders] },
+  back: { slot: 'Back', itemId: 272414, name: "Howler's Furs", quality: 'rare', source: 'Tarnished Undermine Reals', sourceLinks: [{ text: 'Tarnished Undermine Reals', href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real', wowhead: { kind: 'currency', id: 3469 } }], enchant: '+5 Agility', enchantSpellId: 1219587, alternatives: [capeOfTheBlackBaron, cloakOfTheHonorGuard, deathguardsCloak, blackveilCape] },
+  chest: { slot: 'Chest', itemId: 15056, name: 'Stormshroud Armor', quality: 'rare', source: 'Elemental Leatherworking (BoE)', enchant: 'Greater Stats', enchantSpellId: 19988, alternatives: [{ itemId: 226825, name: 'Darkmantle Tunic', quality: 'epic', ...darkmantleSource }, shadowcraftTunic, dawnArmor, timbermawTunic] },
+  wrists: { slot: 'Wrists', itemId: 226830, name: 'Darkmantle Bracers', quality: 'rare', ...darkmantleSource, enchant: '+9 Agility', enchantSpellId: 1248599, alternatives: [shadowcraftBracers, bracersOfTheEclipse, deepfuryBracers] },
+  hands: { slot: 'Hands', itemId: 21278, name: 'Stormshroud Gloves', quality: 'rare', source: 'Elemental Leatherworking (BoE)', enchant: '+10 Agility', enchantSpellId: 20012, alternatives: [devilsaurGauntlets, darkmantleGrips, shadowcraftGloves] },
+  waist: { slot: 'Waist', itemId: 272395, name: "Assassin's Waistguard", quality: 'epic', source: 'Tarnished Undermine Reals', sourceLinks: [{ text: 'Tarnished Undermine Reals', href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real', wowhead: { kind: 'currency', id: 3469 } }], alternatives: [mightOfTheTimbermaw, defilersLeatherGirdle, highlandersLeatherGirdle, darkmantleBelt, shadowcraftBelt] },
+  feet: { slot: 'Feet', itemId: 226831, name: 'Darkmantle Footpads', quality: 'epic', ...darkmantleSource, enchant: 'Minor Speed', enchantSpellId: 13889, alternatives: [shadowcraftBoots, swiftwalkerBoots, mongooseBoots] },
+  ring1: { slot: 'Ring 1', itemId: 19325, name: "Don Julio's Band", quality: 'epic', source: 'Alterac Valley exalted reputation' },
+  ring2: { slot: 'Ring 2', itemId: 272408, name: "Cutthroat's Signet", quality: 'rare', source: 'Tarnished Undermine Reals', sourceLinks: [{ text: 'Tarnished Undermine Reals', href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real', wowhead: { kind: 'currency', id: 3469 } }], alternatives: [blackstoneRing, tarnishedElvenRing] },
+  ranged: { slot: 'Ranged', itemId: 2100, name: 'Precisely Calibrated Boomstick', quality: 'epic', source: 'BoE Drop', alternatives: [satyrsBow, deepJungleRifle, blackcrow] },
 };
 
 const stormshroudShoulders: GearAlternative = { itemId: 15058, name: 'Stormshroud Shoulders', quality: 'rare', source: 'Elemental Leatherworking (BoE)' };
@@ -305,10 +327,10 @@ const stormshroudPantsAlt: GearAlternative = { itemId: 15057, name: 'Stormshroud
 
 /** The slots the Devilsaur builds (Combat, Subtlety) swap out of the Stormshroud set, with Dawn Armor. */
 const devilsaurSlots = {
-  shoulders: { slot: 'Shoulders', itemId: 226826, name: 'Darkmantle Spaulders', quality: 'rare', ...darkmantleSource, alternatives: [stormshroudShoulders, theramorePauldrons, darkspearPauldrons] },
-  chest: { slot: 'Chest', itemId: 252483, name: 'Dawn Armor', quality: 'epic', bop: true, source: 'Leatherworking', enchant: 'Greater Stats', enchantSpellId: 19988, alternatives: [{ itemId: 226825, name: 'Darkmantle Tunic', quality: 'epic', ...darkmantleSource }, shadowcraftTunic] },
-  hands: { slot: 'Hands', itemId: 15063, name: 'Devilsaur Gauntlets', quality: 'rare', source: 'Leatherworking', enchant: '+10 Agility', enchantSpellId: 20012, alternatives: [stormshroudGloves] },
-  legs: { slot: 'Legs', itemId: 15062, name: 'Devilsaur Leggings', quality: 'rare', source: 'Leatherworking', enchant: '+8 Agility', enchantSpellId: 15401, alternatives: [stormshroudPantsAlt] },
+  shoulders: { slot: 'Shoulders', itemId: 226826, name: 'Darkmantle Spaulders', quality: 'rare', ...darkmantleSource, alternatives: [stormshroudShoulders, theramorePauldrons, darkspearPauldrons, shadowcraftSpaulders] },
+  chest: { slot: 'Chest', itemId: 252483, name: 'Dawn Armor', quality: 'epic', boe: true, source: 'Leatherworking', enchant: 'Greater Stats', enchantSpellId: 19988, alternatives: [{ itemId: 226825, name: 'Darkmantle Tunic', quality: 'epic', ...darkmantleSource }, shadowcraftTunic, timbermawTunic] },
+  hands: { slot: 'Hands', itemId: 15063, name: 'Devilsaur Gauntlets', quality: 'rare', source: 'Leatherworking', enchant: '+10 Agility', enchantSpellId: 20012, alternatives: [stormshroudGloves, darkmantleGrips, shadowcraftGloves] },
+  legs: { slot: 'Legs', itemId: 15062, name: 'Devilsaur Leggings', quality: 'rare', source: 'Leatherworking', enchant: '+8 Agility', enchantSpellId: 15401, alternatives: [stormshroudPantsAlt, shadowcraftPants] },
 } as const satisfies Record<string, GearItem>;
 
 const darkmantlePants: Piece = { itemId: 226827, name: 'Darkmantle Pants', quality: 'rare', ...darkmantleSource };
@@ -336,28 +358,52 @@ export const weapons = {
   flurryAxe: { itemId: 871, name: 'Flurry Axe', quality: 'epic', source: 'BoE Drop' },
 } as const satisfies Record<string, Piece>;
 
-/** Main hand alternatives for the Combat Sinister Strike and Venom builds. Sword of Zeal has no source in the database; it's a BoE drop. */
+/** Main hand alternatives for the Combat Sinister Strike, Venom and both Subtlety Hemo builds. Sword of Zeal has no source in the database; it's a BoE drop. */
 export const combatMainHandAlternatives: GearAlternative[] = [
   weapons.teebus,
   { itemId: 6622, name: 'Sword of Zeal', quality: 'rare', source: 'BoE Drop' },
+  { itemId: 811, name: 'Axe of the Deep Woods', quality: 'epic', source: 'BoE Drop' },
   { itemId: 11684, name: 'Ironfoe', quality: 'epic', source: 'Emperor Dagran Thaurissan (Blackrock Depths)' },
   { itemId: 12940, name: "Dal'Rend's Sacred Charge", quality: 'rare', source: 'Warchief Rend Blackhand (Blackrock Spire)' },
 ];
 
+/** Daggers listed under more than one hand. */
+const alcorsSunrazor: GearAlternative = { itemId: 14555, name: "Alcor's Sunrazor", quality: 'epic', source: 'BoE Drop' };
+const bonescraper: GearAlternative = { itemId: 13368, name: 'Bonescraper', quality: 'rare', source: 'Baron Rivendare (Stratholme)' };
+
 /** Off hand alternatives for the Combat Sinister Strike and Venom builds, ahead of Distracting Dagger. */
 export const combatOffHandAlternatives: GearAlternative[] = [
   { itemId: 12939, name: "Dal'Rend's Tribal Guardian", quality: 'rare', source: 'Warchief Rend Blackhand (Blackrock Spire)' },
+  weapons.felstriker,
+  alcorsSunrazor,
+  bonescraper,
 ];
 
+export const theLobotomizer: GearAlternative = { itemId: 19324, name: 'The Lobotomizer', quality: 'epic', source: 'Alterac Valley exalted reputation' };
 const heartseeker: GearAlternative = { itemId: 12783, name: 'Heartseeker', quality: 'rare', source: 'Blacksmithing' };
 
-/** Main hand dagger alternatives: Assassination Mutilate has these; Backstab and Hemo add Heartseeker. */
+/** Main hand dagger alternatives the dagger builds share; Mutilate adds The Lobotomizer and Heartseeker, Backstab adds Heartseeker. */
 export const daggerMainHandAlternatives: GearAlternative[] = [
-  { itemId: 14555, name: "Alcor's Sunrazor", quality: 'epic', source: 'BoE Drop' },
+  alcorsSunrazor,
   { itemId: 12709, name: "Pip's Skinner", quality: 'rare', source: 'The Beast (Blackrock Spire)' },
-  { itemId: 13368, name: 'Bonescraper', quality: 'rare', source: 'Baron Rivendare (Stratholme)' },
+  bonescraper,
 ];
 export const backstabMainHandAlternatives: GearAlternative[] = [...daggerMainHandAlternatives, heartseeker];
+/** Off hand alternatives for both Subtlety Hemo builds, ahead of Distracting Dagger. */
+export const hemoOffHandAlternatives: GearAlternative[] = [weapons.flurryAxe, bonescraper];
+export const mutilateMainHandAlternatives: GearAlternative[] = [
+  ...daggerMainHandAlternatives,
+  theLobotomizer,
+  heartseeker,
+];
+
+/** Off hand dagger alternatives for Assassination Mutilate. */
+export const mutilateOffHandAlternatives: GearAlternative[] = [
+  { itemId: 286613, name: "King Mosh's Tooth", quality: 'rare', source: "King Mosh (Un'Goro Crater)" },
+  bonescraper,
+  { itemId: 5267, name: 'Scarlet Kris', quality: 'rare', source: 'BoE Drop' },
+  { itemId: 14024, name: 'Frightalon', quality: 'rare', source: 'Kirtonos the Herald (Scholomance)' },
+];
 
 /** A main hand or off hand with its enchant: Crusader or the +15 Agility weapon enchant. */
 const weaponWith = (slot: 'Main hand' | 'Off hand', item: Piece, enchant: 'crusader' | 'agility'): GearItem => ({
@@ -383,11 +429,13 @@ interface PreRaid {
 /** Pre-raid BiS for one build (Best in Slot isn't listed yet). */
 export const preRaidGear = (b: PreRaid): Record<GearSetId, GearItem[]> => {
   const p = preRaidShared;
+  // Distracting Dagger is the off hand alternative wherever it isn't already the pick.
+  const offHandAlternatives = [...(b.offHandAlternatives ?? []), weapons.distractingDagger].filter((a) => a.itemId !== b.offHand[0].itemId);
   const d = b.devilsaur ? devilsaurSlots : undefined;
   return {
     prebis: [
       p.head, p.neck, d ? d.shoulders : p.shoulders, p.back, d ? d.chest : p.chest, p.wrists, d ? d.hands : p.hands, p.waist,
-      d ? d.legs : { slot: 'Legs', ...darkmantlePants, ...legEnchant[b.legs], alternatives: [devilsaurLeggings] },
+      d ? d.legs : { slot: 'Legs', ...darkmantlePants, ...legEnchant[b.legs], alternatives: [devilsaurLeggings, shadowcraftPants] },
       p.feet, p.ring1, p.ring2,
       { slot: 'Trinket 1', ...trinkets.heartOfWyrmthalak },
       { slot: 'Trinket 2', ...b.trinket, alternatives: trinketAlternatives.filter((a) => a.itemId !== b.trinket.itemId) },
@@ -397,8 +445,7 @@ export const preRaidGear = (b: PreRaid): Record<GearSetId, GearItem[]> => {
       },
       {
         ...weaponWith('Off hand', ...b.offHand),
-        // Distracting Dagger is the off hand alternative wherever it isn't already the pick.
-        ...(b.offHand[0].itemId !== weapons.distractingDagger.itemId && { alternatives: [...(b.offHandAlternatives ?? []), weapons.distractingDagger] }),
+        ...(offHandAlternatives.length > 0 && { alternatives: offHandAlternatives }),
       },
       p.ranged,
     ],

@@ -19,7 +19,7 @@ still flagged, so it is the progress tracker.
 ## Status (update as you go)
 
 - Done 2026-11-04: talent trees refreshed; new APL in `scripts/apl/rogue.apl.json`; the five level 60 builds
-  (Assassination Mutilate, Combat Sinister Strike, Combat Backstab, Combat Venom, Subtlety Hemo) have their links
+  (Assassination Mutilate, Combat Sinister Strike, Combat Backstab, Combat Venom, Subtlety Hemo Death Mark) have their links
   (built from screenshots, so no learning order), point splits and rotations. Combat Mutilate and Subtlety Backstab were
   removed. Their stat weights were added after, and `stale` was deleted from all five.
 - Leveling builds were emptied on purpose (`noStats`, `noRotation`, blank calculator link; the old rows and weights are gone,

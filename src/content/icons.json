@@ -519,6 +519,106 @@
     "icon": "inv_boots_08",
     "kind": "item"
   },
+  "item:12587": {
+    "id": 12587,
+    "icon": "inv_helmet_46",
+    "kind": "item"
+  },
+  "item:13404": {
+    "id": 13404,
+    "icon": "inv_misc_bandana_01",
+    "kind": "item"
+  },
+  "item:22340": {
+    "id": 22340,
+    "icon": "inv_jewelry_necklace_04",
+    "kind": "item"
+  },
+  "item:11933": {
+    "id": 11933,
+    "icon": "inv_misc_gem_sapphire_01",
+    "kind": "item"
+  },
+  "item:22008": {
+    "id": 22008,
+    "icon": "inv_shoulder_07",
+    "kind": "item"
+  },
+  "item:16708": {
+    "id": 16708,
+    "icon": "inv_shoulder_07",
+    "kind": "item"
+  },
+  "item:20073": {
+    "id": 20073,
+    "icon": "inv_misc_cape_02",
+    "kind": "item"
+  },
+  "item:20068": {
+    "id": 20068,
+    "icon": "inv_misc_cape_02",
+    "kind": "item"
+  },
+  "item:11626": {
+    "id": 11626,
+    "icon": "inv_misc_cape_18",
+    "kind": "item"
+  },
+  "item:252483": {
+    "id": 252483,
+    "icon": "inv_chest_leather_08",
+    "kind": "item"
+  },
+  "item:252484": {
+    "id": 252484,
+    "icon": "inv_chest_fur",
+    "kind": "item"
+  },
+  "item:18375": {
+    "id": 18375,
+    "icon": "inv_bracer_07",
+    "kind": "item"
+  },
+  "item:13120": {
+    "id": 13120,
+    "icon": "inv_bracer_07",
+    "kind": "item"
+  },
+  "item:226828": {
+    "id": 226828,
+    "icon": "inv_gauntlets_24",
+    "kind": "item"
+  },
+  "item:16712": {
+    "id": 16712,
+    "icon": "inv_gauntlets_24",
+    "kind": "item"
+  },
+  "item:16713": {
+    "id": 16713,
+    "icon": "inv_belt_03",
+    "kind": "item"
+  },
+  "item:16709": {
+    "id": 16709,
+    "icon": "inv_pants_02",
+    "kind": "item"
+  },
+  "item:12553": {
+    "id": 12553,
+    "icon": "inv_boots_02",
+    "kind": "item"
+  },
+  "item:18506": {
+    "id": 18506,
+    "icon": "inv_boots_08",
+    "kind": "item"
+  },
+  "item:12651": {
+    "id": 12651,
+    "icon": "inv_weapon_crossbow_04",
+    "kind": "item"
+  },
   "item:19044": {
     "id": 19044,
     "icon": "inv_belt_09",
@@ -659,11 +759,6 @@
     "icon": "inv_shoulder_07",
     "kind": "item"
   },
-  "item:252483": {
-    "id": 252483,
-    "icon": "inv_chest_leather_08",
-    "kind": "item"
-  },
   "item:226827": {
     "id": 226827,
     "icon": "inv_pants_02",
@@ -709,6 +804,11 @@
     "icon": "inv_sword_39",
     "kind": "item"
   },
+  "item:811": {
+    "id": 811,
+    "icon": "inv_axe_07",
+    "kind": "item"
+  },
   "item:11684": {
     "id": 11684,
     "icon": "spell_frost_frostbrand",
@@ -742,6 +842,26 @@
   "item:13368": {
     "id": 13368,
     "icon": "inv_weapon_shortblade_12",
+    "kind": "item"
+  },
+  "item:19324": {
+    "id": 19324,
+    "icon": "inv_sword_29",
+    "kind": "item"
+  },
+  "item:286613": {
+    "id": 286613,
+    "icon": "inv_weapon_shortblade_10",
+    "kind": "item"
+  },
+  "item:5267": {
+    "id": 5267,
+    "icon": "inv_weapon_shortblade_03",
+    "kind": "item"
+  },
+  "item:14024": {
+    "id": 14024,
+    "icon": "inv_weapon_shortblade_16",
     "kind": "item"
   },
   "item:252428": {
@@ -1319,11 +1439,6 @@
     "icon": "inv_bracer_08",
     "kind": "item"
   },
-  "item:11626": {
-    "id": 11626,
-    "icon": "inv_misc_cape_18",
-    "kind": "item"
-  },
   "item:11629": {
     "id": 11629,
     "icon": "inv_weapon_rifle_07",
@@ -1414,11 +1529,6 @@
     "icon": "inv_weapon_shortblade_12",
     "kind": "item"
   },
-  "item:11933": {
-    "id": 11933,
-    "icon": "inv_misc_gem_sapphire_01",
-    "kind": "item"
-  },
   "item:13212": {
     "id": 13212,
     "icon": "inv_belt_14",
@@ -1462,11 +1572,6 @@
   "item:14636": {
     "id": 14636,
     "icon": "inv_belt_16",
-    "kind": "item"
-  },
-  "item:12587": {
-    "id": 12587,
-    "icon": "inv_helmet_46",
     "kind": "item"
   },
   "item:12963": {
@@ -1617,11 +1722,6 @@
   "item:13286": {
     "id": 13286,
     "icon": "inv_pick_05",
-    "kind": "item"
-  },
-  "item:12553": {
-    "id": 12553,
-    "icon": "inv_boots_02",
     "kind": "item"
   },
   "item:276419": {
