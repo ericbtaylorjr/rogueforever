@@ -206,7 +206,7 @@ export const assassination: Build[] = [
     link: 'https://www.wowhead.com/forever/talent-calc/rogue/vkndmh0053031121135102-02-0052030313210001_t0/2CFDHjKnMs0CFDghJnnnmkPqss1B',
     stats: hemoSealFateStats,
     gear: preRaidGear({
-      trinket: trinkets.handOfJustice,
+      trinket: trinkets.blackhandsBreadth,
       legs: 'agility',
       devilsaur: true,
       mainHand: [weapons.persuader, 'crusader'],

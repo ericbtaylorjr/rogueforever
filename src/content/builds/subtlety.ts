@@ -189,7 +189,7 @@ export const subtlety: Build[] = [
     link: 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd005320011-320003-025210231321101151_t5/0CDEhj1AB2bbCeDGHjKpnMsrTv1F',
     stats: hemoDeathMarkStats,
     gear: preRaidGear({
-      trinket: trinkets.handOfJustice,
+      trinket: trinkets.blackhandsBreadth,
       legs: 'agility',
       devilsaur: true,
       mainHand: [weapons.persuader, 'crusader'],
