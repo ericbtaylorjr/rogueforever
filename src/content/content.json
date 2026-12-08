@@ -801,6 +801,10 @@
   ],
   "changelog": [
     {
+      "date": "Dec 8th, 2026",
+      "text": "Updated the Subtlety Hemo Death Mark build. It now talents Improved Slice and Dice and uses Slice and Dice in the opener and rotation, and the Pre-bis off hand is now Flurry Axe, with Felstriker moved to an alternative. Also refreshed its opener and stat weights. Added a Pro tip with a simpler variant of the build that skips Improved Slice and Dice and Slice and Dice. It does about 2-4% less damage, but is easier to play and less prone to mistakes, which can end up out-damaging the main build when played poorly. Repopulated both the Race performance and Pre-raid BiS performance comparison charts. Added a Lockpicking guide under Raids, with where to level Lockpicking for Alliance and Horde."
+    },
+    {
       "date": "Dec 6th, 2026",
       "text": "Repopulated both the Race performance and Pre-raid BiS performance comparison charts after a scaling coefficient update in WoWSims. The optimal Trinket 2 for Hemo Seal Fate and Hemo Death Mark is now Blackhand's Breadth instead of Hand of Justice, which moves to an alternative."
     },
@@ -961,6 +965,10 @@
         {
           "id": "raid",
           "label": "Raids"
+        },
+        {
+          "id": "lockpicking",
+          "label": "Lockpicking"
         },
         {
           "id": "pvp",

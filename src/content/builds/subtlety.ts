@@ -6,15 +6,15 @@ import { combatMainHandAlternatives, endgameGarroteStep, hemoOffHandAlternatives
 const hemoDeathMarkStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
-    { stat: 'Agility', ep: 1.98 },
-    { stat: 'Expertise Rating', ep: 1.94, op: '>' },
-    { stat: 'Crit Rating', ep: 1.73, op: '>' },
-    { stat: 'Hit Rating', ep: 1.54, op: '>' },
-    { stat: 'Haste Rating', ep: 1.21, op: '>' },
+    { stat: 'Agility', ep: 1.89 },
+    { stat: 'Expertise Rating', ep: 1.85, op: '>' },
+    { stat: 'Crit Rating', ep: 1.6, op: '>' },
+    { stat: 'Hit Rating', ep: 1.47, op: '>' },
     { stat: 'Strength', ep: 1.1, op: '>' },
     { stat: 'Attack Power', ep: 1.0, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.36, op: '>' },
-    { stat: 'Armor Penetration', ep: 0.24, op: '>' },
+    { stat: 'Haste Rating', ep: 0.72, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.4, op: '>' },
+    { stat: 'Armor Penetration', ep: 0.25, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
 };
@@ -67,13 +67,13 @@ const ruptureStep = { press: 'Rupture', note: "With 3 or more combo points, when
  */
 const hemoDeathMarkRotation: Rotation = {
   opener: [
-    'Sprint (-2s)',
-    'Premeditation (-1s)',
-    'Ghostly Strike',
-    { text: 'Evasion + Major Frenzy Potion + Trinket + Racial + Garrote', icon: 'Garrote' },
-    'Death Mark',
+    'Sprint (-3s)',
+    'Premeditation (-2s)',
+    'Slice and Dice (-1s)',
+    { text: 'Evasion + Major Frenzy Potion + Trinket + Racial + Vanish + Garrote', icon: 'Garrote' },
     'Shank',
-    '2x Hemorrhage',
+    'Death Mark',
+    'Hemorrhage to 4CP',
     'Rupture',
   ],
   steps: [
@@ -85,6 +85,10 @@ const hemoDeathMarkRotation: Rotation = {
     { press: 'Death Mark', note: 'With 4 or more combo points.' },
     endgameRuptureStep,
     {
+      press: 'Slice and Dice',
+      note: 'With 1 or more combo points, ONLY when Garrote, Death Mark, and Rupture are already active on the target.',
+    },
+    {
       press: 'Ghostly Strike',
       note: 'With under 5 combo points, when Garrote has 4s or less left, so the next Garrote needs no Stealth.',
     },
@@ -94,6 +98,12 @@ const hemoDeathMarkRotation: Rotation = {
     },
   ],
   tips: [
+    {
+      text: 'A simpler variant of this build is available: skip the Improved Slice and Dice talent and remove Slice and Dice from the rotation. It yields about 2-4% less damage, but is still completely viable and less prone to player error, which may ultimately yield more output than playing the main build poorly.',
+      links: {
+        'simpler variant': 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd005320011-320003-025210231321101151_t5/0CDEhj1AB2bbCeDGHjKpnMsrTv1F',
+      },
+    },
     tip.meleeUptime,
     tip.premeditation,
     { text: 'Trinkets on cooldown. Trolls use Berserking on cooldown too.' },
@@ -184,9 +194,9 @@ export const subtlety: Build[] = [
     rank: 1,
     talents: points(12, 8, 31),
     talentNote:
-      'A Subtlety bleed build: Garrote is kept up at all times (Ghostly Strike lets you reapply it, with Vanish as a backup), Hemorrhage builds combo points, and Shank adds 2 more through Boot Knife. Death Mark and Rupture finish. Open with Premeditation, Ghostly Strike, Garrote, Death Mark, Shank, two Hemorrhages and Rupture.',
+      'A Subtlety bleed build: Garrote is kept up at all times (Ghostly Strike lets you reapply it, with Vanish as a backup), Hemorrhage builds combo points, and Shank adds 2 more through Boot Knife. Death Mark and Rupture finish, and Slice and Dice follows once Garrote, Death Mark and Rupture are all active. Open with Premeditation, Slice and Dice, Garrote, Shank, Death Mark, Hemorrhage to 4 combo points and Rupture.',
     keyTalents: [],
-    link: 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd005320011-320003-025210231321101151_t5/0CDEhj1AB2bbCeDGHjKpnMsrTv1F',
+    link: 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd00530301-320003-025210231321101151_t0_r95/0CDFh1ABF2bbCGeDHjKMnprsTv',
     stats: hemoDeathMarkStats,
     gear: preRaidGear({
       trinket: trinkets.blackhandsBreadth,
@@ -194,8 +204,8 @@ export const subtlety: Build[] = [
       devilsaur: true,
       mainHand: [weapons.persuader, 'crusader'],
       mainHandAlternatives: [weapons.felstriker, ...combatMainHandAlternatives],
-      offHand: [weapons.felstriker, 'crusader'],
-      offHandAlternatives: hemoOffHandAlternatives,
+      offHand: [weapons.flurryAxe, 'crusader'],
+      offHandAlternatives: [weapons.felstriker, ...hemoOffHandAlternatives.filter((a) => a.itemId !== weapons.flurryAxe.itemId)],
     }),
     rotation: hemoDeathMarkRotation,
   },

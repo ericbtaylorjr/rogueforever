@@ -14,6 +14,7 @@ import { Poisons } from './components/sections/Poisons';
 import { Professions } from './components/sections/Professions';
 import { Pvp } from './components/sections/Pvp';
 import { Races } from './components/sections/Races';
+import { Lockpicking } from './components/sections/Lockpicking';
 import { Raids } from './components/sections/Raids';
 import { Rotation } from './components/sections/Rotation';
 import { SpecBoard } from './components/sections/SpecBoard';
@@ -63,6 +64,8 @@ export default function App() {
             <ExposeArmor />
             <Divider />
             <Raids />
+            <Divider />
+            <Lockpicking />
             <Divider />
             <Pvp />
             <Divider />

@@ -27,6 +27,8 @@ export interface RotationStep {
 export interface ProTip {
   text: string;
   sweaty?: boolean;
+  /** Phrases in `text` that link out (phrase to URL). Other spell and item names still link to Wowhead. */
+  links?: Record<string, string>;
 }
 
 /** S best to D worst. `X` is a placeholder for a build that hasn't been graded yet. */

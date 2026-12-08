@@ -1,5 +1,5 @@
 import { specById } from '../../content/content';
-import type { Rotation as RotationData } from '../../content/types';
+import type { ProTip, Rotation as RotationData } from '../../content/types';
 import { rotation as copy } from '../../content/copy';
 import { wowsimsLink } from '../../content/links';
 import { useHandbook, useShownBuild } from '../../state/HandbookProvider';
@@ -14,6 +14,26 @@ import { WowheadText, firstWowheadName } from '../ui/WowheadText';
 function OpenerIcon({ text, icon }: { text: string; icon?: string }) {
   const name = icon ?? firstWowheadName(text);
   return name ? <GameIcon name={name} size={16} /> : null;
+}
+
+/** A pro tip's text: Wowhead links for spells and items, plus any phrases the tip links out itself. */
+function TipText({ tip }: { tip: ProTip }) {
+  const { links } = tip;
+  if (!links) return <WowheadText text={tip.text} />;
+  const pattern = new RegExp(`(${Object.keys(links).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`);
+  return (
+    <>
+      {tip.text.split(pattern).map((part, i) =>
+        links[part] ? (
+          <a key={i} href={links[part]} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2">
+            {part}
+          </a>
+        ) : (
+          <WowheadText key={i} text={part} />
+        ),
+      )}
+    </>
+  );
 }
 
 /** Opener, the repeating rotation and pro tips, once a build has any of them. */
@@ -135,7 +155,7 @@ function RotationDetail({
                       />
                     )}
                     <span>
-                      <WowheadText text={t.text} />
+                      <TipText tip={t} />
                     </span>
                   </li>
                 ))}

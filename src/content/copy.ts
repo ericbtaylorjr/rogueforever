@@ -71,6 +71,7 @@ export const headings: Record<string, string> = {
   professions: 'Professions',
   iea: 'Expose Armor',
   raid: 'Raids',
+  lockpicking: 'Lockpicking',
   pvp: 'PvP',
   tools: 'Tools & UI',
   macros: 'Macros',
@@ -398,6 +399,54 @@ export const raidsCopy = {
   biome: 'Biome type',
   /** Shown until an encounter's mob or biome type is confirmed. */
   unknown: 'TBD',
+} as const;
+
+export const lockpickingCopy = {
+  intro: 'Where to level Lockpicking, by skill range. Each zone links to the location of lockboxes in that zone.',
+  factions: [
+    {
+      faction: 'Alliance',
+      rows: [
+        { range: '1 - 100', zones: [{ name: 'Redridge Mountains', url: 'https://www.wowhead.com/forever/object=178244/practice-lockbox' }] },
+        {
+          range: '100 - 150',
+          zones: [
+            { name: 'Ashenvale', url: 'https://www.wowhead.com/forever/object=179487/waterlogged-footlocker' },
+            { name: 'Durnholde Keep', url: 'https://www.wowhead.com/forever/object=179486/battered-footlocker' },
+          ],
+        },
+        { range: '150 - 225', zones: [{ name: 'Badlands', url: 'https://www.wowhead.com/forever/object=179490/battered-footlocker' }] },
+        {
+          range: '225 - 300',
+          zones: [
+            { name: 'Tanaris', url: 'https://www.wowhead.com/forever/object=179496/dented-footlocker' },
+            { name: 'Searing Gorge', url: 'https://www.wowhead.com/forever/object=179496/dented-footlocker' },
+          ],
+        },
+      ],
+    },
+    {
+      faction: 'Horde',
+      rows: [
+        { range: '1 - 100', zones: [{ name: 'Ratchet', url: 'https://www.wowhead.com/forever/object=123330/buccaneers-strongbox' }] },
+        {
+          range: '100 - 150',
+          zones: [
+            { name: 'Ashenvale', url: 'https://www.wowhead.com/forever/object=179487/waterlogged-footlocker' },
+            { name: 'Durnholde Keep', url: 'https://www.wowhead.com/forever/object=179488/battered-footlocker' },
+          ],
+        },
+        { range: '150 - 225', zones: [{ name: 'Badlands', url: 'https://www.wowhead.com/forever/object=179490/battered-footlocker' }] },
+        {
+          range: '225 - 300',
+          zones: [
+            { name: 'Tanaris', url: 'https://www.wowhead.com/forever/object=179496/dented-footlocker' },
+            { name: 'Searing Gorge', url: 'https://www.wowhead.com/forever/object=179496/dented-footlocker' },
+          ],
+        },
+      ],
+    },
+  ],
 } as const;
 
 export const pvpCopy = {
