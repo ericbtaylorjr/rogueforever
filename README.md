@@ -129,11 +129,16 @@ authored them in markup.
 
 ## Accessibility
 
-Target: WCAG 2.2 AA. Last audited 4 November 2026 with axe-core 4.14 (0 violations at 1440px
-and 390px, dark and light, on three level 60 builds and three leveling builds, plus a recheck of
-Combat and Subtlety Questing after the leveling rebuild) and a 76-stop keyboard walk (every stop
-shows a focus ring), both from `npm run audit:a11y` (see Auditing). Nothing new turned up since
-the 1 November run, whose 4.14 findings were three things the 4.10 audit of 22 October didn't,
+Target: WCAG 2.2 AA. Last audited 8 December 2026 with axe-core 4.14.1 (0 violations at 1440px
+and 390px, in the dark, light and holiday themes, on three level 60 builds and three leveling builds)
+and an 81-stop keyboard walk (every stop shows a focus ring), both from `npm run audit:a11y` (see
+Auditing). Two things came up: the Pre-raid BiS table's scroll area (`overflow-x-auto`, wider than a
+phone) had no keyboard access (axe `scrollable-region-focusable`), so its wrapper, and the race chart's,
+are now focusable `role="region"` elements with a name; and the audit itself was testing light mode
+wrong since the holiday theme became the default (it set `data-theme` after load, which left the app's
+`tone()` colours on the holiday palette and reported 200+ false contrast failures per page). It now
+saves the theme in `localStorage` before load, the way a visitor's choice is stored, and runs all three
+themes. The 1 November run's 4.14 findings were three things the 4.10 audit of 22 October didn't,
 all fixed: the YouTube button's white-on-`#ff0000` text (4.0:1, now `#cc0000`), faint text on a spec-tinted
 active build row (now `text-mute`), and talent order links whose `aria-label` didn't contain
 their visible text (WCAG 2.5.3; the label now starts with it, "14–16 Lightning Reflexes 3/5").
@@ -174,9 +179,9 @@ arrow-key navigation between raid accordion headers (not required by WCAG).
 
 ## Performance
 
-Last measured 4 November 2026 with Lighthouse 13 against the production build
-(`npm run audit:perf`): desktop Performance 100 (FCP 0.2s, LCP 0.7s, CLS 0), throttled mobile
-95–97 (FCP 0.8s, LCP 2.6–2.9s, TBT 50–110ms, CLS 0; it varies by run), about 410 KiB transferred
+Last measured 8 December 2026 with Lighthouse 13 against the production build
+(`npm run audit:perf`): desktop Performance 100 (FCP 0.2s, LCP 0.2s, CLS 0), throttled mobile
+99 (FCP 0.8s, LCP 0.8s, TBT 100–120ms, CLS 0), about 377 KiB transferred
 on mobile. The lab loads are fast; the field data is where the work is. Cloudflare Web Analytics
 (3–4 November): LCP 98% good (P75 881ms; the one 31s sample was a talent tree background image on
 a bad connection), INP 97% good / 2% needs improvement / 1% poor, CLS 99% good. Its Debug View
@@ -209,6 +214,8 @@ next deploy. Not done, on purpose: eager gear icons (the lazy icons are only the
 visitor lands on `#gear`, and eager would load every icon on every visit) and preloading Literata
 (56 KB on the critical path for a heading font).
 
+8 December interaction timing at 4x CPU slowdown on a phone, with the cookie banner answered first (it
+covers the controls on a phone, so the harness now dismisses it): meta tabs 40–48ms, build picker 120ms.
 Earlier, 1 November 2026: Lighthouse mobile 95 (LCP 2.9s, TBT 50ms); Cloudflare FCP 97% good,
 INP 98% good, CLS 99% good. Their Debug View named two slow interactions (232ms and 272ms, mostly presentation delay):
 the Meta breakdown's **Leveling** tab (`#tab-leveling`) and a **build row** in the ranking
@@ -336,7 +343,9 @@ first paint (no flash) and `src/state/ThemeProvider.tsx` owns it afterwards; bot
 ## Security
 
 Static site, no backend, no user input beyond a search box, no third-party scripts beyond
-analytics (below). Last audited 4 November 2026 with `npm run audit:security`: `npm audit` is
+analytics (below). Last audited 8 December 2026 with `npm run audit:security`: all dependencies
+were first brought to the latest stable versions in range (`@types/node` stays on 24 to match the Node 24
+that CI builds with), `npm audit` is
 clean (runtime and dev), the CSP has no `unsafe-inline`/`unsafe-eval` in `script-src`, the
 inline script is pinned by hash, every CSP host is a documented one, actions are pinned to SHAs,
 and no secrets or source maps ship.

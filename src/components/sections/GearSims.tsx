@@ -42,7 +42,13 @@ export function GearSims() {
         <p className="mt-[8px] max-w-[70ch] text-[13px] leading-[1.6] text-mute"><WowheadText text={copy.intro} /></p>
       </div>
 
-      <div className="overflow-x-auto px-[12px] pt-[14px] pb-[4px] sm:px-[18px]">
+      <div
+        role="region"
+        aria-label={copy.title}
+        // A scroll area needs keyboard access (WCAG 2.1.1) when the table is wider than a phone.
+        tabIndex={0}
+        className="overflow-x-auto px-[12px] pt-[14px] pb-[4px] sm:px-[18px]"
+      >
         <table className="w-full min-w-[420px] border-collapse text-[13px]">
           <caption className="sr-only">{copy.title}</caption>
           <thead>

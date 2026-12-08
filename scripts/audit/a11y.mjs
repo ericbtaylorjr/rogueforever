@@ -18,18 +18,20 @@ let failures = 0;
 const pages = only ? PAGES.filter((p) => p.name.includes(only)) : quick ? PAGES.slice(0, 1) : PAGES;
 for (const page of pages) {
   for (const vp of VIEWPORTS) {
-    for (const theme of ['dark', 'light']) {
+    for (const theme of ['dark', 'light', 'christmas']) {
       const ctx = await browser.newContext({
         viewport: { width: vp.width, height: vp.height },
         isMobile: vp.isMobile,
         hasTouch: vp.hasTouch,
-        colorScheme: theme,
+        colorScheme: theme === 'light' ? 'light' : 'dark',
         serviceWorkers: 'block',
       });
+      // Pick the theme the way a visitor's saved choice does, before the page loads: the app reads it at start-up, so
+      // setting data-theme afterwards would leave its colour logic (tone()) on the default holiday theme.
+      await ctx.addInitScript((t) => localStorage.setItem('rc:theme', `${t}@xmas26`), theme);
       const p = await ctx.newPage();
       // The consent banner is part of what a first-time visitor sees, so audit with it showing.
       await p.goto(`${URL_BASE}/${page.query}`, { waitUntil: 'networkidle' });
-      await p.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
       await p.waitForTimeout(800);
       await p.evaluate(axeSource);
       const result = await p.evaluate(() =>

@@ -82,7 +82,8 @@ const cdp = await ctx.newCDPSession(p);
 await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 // Injected before load: the page's CSP refuses inline scripts added afterwards.
 await p.addInitScript({
-  content: `window.__ev = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.interactionId) window.__ev.push({ name: e.name, ms: e.duration, delay: Math.round(e.processingStart - e.startTime), proc: Math.round(e.processingEnd - e.processingStart), target: e.target ? (e.target.id ? '#' + e.target.id : e.target.textContent.trim().slice(0, 30)) : '' }); }).observe({ type: 'event', durationThreshold: 16, buffered: true });`,
+  // The cookie banner is answered up front: on a phone it covers the controls being clicked (the layout-shift runs above still show it).
+  content: `localStorage.setItem('rc:consent', JSON.stringify({ choice: 'denied', at: Date.now() })); window.__ev = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.interactionId) window.__ev.push({ name: e.name, ms: e.duration, delay: Math.round(e.processingStart - e.startTime), proc: Math.round(e.processingEnd - e.processingStart), target: e.target ? (e.target.id ? '#' + e.target.id : e.target.textContent.trim().slice(0, 30)) : '' }); }).observe({ type: 'event', durationThreshold: 16, buffered: true });`,
 });
 await p.goto(`${URL_BASE}/?spec=combat&build=backstab`, { waitUntil: 'networkidle' });
 const steps = [

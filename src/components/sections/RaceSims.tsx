@@ -108,7 +108,12 @@ export function RaceSims() {
               ))}
             </div>
 
-            <div className="overflow-x-auto px-[12px] pt-[14px] pb-[4px] sm:px-[18px]">
+            <div
+              role="region"
+              aria-label={`${spec.name}: ${copy.title}`}
+              tabIndex={0}
+              className="overflow-x-auto px-[12px] pt-[14px] pb-[4px] sm:px-[18px]"
+            >
               <table className="w-full min-w-[320px] border-collapse text-[13px]">
                 <caption className="sr-only">{`${spec.name}: ${copy.title}`}</caption>
                 <thead>
