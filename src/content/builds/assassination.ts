@@ -183,7 +183,7 @@ export const assassination: Build[] = [
     link: 'https://www.wowhead.com/forever/talent-calc/rogue/vkndmh00530311231251031-30230302020103-001_t5',
     stats: mutilateStats,
     gear: preRaidGear({
-      trinket: trinkets.handOfJustice,
+      trinket: trinkets.blackhandsBreadth,
       legs: 'agility',
       mainHand: [weapons.felstriker, 'crusader'],
       mainHandAlternatives: mutilateMainHandAlternatives,

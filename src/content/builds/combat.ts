@@ -243,7 +243,7 @@ export const combat: Build[] = [
     link: 'https://www.wowhead.com/forever/talent-calc/rogue/v200530320241001-320013220201232115_t5',
     stats: venomStats,
     gear: preRaidGear({
-      trinket: trinkets.handOfJustice,
+      trinket: trinkets.blackhandsBreadth,
       legs: 'agility',
       devilsaur: true,
       mainHand: [weapons.persuader, 'crusader'],
@@ -268,7 +268,7 @@ export const combat: Build[] = [
     link: 'https://www.wowhead.com/forever/talent-calc/rogue/v200530320201-3200132202012321551_t5',
     stats: sinisterStrikeStats,
     gear: preRaidGear({
-      trinket: trinkets.handOfJustice,
+      trinket: trinkets.blackhandsBreadth,
       legs: 'agility',
       devilsaur: true,
       mainHand: [weapons.persuader, 'crusader'],
@@ -292,7 +292,7 @@ export const combat: Build[] = [
     link: 'https://www.wowhead.com/forever/talent-calc/rogue/vkndmh005303002-3203030202012321351-005_t5',
     stats: backstabStats,
     gear: preRaidGear({
-      trinket: trinkets.handOfJustice,
+      trinket: trinkets.blackhandsBreadth,
       legs: 'agility',
       devilsaur: true,
       mainHand: [weapons.felstriker, 'crusader'],

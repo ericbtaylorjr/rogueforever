@@ -336,7 +336,19 @@ const devilsaurSlots = {
   legs: { slot: 'Legs', itemId: 15062, name: 'Devilsaur Leggings', quality: 'rare', source: 'Leatherworking', enchant: '+8 Agility', enchantSpellId: 15401, alternatives: [stormshroudPantsAlt, shadowcraftPants] },
 } as const satisfies Record<string, GearItem>;
 
+const stormshroudPants: Piece = { itemId: 15057, name: 'Stormshroud Pants', quality: 'rare', source: 'Elemental Leatherworking (BoE)' };
 const darkmantlePants: Piece = { itemId: 226827, name: 'Darkmantle Pants', quality: 'rare', ...darkmantleSource };
+/** Mutilate's chest: Darkmantle Tunic, with the Stormshroud Armor the shared Pre-raid list uses ahead of it as an alternative. */
+const mutilateChest: GearItem = {
+  slot: 'Chest',
+  itemId: 226825,
+  name: 'Darkmantle Tunic',
+  quality: 'epic',
+  ...darkmantleSource,
+  enchant: 'Greater Stats',
+  enchantSpellId: 19988,
+  alternatives: [{ itemId: 15056, name: 'Stormshroud Armor', quality: 'rare', source: 'Elemental Leatherworking (BoE)' }, shadowcraftTunic, dawnArmor, timbermawTunic],
+};
 /** The leg enchants the builds use (none is also an option). */
 const legEnchant = {
   none: {},
@@ -437,8 +449,8 @@ export const preRaidGear = (b: PreRaid): Record<GearSetId, GearItem[]> => {
   const d = b.devilsaur ? devilsaurSlots : undefined;
   return {
     prebis: [
-      p.head, p.neck, d ? d.shoulders : p.shoulders, p.back, d ? d.chest : p.chest, p.wrists, d ? d.hands : p.hands, p.waist,
-      d ? d.legs : { slot: 'Legs', ...darkmantlePants, ...legEnchant[b.legs], alternatives: [devilsaurLeggings, shadowcraftPants] },
+      p.head, p.neck, d ? d.shoulders : p.shoulders, p.back, d ? d.chest : mutilateChest, p.wrists, d ? d.hands : p.hands, p.waist,
+      d ? d.legs : { slot: 'Legs', ...stormshroudPants, ...legEnchant[b.legs], alternatives: [darkmantlePants, devilsaurLeggings, shadowcraftPants] },
       p.feet, p.ring1, p.ring2,
       { slot: 'Trinket 1', ...trinkets.heartOfWyrmthalak },
       { slot: 'Trinket 2', ...b.trinket, alternatives: trinketAlternatives.filter((a) => a.itemId !== b.trinket.itemId) },

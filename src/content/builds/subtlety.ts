@@ -63,7 +63,7 @@ const ruptureStep = { press: 'Rupture', note: "With 3 or more combo points, when
 
 /**
  * "Subtlety Hemo Death Mark" (slow main hand, Start In Stealth on, Death Mark and Boot Knife talented, Ghostly Strike
- * for Garrote): `npm run apl -- subtlety/hemo-death-mark`. No Eviscerate or Cold Blood in these talents.
+ * for Garrote): `npm run apl -- subtlety/hemo-death-mark`. No Cold Blood in these talents; Eviscerate is only a finisher at the end of the fight.
  */
 const hemoDeathMarkRotation: Rotation = {
   opener: [
@@ -82,7 +82,7 @@ const hemoDeathMarkRotation: Rotation = {
       press: 'Shank',
       note: "On cooldown, whenever you won't cap energy, at 3 combo points or fewer. Boot Knife adds 2 combo points.",
     },
-    { press: 'Death Mark', note: 'With 4 or more combo points.' },
+    { press: 'Death Mark', note: 'With 4 or more combo points and more than 6s left in encounter.' },
     endgameRuptureStep,
     {
       press: 'Slice and Dice',
@@ -96,6 +96,7 @@ const hemoDeathMarkRotation: Rotation = {
       press: 'Hemorrhage',
       note: 'With under 5 combo points, while Garrote has 6s or more left or you have more than 75 energy.',
     },
+    { press: 'Eviscerate', note: 'Only if the fight is about to end and you have more than 3 combo points.' },
   ],
   tips: [
     {
