@@ -528,85 +528,412 @@
       "name": "Hyjal Summit",
       "abbr": "HS",
       "hue": "#5C8A3A",
-      "tag": "Unlocks Dec 9th, 2026",
+      "tag": "20 players",
       "summary": "20-player, 13-boss raid on the summit of Mount Hyjal near Nordrassil. After the opening fight the raid branches into multiple paths.",
       "phases": [],
       "encounters": [
         {
           "name": "Bandalar",
-          "strategy": [],
+          "mobType": "Humanoid",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Nature Protection Potion.",
+                {
+                  "text": "Consider using Dragonfire Potion instead of Major Frenzy Potion.",
+                  "sweaty": true
+                }
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "Stay away from the front of the boss.",
+                "Combat: Blade Flurry cleaves the Treant adds.",
+                {
+                  "text": "Try to align Goblin Sapper Charge and Dragonfire Potion with the Treant adds.",
+                  "sweaty": true
+                },
+                "Heaven's Wrath: run out of the raid for the dispel. Entangling Roots (magic) might overlap and also needs a dispel.",
+                "If your health is low, consider pausing your attacks because of Thorns damage."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Ancient of Decay",
-          "strategy": [],
+          "mobType": "Elemental",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                {
+                  "text": "Skyborne is the optimal race.",
+                  "sweaty": true
+                },
+                "Use Greater Nature Protection Potion."
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "Stay away from the front of the boss.",
+                "Putrefaction cast: move as a raid away from the spawning mushrooms.",
+                "Mycosis debuff: move to the designated drop location and cleanse it to drop the mushrooms.",
+                {
+                  "text": "Consider using Purification Potion.",
+                  "sweaty": true
+                },
+                "Avoid mushrooms on the ground for the duration of the fight."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Time-Lost Battalion",
-          "strategy": [],
+          "mobType": "Humanoid, Giant, Dragonkin",
+          "strategy": [
+            {
+              "heading": "Overview",
+              "lines": [
+                "Keep DPSing each boss until it becomes immune and rotates out."
+              ]
+            },
+            {
+              "heading": "Vaelorian",
+              "lines": [
+                "Avoid the fire pools dropped near the boss."
+              ]
+            },
+            {
+              "heading": "Basaltus (Giant)",
+              "lines": [
+                "Stay away from the front of the boss and move if he turns.",
+                "Avalanche Wave cast: you are knocked up.",
+                {
+                  "text": "Consider using a Snowball to improve uptime.",
+                  "sweaty": true
+                }
+              ]
+            },
+            {
+              "heading": "Astraea (Dragonkin)",
+              "lines": [
+                "Arcane Bloom debuff: drop it away from the raid. It also knocks you up.",
+                {
+                  "text": "Consider using a Snowball to improve uptime.",
+                  "sweaty": true
+                },
+                "Prismatic Aegis cast: dodge orbs."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Sylvestris Dusksong",
-          "strategy": [],
+          "mobType": "Humanoid, Beast",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                {
+                  "text": "Dwarf or Troll are the optimal races.",
+                  "sweaty": true
+                },
+                "Use Greater Nature Protection Potion."
+              ]
+            },
+            {
+              "heading": "Phase 1: Sylvestris (Humanoid)",
+              "lines": [
+                "Consider melee stack groups to mitigate Ricochet damage."
+              ]
+            },
+            {
+              "heading": "Phase 2: Stormwraith (Beast)",
+              "lines": [
+                "Sylvestris takes 99% less damage when the gryphon lands, so swap to the Stormwraith.",
+                "Ruination curse debuff needs to be dispelled.",
+                {
+                  "text": "Consider using a Purification Potion to remove the curse.",
+                  "sweaty": true
+                }
+              ]
+            },
+            {
+              "heading": "Phase 3: Both",
+              "lines": [
+                "Cleave and multi-dot until both are dead."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Old Gloomlurker",
-          "strategy": [],
+          "mobType": "Elemental",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                {
+                  "text": "Skyborne is the optimal race.",
+                  "sweaty": true
+                },
+                "Use Greater Nature Protection Potion."
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "If you are on the boss, burn it down as single target.",
+                "If you are on the adds, move with the group to kill them quickly."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Gharalis the Abyssal",
-          "strategy": [],
+          "mobType": "Undead",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Nature Protection Potion or Greater Shadow Protection Potion."
+              ]
+            },
+            {
+              "heading": "Phase A (Crocodile)",
+              "lines": [
+                "Stay away from the front and avoid the purple pools (Rotting Spit).",
+                "Boiling Scream is a raid-wide DoT.",
+                "Reeking Miasma debuff: run into the water."
+              ]
+            },
+            {
+              "heading": "Phase B (Ghost)",
+              "lines": [
+                "Align cooldowns to burn the boss down to 40% and win.",
+                "If the DPS check fails, the fight goes back to Phase A."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Kathris the Haunted",
-          "strategy": [],
+          "mobType": "Undead",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Shadow Protection Potion."
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "Interrupt the Shriek cast.",
+                "Stand at max melee range to avoid Fear during Soul Tether.",
+                "Soul Rip debuff then Soul Tether channel: run far out to drop the pool and spawn an add.",
+                "You can stack the drops, then cleave or stun the adds."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Anara Chillwind",
-          "strategy": [],
+          "mobType": "Humanoid",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Arcane Protection Potion and Greater Shadow Protection Potion."
+              ]
+            },
+            {
+              "heading": "Phase A (Lunar)",
+              "lines": [
+                "Lunar Mark debuff: run out, it drops a pulsing star when dispelled.",
+                "Starfall cast: the raid rotates away from the previous spot.",
+                "Lunar Cascade cast: this is the phase transition. It knocks you back 3 times, so move to the boss."
+              ]
+            },
+            {
+              "heading": "Phase B (Umbral)",
+              "lines": [
+                "Umbral Mark debuff: run out and drop the vacuum portal.",
+                "Consider saving Sprint for positioning mistakes.",
+                "Singularity channel: you are pulled in, so move away from the boss."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Elder Minderel",
-          "strategy": [],
+          "mobType": "Humanoid",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Arcane Protection Potion."
+              ]
+            },
+            {
+              "heading": "Phase 1 (Heal / Adds)",
+              "lines": [
+                "Focus the priority Huntress.",
+                "Lucent Beam cast: run away from the mob, since the beam drops under it.",
+                "Lunar Rage channel at 50%: swap to the other Huntress.",
+                "Once both Huntresses are dead, clean up the rest of the adds.",
+                "Chain crowd control on the Druid of the Claw if it is up."
+              ]
+            },
+            {
+              "heading": "Phase 2 (Boss)",
+              "lines": [
+                "Cyclone cast: move away from the front and dodge the cyclone."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Tracker Stillwind",
-          "strategy": [],
+          "mobType": "Humanoid",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Frost Protection Potion and Greater Fire Protection Potion."
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "Multi-Shot cast: move away from the front.",
+                "Freezing Arrow cast: avoid the frost traps.",
+                "Howling Wind cast: a slight pushback, then a large pushback in the same direction.",
+                "Don't get knocked into the traps.",
+                {
+                  "text": "Using Snowball to reduce large pushback might be an optimization.",
+                  "sweaty": true
+                }
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Council of Thorns",
-          "strategy": [],
+          "tip": "This strategy is not optimized yet and may change.",
+          "mobType": "Humanoid",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Nature Protection Potion."
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "DPS down each boss one by one, spread far apart.",
+                "Kill the priority boss.",
+                "If it somehow gets Barkskin, swap to another boss until it falls off. It shouldn't, as Elder is tanked far away."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Nythus the Dreambound",
-          "strategy": [],
+          "mobType": "Dragonkin",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Nature Protection Potion."
+              ]
+            },
+            {
+              "heading": "Normal phase",
+              "lines": [
+                "Stay to the side or rear of the boss.",
+                "Consider melee clumps to mitigate Emerald Lightning chaining.",
+                "Prioritize killing the Brambles if assigned. Be careful with the Emerald Lightning chain, and crowd control resets the channel."
+              ]
+            },
+            {
+              "heading": "Dream phase (100 energy)",
+              "lines": [
+                "Be more careful, as the boss does more damage.",
+                "Pool cooldowns for the end of the phase, when the boss is stunned for 10s and takes 100% damage.",
+                {
+                  "text": "Use Goblin Sapper Charge during that stun.",
+                  "sweaty": true
+                }
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "The Wild King",
-          "strategy": [],
+          "mobType": "Humanoid",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Nature Protection Potion."
+              ]
+            },
+            {
+              "heading": "Phase 1",
+              "lines": [
+                "Raven form: periodic fear.",
+                "Rhino form: charge then AoE, so move away.",
+                "Spider form: stack for the web wraps, then break out."
+              ]
+            },
+            {
+              "heading": "Phase 2 (60%): Convoke the Spirits",
+              "lines": [
+                "Additionally, kite the fixated wisps through the boss.",
+                {
+                  "text": "Use Goblin Sapper Charge during the Spider form web wrap to include the wisp damage as well.",
+                  "sweaty": true
+                }
+              ]
+            },
+            {
+              "heading": "Phase 3 (45%): Wild Form",
+              "lines": [
+                "Stay at max melee range behind the boss to avoid chain lightning on the main tank.",
+                "Avoid the green puddles.",
+                "The fear from Raven form continues."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         }
@@ -616,37 +943,133 @@
       "name": "Barrow Deeps",
       "abbr": "BD",
       "hue": "#4A2E6E",
-      "tag": "Unlocks Dec 9th, 2026",
+      "tag": "10 players",
       "summary": "10-player, 8-boss raid in the prison beneath Kalimdor that held Illidan for 10,000 years. Entrances in Mount Hyjal, Winterspring and Blackmaw Hold.",
       "phases": [],
       "encounters": [
         {
           "name": "Chillhowl",
-          "strategy": [],
+          "mobType": "Beast",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                {
+                  "text": "Dwarf or Troll are the optimal races.",
+                  "sweaty": true
+                },
+                "Use Greater Frost Protection Potion."
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "Stay spread 5 yards apart for the whole encounter.",
+                "Snowlder Toss cast: if targeted, move out, then go back to your spread spot.",
+                "Frigid Squall channel: run away from the boss, out of the Blizzard.",
+                "Once it is over, wait for Furious Smash, then move with the boss.",
+                "Rinse and repeat."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Elder Tangleclaw",
-          "strategy": [],
+          "mobType": "Humanoid",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Nature Protection Potion and Greater Fire Protection Potion."
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "Stay spread 5 yards apart for the whole encounter.",
+                "Prioritize killing the totems: Fire, then Water, then Wind, then Earth.",
+                "Break nearby players out of the Water totem bubble.",
+                "Ignore the adds."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
-          "name": "Khalith the Dreadspinner",
-          "strategy": [],
+          "name": "Khalith the Dreadspinner & Broodweaver Arrax",
+          "mobType": "Beast",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                {
+                  "text": "Dwarf or Troll are the optimal races.",
+                  "sweaty": true
+                },
+                "Use Greater Nature Protection Potion to help mitigate the Ruinous Blight AoE damage."
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "Kill both bosses at the same time.",
+                "If you are fixated, kite Khalith tightly around Arrax for cleave damage.",
+                "Avoid the webs on the floor, as they slow you.",
+                "If your fixate is caught, break out of the trap."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Well of Sorrow",
-          "strategy": [],
+          "mobType": "Elemental",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                {
+                  "text": "Skyborne is the optimal race.",
+                  "sweaty": true
+                },
+                "Use Greater Frost Protection Potion."
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "Stay spread 8 yards around the boss.",
+                "Save cooldowns for the Power Overwhelming debuff (it is random).",
+                "Cleanse the debuff by stepping into a tear pool when your stacks get too high."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
         {
           "name": "Amethrax",
-          "strategy": [],
+          "mobType": "Giant",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Arcane Protection Potion.",
+                "Have Limited Invulnerability Potion ready for threat issues."
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "Stay behind the boss at all times.",
+                "Amethyst Explosion cast: move with the tank to the next position."
+              ]
+            }
+          ],
           "drops": [],
           "gear": []
         },
@@ -674,7 +1097,7 @@
       "name": "Onyxia's Lair",
       "abbr": "ONY",
       "hue": "#8E3A22",
-      "tag": "Unlocks Dec 9th, 2026",
+      "tag": "40 players",
       "summary": "Classic's 40-player raid returns with its attunement intact. Every raider needs the Drakefire Amulet in their bags to enter.",
       "phases": [
         {
@@ -702,9 +1125,14 @@
       "encounters": [
         {
           "name": "Onyxia",
-          "tip": "This strategy reflects the Classic encounter. It will be refined to the Forever version once it's live and we have the data.",
           "mobType": "Dragonkin",
           "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Use Greater Fire Protection Potion."
+              ]
+            },
             {
               "heading": "Starting ground phase (100%)",
               "lines": [
@@ -724,11 +1152,14 @@
             {
               "heading": "Final ground phase (40%)",
               "lines": [
-                "When the boss lands it casts Bellowing Roar. Use Vanish just before it ends.",
-                "Vanish drops any threat you have, but timed properly you also won't get feared.",
+                "When the boss lands it casts Bellowing Roar. Use Vanish just before it ends to drop your threat and avoid getting feared.",
                 "If done properly, start burning the boss immediately.",
                 "Stay on the side of the boss and reposition after fears.",
-                "Kill adds if the raid lead asks you to, otherwise kill the boss."
+                "Kill adds if the raid lead asks you to, otherwise kill the boss.",
+                {
+                  "text": "Have a Snowball ready to use if you happen to get knocked back to save a potential disaster.",
+                  "sweaty": true
+                }
               ]
             }
           ],
@@ -800,6 +1231,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "Dec 11th, 2026",
+      "text": "Added the initial Rogue guides for Barrow Deeps, Hyjal Summit and Onyxia's Lair. Each encounter now has a Rogue Strategy by phase with the mob type, recommended consumables linked to Wowhead, and sweaty tips for the extra edge. More efficient strategies, tips and information will be added as they are validated and become available."
+    },
     {
       "date": "Dec 9th, 2026",
       "text": "Repopulated both the Race performance and Pre-raid BiS performance comparison charts following the recent nerf to the Undead racial. Undead is still the best race for every build on 3 and 5 minute encounters, but by a smaller margin, and Night Elf or Gnome now come out ahead for some builds at 2 minutes. The gap between races has narrowed almost across the board. Subtlety Hemo Death Mark is still the top build at every encounter length."

@@ -79,6 +79,8 @@ const pinned = [
 ].map(([name, id]) => ({ name, id, kind: 'spell' }));
 pinned.push({ name: 'Major Frenzy Potion', id: 250943, kind: 'item' });
 pinned.push({ name: 'Thrash Blade', id: 17705, kind: 'item' });
+// Named in raid strategies (content.json), pinned by id because a name search can land on another item.
+pinned.push({ name: 'Snowball', id: 17202, kind: 'item' });
 // Poisons, pinned to the top rank (a name search lands on rank I) plus the Forever-only ones.
 for (const [name, id] of [
   ['Instant Poison', 8928],

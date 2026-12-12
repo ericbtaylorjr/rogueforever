@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { raids } from '../../content/content';
 import { raidsCopy as copy } from '../../content/copy';
 import { qualityColor, wowheadUrl } from '../../content/gear';
-import type { Encounter, EncounterItem, Raid } from '../../content/types';
+import type { Encounter, EncounterItem, Raid, StrategyPhase } from '../../content/types';
 import { track } from '../../lib/analytics';
 import { useHandbook } from '../../state/HandbookProvider';
 import { useTheme } from '../../state/ThemeProvider';
+import { Droplet } from '../ui/Droplet';
 import { GameIcon } from '../ui/GameIcon';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Tip } from '../ui/Tip';
@@ -98,23 +99,31 @@ function EncounterCard({
 }
 
 function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
-  const bullets = (lines: string[]) => (
+  const { sweaty } = useHandbook();
+  const bullets = (lines: StrategyPhase['lines']) => (
     <ul className="flex flex-col gap-[8px]">
-      {lines.map((l) => (
-        <li
-          key={l}
-          className="flex items-baseline gap-[9px] text-[12.5px] leading-[1.55] text-prose"
-        >
-          <span
-            aria-hidden="true"
-            className="mt-[6px] size-[4px] shrink-0 rounded-full"
-            style={{ background: hue }}
-          />
-          <span>
-            <WowheadText text={l} />
-          </span>
-        </li>
-      ))}
+      {lines
+        .map((l) => (typeof l === 'string' ? { text: l, sweaty: false } : l))
+        .filter((l) => sweaty || !l.sweaty)
+        .map((l) => (
+          <li
+            key={l.text}
+            className="flex items-baseline gap-[9px] text-[12.5px] leading-[1.55] text-prose"
+          >
+            {l.sweaty ? (
+              <Droplet size={7} className="translate-y-[1px]" />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="mt-[6px] size-[4px] shrink-0 rounded-full"
+                style={{ background: hue }}
+              />
+            )}
+            <span>
+              <WowheadText text={l.text} />
+            </span>
+          </li>
+        ))}
     </ul>
   );
   return (

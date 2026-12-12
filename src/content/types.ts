@@ -175,7 +175,8 @@ export interface EncounterItem {
 /** One phase of a fight's strategy: a sub-heading (with the health % where it matters) and short bullets. */
 export interface StrategyPhase {
   heading: string;
-  lines: string[];
+  /** A plain string, or `{ text, sweaty: true }` for a bullet that only shows while sweaty tips are on. */
+  lines: (string | { text: string; sweaty: true })[];
 }
 
 /** One boss fight. Empty sections render a "coming soon" line, so an encounter can be filled in piece by piece. */

@@ -459,6 +459,11 @@
     "icon": "inv_sword_36",
     "kind": "item"
   },
+  "Snowball": {
+    "id": 17202,
+    "icon": "inv_ammo_snowball",
+    "kind": "item"
+  },
   "Occult Poison II": {
     "id": 234444,
     "icon": "spell_holy_nullifydisease",
