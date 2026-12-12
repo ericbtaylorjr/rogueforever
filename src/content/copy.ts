@@ -387,12 +387,13 @@ export const exposeArmor = {
 
 export const raidsCopy = {
   intro:
-    "The three raids covered here. Each lists its encounters. Open one for a quick Rogue strategy, notable drops and gear to consider as they're added; sections that aren't written yet say so.",
+    "The three raids covered here. Each lists its encounters. Open one for a quick Rogue strategy, Rogue drops and gear to consider as they're added; sections that aren't written yet say so.",
   /** Rendered with <Tip>, which adds the "Tip:" label. */
   tip: "These guides will be updated as more efficient, effective strategies are established, so please expect regular changes in the first few weeks of any new content.",
   encounters: 'Encounters',
   strategy: 'Rogue Strategy',
-  drops: 'Notable drops',
+  drops: 'Rogue Drops',
+  dropCols: { item: 'Item', slot: 'Slot', value: 'Value' },
   gear: 'Gear to consider using',
   soon: 'Coming soon.',
   mobType: 'Mob type',

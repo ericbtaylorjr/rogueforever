@@ -98,8 +98,10 @@ const levelingJson = JSON.parse(readFileSync(root('src/content/leveling-gear.jso
 const levelingItems = Object.values(levelingJson.builds ?? {}).flat();
 /** Items the game database has but Wowhead doesn't list yet: the research gives their icon name, since Wowhead can't. */
 const unlistedIcons = new Map(levelingItems.filter((i) => i.noWowhead && i.icon).map((i) => [i.itemId, i.icon]));
+// Raid drops and gear are listed in content.json.
+const raidItemIds = content.raids.flatMap((r) => r.encounters.flatMap((e) => [...e.drops, ...e.gear].map((i) => i.itemId)));
 const gearIds = [
-  ...new Set([...[...gearSrc.matchAll(/itemId: (\d+)/g)].map((m) => Number(m[1])), ...levelingItems.map((i) => i.itemId)]),
+  ...new Set([...raidItemIds, ...[...gearSrc.matchAll(/itemId: (\d+)/g)].map((m) => Number(m[1])), ...levelingItems.map((i) => i.itemId)]),
 ];
 
 async function search(name, type) {
