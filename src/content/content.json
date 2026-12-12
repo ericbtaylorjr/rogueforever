@@ -720,6 +720,11 @@
           "drops": [],
           "gear": [
             {
+              "itemId": 19289,
+              "name": "Darkmoon Card: Maelstrom",
+              "quality": "epic"
+            },
+            {
               "itemId": 280071,
               "name": "Flamebreak Talisman",
               "quality": "rare"

@@ -539,6 +539,11 @@
     "icon": "inv_weapon_bow_03",
     "kind": "item"
   },
+  "item:19289": {
+    "id": 19289,
+    "icon": "inv_misc_ticket_tarot_maelstrom_01",
+    "kind": "item"
+  },
   "item:18202": {
     "id": 18202,
     "icon": "inv_misc_monsterclaw_04",
