@@ -539,6 +539,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
                 {
                   "text": "Dwarf or Troll are the optimal races.",
                   "sweaty": true
@@ -592,6 +593,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark (you could run Combat and cleave boss from totems or Mutilate for easier swapping to help raid)",
                 "Use Greater Nature Protection Potion and Greater Fire Protection Potion."
               ]
             },
@@ -628,6 +630,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark (Combat may compete based on fight length and cleave uptime)",
                 {
                   "text": "Dwarf or Troll are the optimal races.",
                   "sweaty": true
@@ -674,6 +677,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Assassination Mutilate",
                 {
                   "text": "Skyborne is the optimal race.",
                   "sweaty": true
@@ -700,6 +704,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
                 "Use Greater Arcane Protection Potion.",
                 "Have Limited Invulnerability Potion ready for threat issues."
               ]
@@ -750,6 +755,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
                 "Use Greater Nature Protection Potion.",
                 {
                   "text": "Consider using Dragonfire Potion instead of Major Frenzy Potion.",
@@ -806,6 +812,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
                 {
                   "text": "Skyborne is the optimal race.",
                   "sweaty": true
@@ -847,6 +854,12 @@
           "name": "Time-Lost Battalion",
           "mobType": "Humanoid, Giant, Dragonkin",
           "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark (tunnel boss) or Combat / Assassination Mutilate (help w/ adds)"
+              ]
+            },
             {
               "heading": "Overview",
               "lines": [
@@ -917,6 +930,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark (possibly Combat if kill time is short)",
                 {
                   "text": "Dwarf or Troll are the optimal races.",
                   "sweaty": true
@@ -977,6 +991,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark (boss group) or Assassination Mutilate (add group)",
                 {
                   "text": "Skyborne is the optimal race.",
                   "sweaty": true
@@ -1033,6 +1048,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
                 "Use Greater Nature Protection Potion or Greater Shadow Protection Potion."
               ]
             },
@@ -1075,6 +1091,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
                 "Use Greater Shadow Protection Potion."
               ]
             },
@@ -1111,6 +1128,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
                 "Use Greater Arcane Protection Potion and Greater Shadow Protection Potion."
               ]
             },
@@ -1148,6 +1166,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark or Assassination Mutilate",
                 "Use Greater Arcane Protection Potion."
               ]
             },
@@ -1191,6 +1210,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
                 "Use Greater Frost Protection Potion and Greater Fire Protection Potion."
               ]
             },
@@ -1238,6 +1258,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark (subject to change as strat evolves)",
                 "Use Greater Nature Protection Potion."
               ]
             },
@@ -1260,6 +1281,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
                 "Use Greater Nature Protection Potion."
               ]
             },
@@ -1300,6 +1322,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
                 "Use Greater Nature Protection Potion."
               ]
             },
@@ -1379,6 +1402,7 @@
             {
               "heading": "Preparation",
               "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
                 "Use Greater Fire Protection Potion."
               ]
             },
@@ -1517,6 +1541,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "Dec 12th, 2026",
+      "text": "Added an Optimal Spec recommendation to the Preparation section of each raid encounter's Rogue Strategy. These will be updated to reflect actual log data as strategies stabilize and more efficient approaches surface."
+    },
     {
       "date": "Dec 11th, 2026",
       "text": "Added the initial Rogue guides for Barrow Deeps, Hyjal Summit and Onyxia's Lair. Each encounter now has a Rogue Strategy by phase with the mob type, recommended consumables linked to Wowhead, and sweaty tips for the extra edge. More efficient strategies, tips and information will be added as they are validated and become available."

@@ -161,7 +161,8 @@ function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
               />
             )}
             <span>
-              <WowheadText text={l.text} />
+              {/* Build names (Death Mark, Mutilate) aren't links here, just the spec's name. */}
+              {l.text.startsWith('Optimal Spec:') ? l.text : <WowheadText text={l.text} />}
             </span>
           </li>
         ))}
