@@ -40,31 +40,22 @@ function Caret({ open, size = 26 }: { open: boolean; size?: number }) {
   );
 }
 
-function ItemRow({ item }: { item: EncounterItem }) {
+/** An item's icon and quality-coloured name, linked to Wowhead with a tooltip. Shared by the drops table and the gear list. */
+function ItemLink({ item }: { item: EncounterItem }) {
   const { bind } = useTooltip();
   const { tone } = useTheme();
   return (
-    <li>
-      <a
-        href={wowheadUrl(item.itemId)}
-        target="_blank"
-        rel="noreferrer"
-        className="flex min-w-0 items-center gap-[10px] text-[13px] font-semibold"
-        style={{ color: tone(qualityColor[item.quality]) }}
-        {...bind({
-          name: item.name,
-          kind: 'Item',
-          note: item.note,
-          wowhead: { kind: 'item', id: item.itemId },
-        })}
-      >
-        <GameIcon name={`item:${item.itemId}`} size={24} />
-        <span className="truncate">{item.name}</span>
-      </a>
-      {item.note && (
-        <p className="mt-[3px] pl-[34px] text-[12px] leading-[1.5] text-faint">{item.note}</p>
-      )}
-    </li>
+    <a
+      href={wowheadUrl(item.itemId)}
+      target="_blank"
+      rel="noreferrer"
+      className="flex min-w-0 items-center gap-[10px] text-[13px] font-semibold"
+      style={{ color: tone(qualityColor[item.quality]) }}
+      {...bind({ name: item.name, kind: 'Item', note: item.note, wowhead: { kind: 'item', id: item.itemId } })}
+    >
+      <GameIcon name={`item:${item.itemId}`} size={24} />
+      <span className="truncate">{item.name}</span>
+    </a>
   );
 }
 
@@ -78,22 +69,10 @@ const VALUE_COLOR: Record<DropValue, string> = {
 
 /** One drop: the same icon and tooltip link as the gear table, then its slot and how good it is for a Rogue. */
 function DropRow({ item }: { item: EncounterItem }) {
-  const { bind } = useTooltip();
-  const { tone } = useTheme();
   return (
     <div role="row" className="grid items-center border-t border-line py-[8px]" style={{ gridTemplateColumns: DROPS_GRID }}>
       <span role="cell" className="min-w-0">
-        <a
-          href={wowheadUrl(item.itemId)}
-          target="_blank"
-          rel="noreferrer"
-          className="flex min-w-0 items-center gap-[10px] text-[13px] font-semibold"
-          style={{ color: tone(qualityColor[item.quality]) }}
-          {...bind({ name: item.name, kind: 'Item', note: item.note, wowhead: { kind: 'item', id: item.itemId } })}
-        >
-          <GameIcon name={`item:${item.itemId}`} size={24} />
-          <span className="truncate">{item.name}</span>
-        </a>
+        <ItemLink item={item} />
       </span>
       <span role="cell" className="text-[12.5px] text-prose">
         {item.slot ?? 'TBD'}
@@ -218,9 +197,12 @@ function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
         </EncounterCard>
       </div>
       <EncounterCard title={copy.gear} hue={hue} empty={e.gear.length === 0}>
-        <ul className="flex flex-col gap-[10px]">
+        <p className="mb-[12px] text-[12.5px] leading-[1.55] text-prose">{copy.gearNote}</p>
+        <ul className="flex flex-wrap items-center gap-x-[20px] gap-y-[10px]">
           {e.gear.map((i) => (
-            <ItemRow key={i.itemId} item={i} />
+            <li key={i.itemId} className="min-w-0">
+              <ItemLink item={i} />
+            </li>
           ))}
         </ul>
       </EncounterCard>

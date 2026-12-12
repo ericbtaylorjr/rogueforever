@@ -584,7 +584,13 @@
               "slot": "Waist"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 286613,
+              "name": "King Mosh's Tooth",
+              "quality": "rare"
+            }
+          ]
         },
         {
           "name": "Elder Tangleclaw",
@@ -621,7 +627,18 @@
               "slot": "Legs"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Khalith the Dreadspinner & Broodweaver Arrax",
@@ -668,7 +685,13 @@
               "slot": "Chest"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 286613,
+              "name": "King Mosh's Tooth",
+              "quality": "rare"
+            }
+          ]
         },
         {
           "name": "Well of Sorrow",
@@ -695,7 +718,23 @@
             }
           ],
           "drops": [],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 280071,
+              "name": "Flamebreak Talisman",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278227,
+              "name": "Dreadmire Hatchet",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18323,
+              "name": "Satyr's Bow",
+              "quality": "rare"
+            }
+          ]
         },
         {
           "name": "Amethrax",
@@ -803,7 +842,18 @@
               "slot": "Feet"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Ancient of Decay",
@@ -848,7 +898,23 @@
               "slot": "Head"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 280071,
+              "name": "Flamebreak Talisman",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278227,
+              "name": "Dreadmire Hatchet",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18323,
+              "name": "Satyr's Bow",
+              "quality": "rare"
+            }
+          ]
         },
         {
           "name": "Time-Lost Battalion",
@@ -921,7 +987,28 @@
               "slot": "Hands"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278461,
+              "name": "Secare'alas, Edge of Shattering Skies",
+              "quality": "epic"
+            },
+            {
+              "itemId": 228165,
+              "name": "Dragonslayer's Javelin",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Sylvestris Dusksong",
@@ -982,7 +1069,23 @@
               "slot": "Legs"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 286613,
+              "name": "King Mosh's Tooth",
+              "quality": "rare"
+            },
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Old Gloomlurker",
@@ -1039,7 +1142,23 @@
               "slot": "Feet"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 280071,
+              "name": "Flamebreak Talisman",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278227,
+              "name": "Dreadmire Hatchet",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18323,
+              "name": "Satyr's Bow",
+              "quality": "rare"
+            }
+          ]
         },
         {
           "name": "Gharalis the Abyssal",
@@ -1082,7 +1201,33 @@
               "slot": "Wrist"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 13209,
+              "name": "Seal of the Dawn",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278435,
+              "name": "Bands of the Abyss",
+              "quality": "epic"
+            },
+            {
+              "itemId": 13246,
+              "name": "Argent Avenger",
+              "quality": "rare"
+            },
+            {
+              "itemId": 13382,
+              "name": "Cannonball Runner",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278260,
+              "name": "Wraithfang Knives",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Kathris the Haunted",
@@ -1119,7 +1264,33 @@
               "slot": "Shoulder"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 13209,
+              "name": "Seal of the Dawn",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278435,
+              "name": "Bands of the Abyss",
+              "quality": "epic"
+            },
+            {
+              "itemId": 13246,
+              "name": "Argent Avenger",
+              "quality": "rare"
+            },
+            {
+              "itemId": 13382,
+              "name": "Cannonball Runner",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278260,
+              "name": "Wraithfang Knives",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Anara Chillwind",
@@ -1157,7 +1328,18 @@
               "slot": "Wrist"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Elder Minderel",
@@ -1201,7 +1383,18 @@
               "slot": "Feet"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Tracker Stillwind",
@@ -1248,7 +1441,18 @@
               "slot": "Feet"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Council of Thorns",
@@ -1272,7 +1476,18 @@
             }
           ],
           "drops": [],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Nythus the Dreambound",
@@ -1313,7 +1528,18 @@
               "slot": "Neck"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 278461,
+              "name": "Secare'alas, Edge of Shattering Skies",
+              "quality": "epic"
+            },
+            {
+              "itemId": 228165,
+              "name": "Dragonslayer's Javelin",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "The Wild King",
@@ -1361,7 +1587,18 @@
               "slot": "Chest"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            }
+          ]
         }
       ]
     },
@@ -1474,7 +1711,18 @@
               "slot": "Neck"
             }
           ],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 278461,
+              "name": "Secare'alas, Edge of Shattering Skies",
+              "quality": "epic"
+            },
+            {
+              "itemId": 228165,
+              "name": "Dragonslayer's Javelin",
+              "quality": "epic"
+            }
+          ]
         }
       ]
     }
@@ -1543,7 +1791,7 @@
   "changelog": [
     {
       "date": "Dec 12th, 2026",
-      "text": "Added an Optimal Spec recommendation to the Preparation section of each raid encounter's Rogue Strategy. These will be updated to reflect actual log data as strategies stabilize and more efficient approaches surface."
+      "text": "Added an Optimal Spec recommendation to the Preparation section of each raid encounter's Rogue Strategy. These will be updated to reflect actual log data as strategies stabilize and more efficient approaches surface. Added the initial round of Gear to consider recommendations for each raid encounter, based on its mob type. These are items with conditional bonuses that can raise your damage against that type of boss. The list sits inline under a reminder to sim these items, since the gain depends on your gear, spec and kill time. Biome recommendations will be added in the future as they are validated."
     },
     {
       "date": "Dec 11th, 2026",

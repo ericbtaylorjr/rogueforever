@@ -395,6 +395,9 @@ export const raidsCopy = {
   drops: 'Rogue Drops',
   dropCols: { item: 'Item', slot: 'Slot', value: 'Value' },
   gear: 'Gear to consider using',
+  /** Under the gear heading: these are boss-specific conditional bonuses, so they have to be simmed. */
+  gearNote:
+    'Each of these is a potential DPS increase specifically for this boss, based on its conditional biome and mob type affixes. Always sim your own gear with these options to see whether each is an increase for you; results vary with your gear, spec and kill time.',
   soon: 'Coming soon.',
   mobType: 'Mob type',
   biome: 'Biome type',
