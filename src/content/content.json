@@ -1664,17 +1664,18 @@
             {
               "heading": "Air phase (65%)",
               "lines": [
-                "Follow the boss to keep your uptime while it is in the air.",
-                "Stay away from the tank, so you don't wipe their threat if Fireball targets you.",
+                "Follow the boss while she walks back and into air",
+                "Swap to big adds once Tanks have. Run out during their Blast Nova cast.",
+                "If boss is close enough to ground, get some damage in, else clean up whelps.",
+                "Add boss as Focus target and if Fireball is cast on you, move away from others",
                 "If the raid lead asks you to kill adds, go for it.",
-                "Save Sprint for Breath: run to the sides immediately, then get back on the boss."
+                "Breath: run to sides of room, relative to where boss is facing."
               ]
             },
             {
               "heading": "Final ground phase (40%)",
               "lines": [
-                "When the boss lands it casts Bellowing Roar. Use Vanish just before it ends to drop your threat and avoid getting feared.",
-                "If done properly, start burning the boss immediately.",
+                "When the boss lands it casts Bellowing Roar. Use Vanish just before it ends to drop your threat and avoid getting feared, DPS immediately after.",
                 "Stay on the side of the boss and reposition after fears.",
                 "Kill adds if the raid lead asks you to, otherwise kill the boss.",
                 {
@@ -1802,7 +1803,7 @@
   "changelog": [
     {
       "date": "Dec 13th, 2026",
-      "text": "Added biome types for Onyxia and the available Barrow Deeps bosses."
+      "text": "Added biome types for Onyxia and the available Barrow Deeps bosses. Adjusted the Onyxia Rogue Strategy to align with the changes Forever made to the encounter, including the air phase and the final ground phase."
     },
     {
       "date": "Dec 12th, 2026",
