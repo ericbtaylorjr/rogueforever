@@ -552,7 +552,7 @@ const bisAlt = {
   stolenDivinity: { itemId: 280209, name: 'Gloves of Stolen Divinity', quality: 'epic', source: 'The Wild King (Hyjal Summit)' },
   ironRavenTalons: { itemId: 279503, name: 'Talons of the Iron Raven', quality: 'epic', source: TBD_ALT },
   godhunterGrips: { itemId: 278390, name: 'Godhunter Grips', quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)' },
-  loversGuile: { itemId: 278965, name: "Lover's Guile", quality: 'epic', source: TBD_ALT },
+  loversGuile: { itemId: 278965, name: "Lover's Guile", quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)' },
   assassinsWaistguard: { itemId: 272395, name: "Assassin's Waistguard", quality: 'epic', source: undermineReals.text, sourceLinks: [undermineReals] },
   dusksongDungarees: { itemId: 278294, name: 'Dusksong Dungarees', quality: 'epic', source: sylvestris },
   nightsaberLeggings: { itemId: 279488, name: 'Nightsaber Leggings', quality: 'epic', source: 'Council of Thorns (Hyjal Summit)' },
