@@ -182,7 +182,7 @@ export const racesCopy = {
   sims: {
     title: 'Race performance by build',
     intro:
-      "How far each race falls behind the best one, per build and encounter length. These are early WoWSims results from the data available today and will change over time. They exclude mob-type bonuses (Beasts, Elementals), which the racial meta above covers.",
+      "How far each race falls behind the best one, per build and encounter length. These are WoWSims results. They exclude mob-type bonuses (Beasts, Elementals), which the racial meta above covers.",
     /** Shown under the chart only when the data has simulation links. */
     openHint: 'Click any cell to open its simulation in a new tab.',
     noSim: 'no simulation',
@@ -200,9 +200,9 @@ export const racesCopy = {
 
 /** Meta breakdown > End Game: each build's Pre-raid BiS sim results (src/content/gearSims.json). */
 export const gearSimsCopy = {
-  title: 'Pre-raid BiS performance',
+  title: 'Raid BiS Performance',
   intro:
-    "How far each build falls behind the best one in its Pre-raid BiS gear, per encounter length. These are early WoWSims results simulated as Undead, with no mob type or zone type set, and will change over time. This comparison only reflects single target damage, so it doesn't reflect the benefit of cleave via Blade Flurry or multi-dotting.",
+    "How far each build falls behind the best one in its Best in Slot gear, per encounter length. These are WoWSims results simulated as Undead with no mob type, in the Hyjal Summit zone with its raid-wide biome type active. This comparison only reflects single target damage, so it doesn't reflect the benefit of cleave via Blade Flurry or multi-dotting.",
   buildHeader: 'Build',
   durationLabel: (m: number) => `${m} min`,
   best: 'BEST',

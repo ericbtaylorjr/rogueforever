@@ -193,11 +193,11 @@ export const subtlety: Build[] = [
     name: 'Hemo Death Mark',
     grade: 'S',
     rank: 1,
-    talents: points(12, 8, 31),
+    talents: points(14, 6, 31),
     talentNote:
       'A Subtlety bleed build: Garrote is kept up at all times (Ghostly Strike lets you reapply it, with Vanish as a backup), Hemorrhage builds combo points, and Shank adds 2 more through Boot Knife. Death Mark and Rupture finish, and Slice and Dice follows once Garrote, Death Mark and Rupture are all active. Open with Premeditation, Slice and Dice, Garrote, Shank, Death Mark, Hemorrhage to 4 combo points and Rupture.',
     keyTalents: [],
-    link: 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd00530301-320003-025210231321101151_t0_r95/0CDFh1ABF2bbCGeDHjKMnprsTv',
+    link: 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd005303012-320001-025210231321101151_t0_r95/0CDFh1ABf2bbCGeDHjKMnprsTv0J',
     stats: hemoDeathMarkStats,
     gear: preRaidGear({
       trinket: trinkets.blackhandsBreadth,

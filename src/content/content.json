@@ -2593,6 +2593,10 @@
   ],
   "changelog": [
     {
+      "date": "Dec 17th, 2026",
+      "text": "Updated the Best in Slot gear for every end game build: both rings are now Band of Fallen Ambition and The Uncertain Circle, Trinket 2 is set per build, and Loop of Lingering Echoes is an alternative for Ring 2 on all of them. Added a tip above the Best in Slot list explaining it is optimized for Hyjal Summit and its raid-wide biome, and that you should sim the best combination per boss. Updated the Subtlety Hemo Death Mark talents. Repopulated both the Race performance chart and the comparison table, which is now named Raid BiS Performance. They are simulated as Undead with no mob type, in the Hyjal Summit zone with its raid-wide biome active."
+    },
+    {
       "date": "Dec 16th, 2026",
       "text": "Added the first Best in Slot gear lists, with alternatives, for every end game build, and Best in Slot is now the default Gear tab. Added Umbrinoth, the final boss of Barrow Deeps. Filled in biome types and mob types for the remaining Barrow Deeps and Hyjal Summit encounters, and expanded Gear to consider with biome and mob type recommendations, with Alliance and Horde labels where an item is faction specific. Added more Rogue-applicable items to the Rogue Drops of several encounters. Removed Snowball recommendations from the raid strategies, since it no longer works. Updated the poison recommendation on most end game builds to Deadly Poison in the main hand and Instant Poison in the off hand, and adjusted the Slice and Dice step in the Subtlety Hemo Death Mark rotation. Removed Juju Flurry from the Consumables list and added Mightfish Steak. Replaced the tip link in the footer with a link to donate to the Levine Children's Hospital instead."
     },

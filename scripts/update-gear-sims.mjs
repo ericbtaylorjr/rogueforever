@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Rebuild src/content/gearSims.json (Meta breakdown > End Game > "Pre-raid BiS performance") from a WoWSims
+ * Rebuild src/content/gearSims.json (Meta breakdown > End Game > "Raid BiS Performance") from a WoWSims
  * batch export: `npm run gear-sims -- path/to/batch.csv`.
  *
  * The CSV has one row per build × encounter length (columns `talents` = the WoWSims preset name,
@@ -71,7 +71,8 @@ function buildLinks() {
   return out;
 }
 
-const rows = parseCsv(readFileSync(src, 'utf8'));
+// The export tags the race with its poison order, e.g. "Undead (DP/IP)"; the race is what the table needs.
+const rows = parseCsv(readFileSync(src, 'utf8')).map((r) => ({ ...r, settings: (r.settings ?? '').replace(/\s*\((?:DP|IP)\/(?:DP|IP)\)$/, '') }));
 if (!rows.length || !('dps' in rows[0]) || !('talents' in rows[0]) || !('duration' in rows[0])) {
   throw new Error('This CSV needs the columns talents, duration and dps.');
 }

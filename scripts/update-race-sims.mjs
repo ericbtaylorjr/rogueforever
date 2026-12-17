@@ -89,7 +89,8 @@ function buildLinks() {
 
 /** → { generated, durations, races: [{name, raw}], specs: [{ id, name, sims: { [d]: { [raceName]: { dps?, pct?, link? } } } }] } */
 function fromCsv(path) {
-  const rows = parseCsv(readFileSync(path, 'utf8'));
+  // The export tags each setting with its poison order, e.g. "Undead (DP/IP)"; the race is what the chart needs.
+  const rows = parseCsv(readFileSync(path, 'utf8')).map((r) => ({ ...r, settings: r.settings.replace(/\s*\((?:DP|IP)\/(?:DP|IP)\)$/, '') }));
   if (!rows.length || !('dps' in rows[0]) || !('settings' in rows[0])) {
     throw new Error('This CSV needs the columns talents, duration, settings (race) and dps.');
   }
