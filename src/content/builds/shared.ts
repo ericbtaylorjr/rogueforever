@@ -501,6 +501,12 @@ const bisWeapons = {
   razor: { itemId: 272596, name: "Premier High Warlord's Razor", quality: 'epic', source: 'PvP (Rank 14)' },
 } as const satisfies Record<string, Piece>;
 
+const bisTrinkets = {
+  vilebranchMedallion: trinketAlternatives.find((a) => a.itemId === 270275) as GearAlternative,
+  runeGuardCaptain: trinketAlternatives.find((a) => a.itemId === 19120) as GearAlternative,
+  maelstrom: { itemId: 19289, name: 'Darkmoon Card: Maelstrom', quality: 'epic', source: 'Quest: Darkmoon Elementals Deck' },
+} as const satisfies Record<string, Piece>;
+
 const wraithfangKnives: GearItem = { slot: 'Ranged', itemId: 278260, name: 'Wraithfang Knives', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' };
 
 interface BestInSlot {
@@ -509,6 +515,8 @@ interface BestInSlot {
   neck: 'locket' | 'collar';
   /** Ring 1, then Ring 2. */
   rings: [keyof typeof bisRings, keyof typeof bisRings];
+  /** Trinket 2. Trinket 1 is always Heart of Wyrmthalak. */
+  trinket: keyof typeof bisTrinkets;
   /** Both hands carry Crusader. */
   mainHand: keyof typeof bisWeapons;
   offHand: keyof typeof bisWeapons;
@@ -614,7 +622,7 @@ export const bestInSlot = (b: BestInSlot): GearItem[] => {
     { slot: 'Trinket 1', ...trinkets.heartOfWyrmthalak },
     {
       slot: 'Trinket 2',
-      ...trinkets.blackhandsBreadth,
+      ...bisTrinkets[b.trinket],
       alternativesNote:
         'Use this slot to swap in trinkets with conditional bonuses for a specific mob type or biome, like the ones under Gear to consider for each raid encounter.',
     },

@@ -207,7 +207,7 @@ export const subtlety: Build[] = [
       mainHandAlternatives: [weapons.felstriker, ...combatMainHandAlternatives],
       offHand: [weapons.flurryAxe, 'crusader'],
       offHandAlternatives: [weapons.felstriker, ...hemoOffHandAlternatives.filter((a) => a.itemId !== weapons.flurryAxe.itemId)],
-      bis: { build: 'other', neck: 'collar', rings: ['fallenAmbition', 'loop'], mainHand: 'deathbringer', offHand: 'leftClaw' },
+      bis: { build: 'other', neck: 'collar', rings: ['fallenAmbition', 'uncertainCircle'], trinket: 'vilebranchMedallion', mainHand: 'deathbringer', offHand: 'leftClaw' },
     }),
     rotation: hemoDeathMarkRotation,
     poisons: { mainHand: 'Deadly Poison', offHand: 'Instant Poison' },

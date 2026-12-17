@@ -345,6 +345,8 @@ function EndgameGear({ gear }: { gear: Record<GearSetId, GearItem[]> }) {
         />
       </div>
 
+      {current === 'bis' && !!items.length && <Tip>{copy.bisTip}</Tip>}
+
       {!items.length ? (
         <div
           id={`panel-${current}`}
