@@ -84,6 +84,11 @@
     "icon": "inv_stone_weightstone_05",
     "kind": "item"
   },
+  "Elemental Sharpening Stone": {
+    "id": 18262,
+    "icon": "inv_stone_02",
+    "kind": "item"
+  },
   "Instant Poison VI": {
     "id": 8928,
     "icon": "ability_poisons",

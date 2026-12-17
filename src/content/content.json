@@ -250,13 +250,21 @@
     },
     {
       "n": "Dense Sharpening Stone",
+      "c": true,
       "k": "Stone",
       "note": "+8 damage on a sharp weapon (dagger, sword, axe)."
     },
     {
       "n": "Dense Weightstone",
+      "c": true,
       "k": "Stone",
       "note": "+8 damage on a blunt weapon (mace, fist weapon). Forever lets Combat use any weapon type, so this is the mace version of Dense Sharpening Stone."
+    },
+    {
+      "n": "Elemental Sharpening Stone",
+      "s": true,
+      "k": "Stone",
+      "note": "+2% critical strike chance on a melee weapon for 30 minutes. Replaces the Dense Sharpening Stone and Dense Weightstone while sweaty tips are on."
     },
     {
       "n": "Instant Poison VI",
