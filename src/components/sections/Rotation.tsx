@@ -193,7 +193,7 @@ export function Rotation() {
           sweaty={sweaty}
           leveling={build.phase === 'leveling'}
           buildName={`${specById[spec].name} ${build.name}`}
-          poisons={copy.poisons}
+          poisons={build.poisons ?? copy.poisons}
         />
       )}
     </section>

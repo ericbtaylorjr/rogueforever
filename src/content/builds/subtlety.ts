@@ -86,7 +86,7 @@ const hemoDeathMarkRotation: Rotation = {
     endgameRuptureStep,
     {
       press: 'Slice and Dice',
-      note: 'With 1 or more combo points, ONLY when Garrote, Death Mark, and Rupture are already active on the target.',
+      note: 'With 3 or less combo points, ONLY when Garrote, Death Mark, and Rupture are already active on the target.',
     },
     {
       press: 'Ghostly Strike',
@@ -207,8 +207,10 @@ export const subtlety: Build[] = [
       mainHandAlternatives: [weapons.felstriker, ...combatMainHandAlternatives],
       offHand: [weapons.flurryAxe, 'crusader'],
       offHandAlternatives: [weapons.felstriker, ...hemoOffHandAlternatives.filter((a) => a.itemId !== weapons.flurryAxe.itemId)],
+      bis: { build: 'other', neck: 'collar', rings: ['fallenAmbition', 'loop'], mainHand: 'deathbringer', offHand: 'leftClaw' },
     }),
     rotation: hemoDeathMarkRotation,
+    poisons: { mainHand: 'Deadly Poison', offHand: 'Instant Poison' },
   },
   {
     id: 'questing',

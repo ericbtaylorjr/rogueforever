@@ -220,6 +220,11 @@
       "note": "Well Fed: +20 Agility for 15 minutes, and 5% more experience from kills."
     },
     {
+      "n": "Mightfish Steak",
+      "k": "Food",
+      "note": "Well Fed: +40 Attack Power for 15 minutes, and 5% more experience from kills."
+    },
+    {
       "n": "Dragonbreath Chili",
       "s": true,
       "k": "Food",
@@ -359,12 +364,6 @@
       "n": "Greater Arcane Protection Potion",
       "k": "Protection",
       "note": "Arcane absorb. Situational."
-    },
-    {
-      "n": "Juju Flurry",
-      "s": true,
-      "k": "Zandalar",
-      "note": "Short haste burst. Line it up with Adrenaline Rush."
     },
     {
       "n": "Juju Ember",
@@ -535,7 +534,7 @@
         {
           "name": "Chillhowl",
           "mobType": "Beast",
-          "biome": "Cavernous or Underground, Snowy",
+          "biome": "Cavernous or Underground, Snowy, Haunted",
           "strategy": [
             {
               "heading": "Preparation",
@@ -590,13 +589,33 @@
               "itemId": 286613,
               "name": "King Mosh's Tooth",
               "quality": "rare"
+            },
+            {
+              "itemId": 278487,
+              "name": "Wild God's Favor",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278390,
+              "name": "Godhunter Grips",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278222,
+              "name": "Beastbreaker",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Elder Tangleclaw",
           "mobType": "Humanoid",
-          "biome": "Forest and Grassland, Marsh and Swamp",
+          "biome": "Forest and Grassland, Marsh and Swamp, Haunted, Cavernous or Underground",
           "strategy": [
             {
               "heading": "Preparation",
@@ -639,13 +658,55 @@
               "itemId": 278555,
               "name": "Deepscar Knucklebreaker",
               "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Khalith the Dreadspinner & Broodweaver Arrax",
           "mobType": "Beast",
-          "biome": "Marsh and Swamp",
+          "biome": "Marsh and Swamp, Haunted, Cavernous or Underground",
           "strategy": [
             {
               "heading": "Preparation",
@@ -693,13 +754,33 @@
               "itemId": 286613,
               "name": "King Mosh's Tooth",
               "quality": "rare"
+            },
+            {
+              "itemId": 278487,
+              "name": "Wild God's Favor",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278390,
+              "name": "Godhunter Grips",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278222,
+              "name": "Beastbreaker",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Well of Sorrow",
           "mobType": "Elemental",
-          "biome": "Forest and Grassland, Marsh and Swamp",
+          "biome": "Forest and Grassland, Marsh and Swamp, Haunted, Cavernous or Underground",
           "strategy": [
             {
               "heading": "Preparation",
@@ -721,7 +802,20 @@
               ]
             }
           ],
-          "drops": [],
+          "drops": [
+            {
+              "itemId": 278930,
+              "name": "Stillwater Striders",
+              "quality": "epic",
+              "slot": "Feet"
+            },
+            {
+              "itemId": 278933,
+              "name": "Riptide Pendant",
+              "quality": "epic",
+              "slot": "Neck"
+            }
+          ],
           "gear": [
             {
               "itemId": 19289,
@@ -742,13 +836,45 @@
               "itemId": 18323,
               "name": "Satyr's Bow",
               "quality": "rare"
+            },
+            {
+              "itemId": 278421,
+              "name": "Spaulders of Lost Paths",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Amethrax",
           "mobType": "Giant",
-          "biome": "Cavernous or Underground, Snowy",
+          "biome": "Cavernous or Underground, Snowy, Haunted",
           "strategy": [
             {
               "heading": "Preparation",
@@ -766,26 +892,147 @@
               ]
             }
           ],
-          "drops": [],
-          "gear": []
+          "drops": [
+            {
+              "itemId": 278921,
+              "name": "Ring of Violet Diamonds",
+              "quality": "epic",
+              "slot": "Finger"
+            }
+          ],
+          "gear": [
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Del'lynar Songwood",
+          "mobType": "Humanoid",
+          "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
           "strategy": [],
           "drops": [],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Ravus and Darlissa",
+          "mobType": "Demon",
+          "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
           "strategy": [],
           "drops": [],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 278670,
+              "name": "Edge of Obsession",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278264,
+              "name": "Vaelorian's Clutches",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            }
+          ]
         },
         {
           "name": "Sonya Darkhallow",
+          "mobType": "Humanoid",
+          "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
           "strategy": [],
           "drops": [],
-          "gear": []
+          "gear": [
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            }
+          ]
+        },
+        {
+          "name": "Umbrinoth",
+          "mobType": "Demon",
+          "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
+          "strategy": [],
+          "drops": [],
+          "gear": [
+            {
+              "itemId": 278670,
+              "name": "Edge of Obsession",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278264,
+              "name": "Vaelorian's Clutches",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            }
+          ]
         }
       ]
     },
@@ -800,6 +1047,7 @@
         {
           "name": "Bandalar",
           "mobType": "Humanoid",
+          "biome": "Forest and Grassland, Mountainous",
           "strategy": [
             {
               "heading": "Preparation",
@@ -862,12 +1110,50 @@
               "itemId": 278555,
               "name": "Deepscar Knucklebreaker",
               "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Ancient of Decay",
           "mobType": "Elemental",
+          "biome": "Forest and Grassland, Mountainous, Haunted",
           "strategy": [
             {
               "heading": "Preparation",
@@ -923,12 +1209,45 @@
               "itemId": 18323,
               "name": "Satyr's Bow",
               "quality": "rare"
+            },
+            {
+              "itemId": 278421,
+              "name": "Spaulders of Lost Paths",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Time-Lost Battalion",
           "mobType": "Humanoid, Giant, Dragonkin",
+          "biome": "Forest and Grassland, Mountainous, Haunted",
           "strategy": [
             {
               "heading": "Preparation",
@@ -952,21 +1271,13 @@
               "heading": "Basaltus (Giant)",
               "lines": [
                 "Stay away from the front of the boss and move if he turns.",
-                "Avalanche Wave cast: you are knocked up.",
-                {
-                  "text": "Consider using a Snowball to improve uptime.",
-                  "sweaty": true
-                }
+                "Avalanche Wave cast: you are knocked up."
               ]
             },
             {
               "heading": "Astraea (Dragonkin)",
               "lines": [
                 "Arcane Bloom debuff: drop it away from the raid. It also knocks you up.",
-                {
-                  "text": "Consider using a Snowball to improve uptime.",
-                  "sweaty": true
-                },
                 "Prismatic Aegis cast: dodge orbs."
               ]
             }
@@ -1017,12 +1328,55 @@
               "itemId": 228165,
               "name": "Dragonslayer's Javelin",
               "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Sylvestris Dusksong",
           "mobType": "Humanoid, Beast",
+          "biome": "Forest and Grassland, Mountainous, Haunted",
           "strategy": [
             {
               "heading": "Preparation",
@@ -1077,6 +1431,18 @@
               "name": "Dusksong Dungarees",
               "quality": "epic",
               "slot": "Legs"
+            },
+            {
+              "itemId": 278219,
+              "name": "Featherstorm Longbow",
+              "quality": "epic",
+              "slot": "Ranged"
+            },
+            {
+              "itemId": 278298,
+              "name": "Skywarden Pendant",
+              "quality": "epic",
+              "slot": "Neck"
             }
           ],
           "gear": [
@@ -1094,12 +1460,70 @@
               "itemId": 278555,
               "name": "Deepscar Knucklebreaker",
               "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278487,
+              "name": "Wild God's Favor",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278390,
+              "name": "Godhunter Grips",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278222,
+              "name": "Beastbreaker",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Old Gloomlurker",
           "mobType": "Elemental",
+          "biome": "Forest and Grassland, Mountainous, Haunted, Marsh and Swamp, Cavernous or Underground",
           "strategy": [
             {
               "heading": "Preparation",
@@ -1167,12 +1591,45 @@
               "itemId": 18323,
               "name": "Satyr's Bow",
               "quality": "rare"
+            },
+            {
+              "itemId": 278421,
+              "name": "Spaulders of Lost Paths",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Gharalis the Abyssal",
           "mobType": "Undead",
+          "biome": "Forest and Grassland, Mountainous, Haunted, Marsh and Swamp, Cavernous or Underground",
           "strategy": [
             {
               "heading": "Preparation",
@@ -1209,6 +1666,12 @@
               "name": "Bands of the Abyss",
               "quality": "epic",
               "slot": "Wrist"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic",
+              "slot": "Finger"
             }
           ],
           "gear": [
@@ -1236,12 +1699,50 @@
               "itemId": 278260,
               "name": "Wraithfang Knives",
               "quality": "epic"
+            },
+            {
+              "itemId": 278504,
+              "name": "Gharalis' Nightmare",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278449,
+              "name": "Tunic of the Restless",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Kathris the Haunted",
           "mobType": "Undead",
+          "biome": "Forest and Grassland, Mountainous, Haunted, Marsh and Swamp, Cavernous or Underground",
           "strategy": [
             {
               "heading": "Preparation",
@@ -1299,12 +1800,50 @@
               "itemId": 278260,
               "name": "Wraithfang Knives",
               "quality": "epic"
+            },
+            {
+              "itemId": 278504,
+              "name": "Gharalis' Nightmare",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278449,
+              "name": "Tunic of the Restless",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Anara Chillwind",
           "mobType": "Humanoid",
+          "biome": "Forest and Grassland, Mountainous, Snowy",
           "strategy": [
             {
               "heading": "Preparation",
@@ -1336,6 +1875,12 @@
               "name": "Astral Bindings",
               "quality": "epic",
               "slot": "Wrist"
+            },
+            {
+              "itemId": 278311,
+              "name": "Ring of Last Light",
+              "quality": "epic",
+              "slot": "Finger"
             }
           ],
           "gear": [
@@ -1348,12 +1893,50 @@
               "itemId": 278555,
               "name": "Deepscar Knucklebreaker",
               "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Elder Minderel",
           "mobType": "Humanoid",
+          "biome": "Forest and Grassland, Mountainous, Snowy",
           "strategy": [
             {
               "heading": "Preparation",
@@ -1391,6 +1974,12 @@
               "name": "Foreststalker Treads",
               "quality": "epic",
               "slot": "Feet"
+            },
+            {
+              "itemId": 278222,
+              "name": "Beastbreaker",
+              "quality": "epic",
+              "slot": "One-Hand"
             }
           ],
           "gear": [
@@ -1403,12 +1992,50 @@
               "itemId": 278555,
               "name": "Deepscar Knucklebreaker",
               "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Tracker Stillwind",
           "mobType": "Humanoid",
+          "biome": "Forest and Grassland, Mountainous, Snowy",
           "strategy": [
             {
               "heading": "Preparation",
@@ -1423,11 +2050,7 @@
                 "Multi-Shot cast: move away from the front.",
                 "Freezing Arrow cast: avoid the frost traps.",
                 "Howling Wind cast: a slight pushback, then a large pushback in the same direction.",
-                "Don't get knocked into the traps.",
-                {
-                  "text": "Using Snowball to reduce large pushback might be an optimization.",
-                  "sweaty": true
-                }
+                "Don't get knocked into the traps."
               ]
             }
           ],
@@ -1461,6 +2084,43 @@
               "itemId": 278555,
               "name": "Deepscar Knucklebreaker",
               "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
@@ -1468,6 +2128,7 @@
           "name": "Council of Thorns",
           "tip": "This strategy is not optimized yet and may change.",
           "mobType": "Humanoid",
+          "biome": "Forest and Grassland, Mountainous",
           "strategy": [
             {
               "heading": "Preparation",
@@ -1485,7 +2146,26 @@
               ]
             }
           ],
-          "drops": [],
+          "drops": [
+            {
+              "itemId": 278447,
+              "name": "Sacred Glade Talwar",
+              "quality": "epic",
+              "slot": "One-Hand"
+            },
+            {
+              "itemId": 279488,
+              "name": "Nightsaber Leggings",
+              "quality": "epic",
+              "slot": "Legs"
+            },
+            {
+              "itemId": 278409,
+              "name": "Ashleaf Treads",
+              "quality": "epic",
+              "slot": "Feet"
+            }
+          ],
           "gear": [
             {
               "itemId": 18465,
@@ -1496,12 +2176,50 @@
               "itemId": 278555,
               "name": "Deepscar Knucklebreaker",
               "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "Nythus the Dreambound",
           "mobType": "Dragonkin",
+          "biome": "Forest and Grassland, Mountainous",
           "strategy": [
             {
               "heading": "Preparation",
@@ -1548,12 +2266,35 @@
               "itemId": 228165,
               "name": "Dragonslayer's Javelin",
               "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
+              "quality": "epic"
             }
           ]
         },
         {
           "name": "The Wild King",
           "mobType": "Humanoid",
+          "biome": "Forest and Grassland, Mountainous",
           "strategy": [
             {
               "heading": "Preparation",
@@ -1595,6 +2336,12 @@
               "name": "Corrupted Chestguard of the Sentinel",
               "quality": "epic",
               "slot": "Chest"
+            },
+            {
+              "itemId": 278487,
+              "name": "Wild God's Favor",
+              "quality": "epic",
+              "slot": "Trinket"
             }
           ],
           "gear": [
@@ -1606,6 +2353,43 @@
             {
               "itemId": 278555,
               "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            },
+            {
+              "itemId": 278211,
+              "name": "Grovewalker Treads",
               "quality": "epic"
             }
           ]
@@ -1677,11 +2461,7 @@
               "lines": [
                 "When the boss lands it casts Bellowing Roar. Use Vanish just before it ends to drop your threat and avoid getting feared, DPS immediately after.",
                 "Stay on the side of the boss and reposition after fears.",
-                "Kill adds if the raid lead asks you to, otherwise kill the boss.",
-                {
-                  "text": "Have a Snowball ready to use if you happen to get knocked back to save a potential disaster.",
-                  "sweaty": true
-                }
+                "Kill adds if the raid lead asks you to, otherwise kill the boss."
               ]
             }
           ],
@@ -1721,6 +2501,12 @@
               "name": "Onyxia Tooth Pendant",
               "quality": "epic",
               "slot": "Neck"
+            },
+            {
+              "itemId": 279032,
+              "name": "Corrupted Helm of the Sentinel",
+              "quality": "epic",
+              "slot": "Head"
             }
           ],
           "gear": [
@@ -1733,6 +2519,11 @@
               "itemId": 228165,
               "name": "Dragonslayer's Javelin",
               "quality": "epic"
+            },
+            {
+              "itemId": 249470,
+              "name": "Molten Heart of the Mountain",
+              "quality": "rare"
             }
           ]
         }
@@ -1801,6 +2592,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "Dec 16th, 2026",
+      "text": "Added the first Best in Slot gear lists, with alternatives, for every end game build, and Best in Slot is now the default Gear tab. Added Umbrinoth, the final boss of Barrow Deeps. Filled in biome types and mob types for the remaining Barrow Deeps and Hyjal Summit encounters, and expanded Gear to consider with biome and mob type recommendations, with Alliance and Horde labels where an item is faction specific. Added more Rogue-applicable items to the Rogue Drops of several encounters. Removed Snowball recommendations from the raid strategies, since it no longer works. Updated the poison recommendation on most end game builds to Deadly Poison in the main hand and Instant Poison in the off hand, and adjusted the Slice and Dice step in the Subtlety Hemo Death Mark rotation. Removed Juju Flurry from the Consumables list and added Mightfish Steak. Replaced the tip link in the footer with a link to donate to the Levine Children's Hospital instead."
+    },
     {
       "date": "Dec 13th, 2026",
       "text": "Added biome types for Onyxia and the available Barrow Deeps bosses. Adjusted the Onyxia Rogue Strategy to align with the changes Forever made to the encounter, including the air phase and the final ground phase."

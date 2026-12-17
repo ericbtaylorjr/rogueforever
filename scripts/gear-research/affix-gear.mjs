@@ -80,7 +80,7 @@ const info = syncForever({ offline: flag('offline') });
 const { db } = loadDb();
 const npc = new Map(db.npcs.map((n) => [n.id, n.name]));
 const zone = new Map(db.zones.map((z) => [z.id, z.name]));
-const fmt = (stats) => Object.entries(stats).map(([k, v]) => `${STAT[k] ?? `stat${k}`} ${v}`).join(', ');
+const fmt = (stats) => Object.entries(stats ?? {}).map(([k, v]) => `${STAT[k] ?? `stat${k}`} ${v}`).join(', ');
 
 function matches(it) {
   const o = Object.values(it.scalingOptions ?? {});

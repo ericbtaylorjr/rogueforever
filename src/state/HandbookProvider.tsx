@@ -191,7 +191,7 @@ export function HandbookProvider({ children }: { children: ReactNode }) {
   const build = findBuild(spec, builds[spec]) ?? defaultBuild(spec);
   const [simSet, setSimSetState] = useState<SimSetId>('st');
   const [sort, setSort] = useState<Sort>({ key: 'idx', dir: 'desc' });
-  const [gearSet, setGearSetState] = useState<GearSetId>('prebis');
+  const [gearSet, setGearSetState] = useState<GearSetId>('bis');
   const [consumeFilter, setConsumeFilterState] = useState('All');
   const [guideFilter, setGuideFilterState] = useState('All');
   const [sweaty, setSweaty] = useState(initial.sweaty);

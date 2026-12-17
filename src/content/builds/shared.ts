@@ -439,9 +439,11 @@ interface PreRaid {
   mainHandAlternatives?: GearAlternative[];
   /** Off hand alternatives for this build, listed before Distracting Dagger. */
   offHandAlternatives?: GearAlternative[];
+  /** Best in Slot picks for this build. */
+  bis?: BestInSlot;
 }
 
-/** Pre-raid BiS for one build (Best in Slot isn't listed yet). */
+/** Pre-raid BiS for one build, plus its Best in Slot when given. */
 export const preRaidGear = (b: PreRaid): Record<GearSetId, GearItem[]> => {
   const p = preRaidShared;
   // Distracting Dagger is the off hand alternative wherever it isn't already the pick.
@@ -464,6 +466,169 @@ export const preRaidGear = (b: PreRaid): Record<GearSetId, GearItem[]> => {
       },
       p.ranged,
     ],
-    bis: [],
+    bis: b.bis ? bestInSlot(b.bis) : [],
   };
+};
+
+/** Best in Slot: the pieces the builds share and the few they swap. Sources marked 'TBD' aren't in the Forever database yet. */
+const TBD = 'TBD';
+const bisPieces = {
+  head: { slot: 'Head', itemId: 278488, name: 'Thaloruun, Crown of the Wild King', quality: 'epic', source: 'The Wild King (Hyjal Summit)', enchant: '+8 Agility', enchantSpellId: 15401 },
+  locket: { slot: 'Neck', itemId: 279498, name: 'Locket of Forbidden Love', quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)', enchant: '+5 Agility', enchantSpellId: 13365 },
+  collar: { slot: 'Neck', itemId: 18205, name: "Eskhandar's Collar", quality: 'epic', source: "Onyxia (Onyxia's Lair)", enchant: '+5 Agility', enchantSpellId: 13365 },
+  shoulders: { slot: 'Shoulders', itemId: 280876, name: 'Grimstitch Spaulders', quality: 'epic', source: 'Kathris the Haunted (Hyjal Summit)' },
+  back: { slot: 'Back', itemId: 18204, name: "Eskhandar's Pelt", quality: 'epic', source: 'Chillhowl (The Barrow Deeps)', enchant: '+5 Agility', enchantSpellId: 1219587 },
+  chest: { slot: 'Chest', itemId: 280879, name: 'Grimstitch Chestpiece', quality: 'epic', source: 'The Wild King (Hyjal Summit)', enchant: 'Greater Stats', enchantSpellId: 19988 },
+  wrists: { slot: 'Wrists', itemId: 278977, name: 'Nightwarden Bindings', quality: 'epic', source: 'Sonya Darkhallow (The Barrow Deeps)', enchant: '+9 Agility', enchantSpellId: 1248599 },
+  hands: { slot: 'Hands', itemId: 280875, name: 'Grimstitch Gloves', quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)', enchant: '+10 Agility', enchantSpellId: 20012 },
+  waist: { slot: 'Waist', itemId: 278308, name: 'Moonsplitter Cord', quality: 'epic', source: 'Anara Chillwind (Hyjal Summit)' },
+  legs: { slot: 'Legs', itemId: 280872, name: 'Grimstitch Pants', quality: 'epic', source: 'Sonya Darkhallow (The Barrow Deeps)', enchant: '+8 Agility', enchantSpellId: 15401 },
+  feet: { slot: 'Feet', itemId: 280878, name: 'Grimstitch Boots', quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)', enchant: 'Minor Speed', enchantSpellId: 13889 },
+} as const satisfies Record<string, GearItem>;
+
+const bisRings = {
+  fallenAmbition: { itemId: 280212, name: 'Band of Fallen Ambition', quality: 'epic', source: TBD },
+  uncertainCircle: { itemId: 278945, name: 'The Uncertain Circle', quality: 'epic', source: TBD },
+  loop: { itemId: 278433, name: 'Loop of Lingering Echoes', quality: 'epic', source: 'Gharalis the Abyssal (Hyjal Summit)' },
+} as const satisfies Record<string, Piece>;
+
+const bisWeapons = {
+  secarealas: { itemId: 278461, name: "Secare'alas, Edge of Shattering Skies", quality: 'epic', source: 'Nythus the Dreambound (The Barrow Deeps)' },
+  felstriker: weapons.felstriker,
+  rumination: { itemId: 278218, name: 'Rumination', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' },
+  leftClaw: { itemId: 18202, name: "Eskhandar's Left Claw", quality: 'epic', source: 'Bandalar, Summit Guardian (Hyjal Summit)' },
+  deathbringer: { itemId: 17068, name: 'Deathbringer', quality: 'epic', source: "Onyxia (Onyxia's Lair)" },
+  razor: { itemId: 272596, name: "Premier High Warlord's Razor", quality: 'epic', source: 'PvP (Rank 14)' },
+} as const satisfies Record<string, Piece>;
+
+const wraithfangKnives: GearItem = { slot: 'Ranged', itemId: 278260, name: 'Wraithfang Knives', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' };
+
+interface BestInSlot {
+  /** Which build this is, for the alternatives that only some builds list. */
+  build: 'mutilate' | 'backstab' | 'other';
+  neck: 'locket' | 'collar';
+  /** Ring 1, then Ring 2. */
+  rings: [keyof typeof bisRings, keyof typeof bisRings];
+  /** Both hands carry Crusader. */
+  mainHand: keyof typeof bisWeapons;
+  offHand: keyof typeof bisWeapons;
+}
+
+const TBD_ALT = TBD;
+const bandalar = 'Bandalar, Summit Guardian (Hyjal Summit)';
+const sylvestris = 'Sylvestris Dusksong (Hyjal Summit)';
+const chillhowl = 'Chillhowl (The Barrow Deeps)';
+
+const bisAlt = {
+  grimstitchMask: { itemId: 280877, name: 'Grimstitch Mask', quality: 'epic', source: "Onyxia (Onyxia's Lair)" },
+  festeringMadness: { itemId: 278237, name: 'Mask of Festering Madness', quality: 'epic', source: 'Ancient of Decay (Hyjal Summit)' },
+  locket: { itemId: 279498, name: 'Locket of Forbidden Love', quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)' },
+  seed: { itemId: 278271, name: 'Seed of Unreason', quality: 'epic', source: 'Ancient of Decay (Hyjal Summit)' },
+  toothPendant: { itemId: 18404, name: 'Onyxia Tooth Pendant', quality: 'epic', source: 'Quest: For All To See / Celebrating Good Times' },
+  collar: { itemId: 18205, name: "Eskhandar's Collar", quality: 'epic', source: "Onyxia (Onyxia's Lair)" },
+  craftedSpaulders: {
+    itemId: 273930,
+    name: 'Grimstitch Spaulders',
+    quality: 'epic',
+    source: 'Leatherworking',
+    crafted: true,
+    note: 'Shoulder slot options are limited, so crafting these is a good place to start.',
+  },
+  phantomCloak: { itemId: 278259, name: 'Phantom Commander Cloak', quality: 'epic', source: 'Vaelorian (Hyjal Summit)' },
+  omenfurPelt: { itemId: 278962, name: 'Omenfur Pelt', quality: 'epic', source: 'Elder Tangleclaw (The Barrow Deeps)' },
+  scarletfangVest: { itemId: 278935, name: 'Scarletfang Vest', quality: 'epic', source: 'Khalith the Dreadspinner (The Barrow Deeps)' },
+  lightlessVest: { itemId: 278509, name: 'Vest of the Lightless Sky', quality: 'epic', source: bandalar },
+  dawnArmor,
+  bandsOfTheAbyss: { itemId: 278435, name: 'Bands of the Abyss', quality: 'epic', source: 'Gharalis the Abyssal (Hyjal Summit)' },
+  stillwindsBindings: { itemId: 278502, name: "Stillwind's Bindings", quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)', note: 'Good if you are wielding two swords.' },
+  stolenDivinity: { itemId: 280209, name: 'Gloves of Stolen Divinity', quality: 'epic', source: 'The Wild King (Hyjal Summit)' },
+  ironRavenTalons: { itemId: 279503, name: 'Talons of the Iron Raven', quality: 'epic', source: TBD_ALT },
+  godhunterGrips: { itemId: 278390, name: 'Godhunter Grips', quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)' },
+  loversGuile: { itemId: 278965, name: "Lover's Guile", quality: 'epic', source: TBD_ALT },
+  assassinsWaistguard: { itemId: 272395, name: "Assassin's Waistguard", quality: 'epic', source: undermineReals.text, sourceLinks: [undermineReals] },
+  dusksongDungarees: { itemId: 278294, name: 'Dusksong Dungarees', quality: 'epic', source: sylvestris },
+  nightsaberLeggings: { itemId: 279488, name: 'Nightsaber Leggings', quality: 'epic', source: 'Council of Thorns (Hyjal Summit)' },
+  stillwaterStriders: { itemId: 278930, name: 'Stillwater Striders', quality: 'epic', source: 'Well of Sorrow (The Barrow Deeps)' },
+  grovewalkerTreads: { itemId: 278211, name: 'Grovewalker Treads', quality: 'epic', source: bandalar },
+  foreststalkerTreads: { itemId: 278480, name: 'Foreststalker Treads', quality: 'epic', source: 'Elder Minderel (Hyjal Summit)' },
+  loop: { itemId: 278433, name: 'Loop of Lingering Echoes', quality: 'epic', source: 'Gharalis the Abyssal (Hyjal Summit)' },
+  uncertainCircle: { itemId: 278945, name: 'The Uncertain Circle', quality: 'epic', source: TBD_ALT },
+  donJulios: { itemId: 19325, name: "Don Julio's Band", quality: 'epic', source: 'Alterac Valley exalted reputation' },
+  wardensSignet: { itemId: 275981, name: "Warden's Signet of Ferocity", quality: 'epic', source: 'The Watchers exalted reputation' },
+  battleChicken: { itemId: 10725, name: 'Gnomish Battle Chicken', quality: 'common', source: 'Engineering' },
+  runeGuardCaptain: trinketAlternatives.find((a) => a.itemId === 19120) as GearAlternative,
+  vilebranchMedallion: trinketAlternatives.find((a) => a.itemId === 270275) as GearAlternative,
+  rumination: { itemId: 278218, name: 'Rumination', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' },
+  knucklebreaker: { itemId: 278555, name: 'Deepscar Knucklebreaker', quality: 'epic', source: chillhowl },
+  edgeOfObsession: { itemId: 278670, name: 'Edge of Obsession', quality: 'epic', source: TBD_ALT },
+  secarealas: { itemId: 278461, name: "Secare'alas, Edge of Shattering Skies", quality: 'epic', source: 'Nythus the Dreambound (The Barrow Deeps)' },
+  razor: { itemId: 272596, name: "Premier High Warlord's Razor", quality: 'epic', source: 'PvP (Rank 14)' },
+  grandMarshalsDirk: { itemId: 272843, name: "Premier Grand Marshal's Dirk", quality: 'epic', source: 'PvP (Rank 14)' },
+  felstriker: { ...weapons.felstriker },
+  leftClaw: { itemId: 18202, name: "Eskhandar's Left Claw", quality: 'epic', source: bandalar },
+  stormwraithsTalon: { itemId: 278220, name: "Stormwraith's Talon", quality: 'epic', source: sylvestris },
+  hornbow: { itemId: 278666, name: 'Crystalstring Hornbow', quality: 'epic', source: chillhowl },
+  javelin: { itemId: 228165, name: "Dragonslayer's Javelin", quality: 'epic', source: "Onyxia (Onyxia's Lair)" },
+  boomstick: { itemId: 2100, name: 'Precisely Calibrated Boomstick', quality: 'epic', source: 'BoE Drop' } as GearAlternative,
+} satisfies Record<string, GearAlternative>;
+
+/** Best in Slot alternatives per slot. `only` limits an item to those builds; `not` leaves it off them. An item already Best in Slot in the same slot (or ring and trinket pair) isn't repeated. */
+type AltRule = { item: GearAlternative; only?: BestInSlot['build'][]; not?: BestInSlot['build'][] };
+const bisAlternatives: Record<string, AltRule[]> = {
+  Head: [{ item: bisAlt.grimstitchMask }, { item: bisAlt.festeringMadness }],
+  Neck: [{ item: bisAlt.locket }, { item: bisAlt.seed }, { item: bisAlt.toothPendant }, { item: bisAlt.collar }],
+  Shoulders: [{ item: bisAlt.craftedSpaulders }],
+  Back: [{ item: bisAlt.phantomCloak }, { item: bisAlt.omenfurPelt }],
+  Chest: [{ item: bisAlt.scarletfangVest }, { item: bisAlt.lightlessVest }, { item: bisAlt.dawnArmor }],
+  Wrists: [{ item: bisAlt.bandsOfTheAbyss }, { item: bisAlt.stillwindsBindings }],
+  Hands: [{ item: bisAlt.stolenDivinity }, { item: bisAlt.ironRavenTalons }, { item: bisAlt.godhunterGrips }],
+  Waist: [{ item: bisAlt.loversGuile }, { item: bisAlt.assassinsWaistguard }],
+  Legs: [{ item: bisAlt.dusksongDungarees }, { item: bisAlt.nightsaberLeggings }],
+  Feet: [{ item: bisAlt.stillwaterStriders }, { item: bisAlt.grovewalkerTreads }, { item: bisAlt.foreststalkerTreads }],
+  'Ring 2': [{ item: bisAlt.loop }, { item: bisAlt.uncertainCircle }, { item: bisAlt.donJulios }, { item: bisAlt.wardensSignet }],
+  'Trinket 1': [{ item: bisAlt.battleChicken }, { item: bisAlt.runeGuardCaptain }, { item: bisAlt.vilebranchMedallion }],
+  'Main hand': [
+    { item: bisAlt.rumination, not: ['mutilate', 'backstab'] },
+    { item: bisAlt.knucklebreaker, not: ['mutilate', 'backstab'] },
+    { item: bisAlt.edgeOfObsession, only: ['mutilate', 'backstab'] },
+    { item: bisAlt.secarealas, only: ['mutilate', 'backstab'] },
+    { item: bisAlt.razor, only: ['mutilate', 'backstab'] },
+    { item: bisAlt.grandMarshalsDirk, only: ['backstab'] },
+  ],
+  'Off hand': [
+    { item: bisAlt.felstriker, not: ['mutilate'] },
+    { item: bisAlt.leftClaw, not: ['mutilate'] },
+    { item: bisAlt.stormwraithsTalon, not: ['mutilate'] },
+    { item: bisAlt.secarealas, only: ['mutilate', 'backstab'] },
+  ],
+  Ranged: [{ item: bisAlt.hornbow }, { item: bisAlt.javelin }, { item: bisAlt.boomstick }],
+};
+
+/** Best in Slot for one build: Heart of Wyrmthalak and Blackhand's Breadth as trinkets, Wraithfang Knives thrown. */
+export const bestInSlot = (b: BestInSlot): GearItem[] => {
+  const x = bisPieces;
+  const list: GearItem[] = [
+    x.head, x[b.neck], x.shoulders, x.back, x.chest, x.wrists, x.hands, x.waist, x.legs, x.feet,
+    { slot: 'Ring 1', ...bisRings[b.rings[0]] },
+    { slot: 'Ring 2', ...bisRings[b.rings[1]] },
+    { slot: 'Trinket 1', ...trinkets.heartOfWyrmthalak },
+    {
+      slot: 'Trinket 2',
+      ...trinkets.blackhandsBreadth,
+      alternativesNote:
+        'Use this slot to swap in trinkets with conditional bonuses for a specific mob type or biome, like the ones under Gear to consider for each raid encounter.',
+    },
+    weaponWith('Main hand', bisWeapons[b.mainHand], 'crusader'),
+    weaponWith('Off hand', bisWeapons[b.offHand], 'crusader'),
+    wraithfangKnives,
+  ];
+  // Rings and trinkets are worn in pairs, so an item Best in Slot in either slot isn't an alternative to the other.
+  const pair = (slot: string) => (slot.startsWith('Ring') ? 'Ring' : slot.startsWith('Trinket') ? 'Trinket' : slot);
+  return list.map((item) => {
+    const worn = new Set(list.filter((i) => pair(i.slot) === pair(item.slot)).map((i) => i.itemId));
+    const alts = (bisAlternatives[item.slot] ?? [])
+      .filter((r) => (!r.only || r.only.includes(b.build)) && (!r.not || !r.not.includes(b.build)) && !worn.has(r.item.itemId))
+      .map((r) => r.item);
+    return alts.length ? { ...item, alternatives: alts } : item;
+  });
 };

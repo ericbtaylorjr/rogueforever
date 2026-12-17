@@ -23,6 +23,7 @@ function ItemLink({ item }: { item: Omit<GearItem, 'enchant'> }) {
       <span className="truncate">{item.name}</span>
       {item.boe && <Tag>BoE</Tag>}
       {item.bop && <Tag>BoP</Tag>}
+      {item.crafted && <Tag>Crafted</Tag>}
     </>
   );
   const className = 'flex min-w-0 items-center gap-[10px] text-[13px] font-semibold';
@@ -132,6 +133,7 @@ function AlternativeRow({ slot, alt: own, parent }: { slot: string; alt: GearAlt
 function GearRow({ slot, items }: { slot: string; items: GearItem[] }) {
   const item = items.find((i) => i.slot === slot);
   const alts = item?.alternatives ?? [];
+  const note = item?.alternativesNote;
   const [open, setOpen] = useState(false);
   const panelId = `alts-${slot.replace(/\s+/g, '-').toLowerCase()}`;
 
@@ -151,7 +153,7 @@ function GearRow({ slot, items }: { slot: string; items: GearItem[] }) {
             <div className="min-w-0">
               <ItemLink item={item} />
             </div>
-            {alts.length > 0 && (
+            {(alts.length > 0 || note) && (
               <button
                 type="button"
                 aria-expanded={open}
@@ -159,8 +161,8 @@ function GearRow({ slot, items }: { slot: string; items: GearItem[] }) {
                 onClick={() => setOpen((o) => !o)}
                 className="t-eyebrow flex shrink-0 items-center gap-[5px] rounded-[4px] border border-line px-[6px] py-[2px] text-[10.5px] text-faint transition-colors hover:text-accent focus-visible:text-accent"
               >
-                <span className="sm:hidden">{copy.alternatives.chipShort(alts.length)}</span>
-                <span className="max-sm:hidden">{copy.alternatives.chip(alts.length)}</span>
+                <span className="sm:hidden">{alts.length > 0 ? copy.alternatives.chipShort(alts.length) : copy.alternatives.noteChip}</span>
+                <span className="max-sm:hidden">{alts.length > 0 ? copy.alternatives.chip(alts.length) : copy.alternatives.noteChip}</span>
                 <span aria-hidden="true">{open ? '▴' : '▾'}</span>
               </button>
             )}
@@ -180,6 +182,21 @@ function GearRow({ slot, items }: { slot: string; items: GearItem[] }) {
       </div>
       {open && (
         <div id={panelId} role="rowgroup">
+          {note && (
+            <div
+              role="row"
+              className="grid items-start border-t border-line/50 px-[14px] py-[9px]"
+              style={{ gridTemplateColumns: GRID, background: 'rgba(var(--fg-rgb),.03)' }}
+            >
+              <span role="rowheader" className="pl-[10px] text-[12px] text-faint">
+                <span className="sm:hidden">{copy.alternatives.labelShort}</span>
+                <span className="max-sm:hidden">{copy.alternatives.label}</span>
+              </span>
+              <p role="cell" className="col-span-3 min-w-0 text-[12px] leading-[1.4] text-mute">
+                {note}
+              </p>
+            </div>
+          )}
           {alts.map((alt) => (
             <AlternativeRow key={alt.itemId} slot={slot} alt={alt} parent={item!} />
           ))}

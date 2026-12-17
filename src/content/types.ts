@@ -71,6 +71,8 @@ interface BuildBase {
   link?: string;
   stats: StatPriority;
   rotation: Rotation;
+  /** Poison on each weapon, when the build doesn't use the default in the Rotation copy. */
+  poisons?: { mainHand: string; offHand: string };
 }
 
 /** A level 60 build: ranked against every spec's level 60 builds, geared from pre-raid BiS to BiS. */
@@ -170,6 +172,8 @@ export interface EncounterItem {
   quality: ItemQuality;
   /** Why it matters here, shown under the name. */
   note?: string;
+  /** Gear list: only this faction can get it, shown as a tag. Unset means both. */
+  faction?: 'Alliance' | 'Horde';
   /** Drops table: the equipment slot ("Back", "Off Hand"...). */
   slot?: string;
   /** Drops table: how good it is for a Rogue. Shown as "TBD" until set. */
@@ -276,9 +280,13 @@ export interface GearItem {
   boe?: boolean;
   /** A crafted item that binds when picked up, so only the crafter can use it. Unset for everything else. */
   bop?: boolean;
+  /** Crafted by a profession (a different item from the tier piece of the same name). Shown as a tag. */
+  crafted?: boolean;
   enchant?: string;
   /** Easier or cheaper options to chase instead of this item; they show under its row, collapsed. */
   alternatives?: GearAlternative[];
+  /** A note shown first in the item's alternatives panel (the panel opens even with no alternatives). */
+  alternativesNote?: string;
   /** The enchant's spell id on Wowhead Forever; makes `enchant` a link with a tooltip. */
   enchantSpellId?: number;
   /**

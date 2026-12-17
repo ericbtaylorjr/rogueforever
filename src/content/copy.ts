@@ -254,7 +254,7 @@ export const rotation = {
   poisonsTitle: 'Poisons',
   mainHandLabel: 'Main hand',
   offHandLabel: 'Off hand',
-  /** Which poison goes on each weapon, for every build. */
+  /** Which poison goes on each weapon, unless a build sets its own. */
   poisons: { mainHand: 'Instant Poison', offHand: 'Deadly Poison' },
 } as const;
 
@@ -291,6 +291,8 @@ export const gear = {
     chip: (n: number) => (n === 1 ? '1 alternative' : `${n} alternatives`),
     /** The same on small screens, where the columns are tight. */
     chipShort: (n: number) => (n === 1 ? '1 alt' : `${n} alts`),
+    /** Chip on a row that has a note but no alternatives. */
+    noteChip: 'Note',
     label: 'Alternative',
     labelShort: 'Alt',
   },
@@ -757,7 +759,7 @@ export const privacy = {
     {
       heading: 'Links to other sites',
       body: [
-        'The Handbook links out to places like the Rogue Classic Discord, WoWSims, Wowhead, YouTube, Twitch and the tip page. Those sites have their own privacy policies, which apply once you leave.',
+        'The Handbook links out to places like the Rogue Classic Discord, WoWSims, Wowhead, YouTube, Twitch and the Levine Children\'s Hospital donation page. Those sites have their own privacy policies, which apply once you leave.',
       ],
     },
     {
@@ -793,10 +795,10 @@ export const footer = {
     after:
       ', built on the hard work of the Rogue Classic community. Thank you to everyone who contributes. Here is to the WoW Forever journey together, representing Rogues across Azeroth.',
   },
-  tip: {
-    before: " If you'd like to help with running costs, feel free to ",
-    link: 'send a tip',
-    after: '.',
+  donate: {
+    before: ' If you feel the need to donate, please instead donate to the ',
+    link: "Levine Children's Hospital",
+    after: '. Thanks!',
   },
   shortcutsLabel: 'Shortcuts',
   // Most players are on Windows, so show Ctrl. ⌘K works too (see HandbookProvider).

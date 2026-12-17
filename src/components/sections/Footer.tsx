@@ -39,16 +39,16 @@ export function Footer() {
                 {copy.closing.curator}
               </a>
               {copy.closing.after}
-              {copy.tip.before}
+              {copy.donate.before}
               <a
-                href={links.tip}
+                href={links.donate}
                 target="_blank"
                 rel="noreferrer"
                 className="text-accent underline underline-offset-2"
               >
-                {copy.tip.link}
+                {copy.donate.link}
               </a>
-              {copy.tip.after}
+              {copy.donate.after}
             </p>
           </div>
         </div>

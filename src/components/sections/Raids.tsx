@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { raids } from '../../content/content';
 import { raidsCopy as copy } from '../../content/copy';
-import { qualityColor, wowheadUrl } from '../../content/gear';
+import { factionColor, qualityColor, wowheadUrl } from '../../content/gear';
 import type { DropValue, Encounter, EncounterItem, Raid, StrategyPhase } from '../../content/types';
 import { track } from '../../lib/analytics';
 import { useHandbook } from '../../state/HandbookProvider';
 import { useTheme } from '../../state/ThemeProvider';
 import { Droplet } from '../ui/Droplet';
+import { Tag } from '../ui/Pill';
 import { GameIcon } from '../ui/GameIcon';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Tip } from '../ui/Tip';
@@ -57,6 +58,11 @@ function ItemLink({ item }: { item: EncounterItem }) {
       <span className="truncate">{item.name}</span>
     </a>
   );
+}
+
+function FactionTag({ faction }: { faction: 'Alliance' | 'Horde' }) {
+  const { tone } = useTheme();
+  return <Tag tone={tone(factionColor[faction])}>{faction}</Tag>;
 }
 
 const DROPS_GRID = 'minmax(0,1fr) 64px 60px';
@@ -200,8 +206,9 @@ function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
         <p className="mb-[12px] text-[12.5px] leading-[1.55] text-prose">{copy.gearNote}</p>
         <ul className="flex flex-wrap items-center gap-x-[20px] gap-y-[10px]">
           {e.gear.map((i) => (
-            <li key={i.itemId} className="min-w-0">
+            <li key={i.itemId} className="flex min-w-0 items-center gap-[8px]">
               <ItemLink item={i} />
+              {i.faction && <FactionTag faction={i.faction} />}
             </li>
           ))}
         </ul>

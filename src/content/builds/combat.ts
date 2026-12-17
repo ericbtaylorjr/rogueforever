@@ -251,6 +251,7 @@ export const combat: Build[] = [
       offHand: [weapons.flurryAxe, 'crusader'],
       // Everything Assassination Mutilate lists too, without listing Bonescraper twice.
       offHandAlternatives: [...combatOffHandAlternatives, ...mutilateOffHandAlternatives.filter((a) => !combatOffHandAlternatives.some((c) => c.itemId === a.itemId))],
+      bis: { build: 'other', neck: 'collar', rings: ['fallenAmbition', 'loop'], mainHand: 'rumination', offHand: 'leftClaw' },
     }),
     rotation: venomRotation,
   },
@@ -275,8 +276,10 @@ export const combat: Build[] = [
       mainHandAlternatives: combatMainHandAlternatives,
       offHand: [weapons.flurryAxe, 'crusader'],
       offHandAlternatives: combatOffHandAlternatives,
+      bis: { build: 'other', neck: 'locket', rings: ['uncertainCircle', 'fallenAmbition'], mainHand: 'deathbringer', offHand: 'rumination' },
     }),
     rotation: sinisterStrikeRotation,
+    poisons: { mainHand: 'Deadly Poison', offHand: 'Instant Poison' },
   },
   {
     id: 'backstab',
@@ -298,8 +301,10 @@ export const combat: Build[] = [
       mainHand: [weapons.felstriker, 'crusader'],
       mainHandAlternatives: [...backstabMainHandAlternatives, theLobotomizer],
       offHand: [weapons.distractingDagger, 'crusader'],
+      bis: { build: 'backstab', neck: 'locket', rings: ['fallenAmbition', 'uncertainCircle'], mainHand: 'razor', offHand: 'rumination' },
     }),
     rotation: backstabRotation,
+    poisons: { mainHand: 'Deadly Poison', offHand: 'Instant Poison' },
   },
   {
     id: 'questing',

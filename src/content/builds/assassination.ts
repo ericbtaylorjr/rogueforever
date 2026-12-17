@@ -189,6 +189,7 @@ export const assassination: Build[] = [
       mainHandAlternatives: mutilateMainHandAlternatives,
       offHand: [weapons.distractingDagger, 'crusader'],
       offHandAlternatives: mutilateOffHandAlternatives,
+      bis: { build: 'mutilate', neck: 'locket', rings: ['fallenAmbition', 'uncertainCircle'], mainHand: 'secarealas', offHand: 'felstriker' },
     }),
     rotation: mutilateRotation,
   },
@@ -213,8 +214,10 @@ export const assassination: Build[] = [
       mainHandAlternatives: [weapons.felstriker, ...combatMainHandAlternatives],
       offHand: [weapons.felstriker, 'crusader'],
       offHandAlternatives: hemoOffHandAlternatives,
+      bis: { build: 'other', neck: 'collar', rings: ['fallenAmbition', 'loop'], mainHand: 'deathbringer', offHand: 'leftClaw' },
     }),
     rotation: hemoSealFateRotation,
+    poisons: { mainHand: 'Deadly Poison', offHand: 'Instant Poison' },
   },
   {
     id: 'questing',

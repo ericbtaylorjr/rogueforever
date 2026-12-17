@@ -15,7 +15,7 @@ export const links = {
   githubPrivacy: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
   weakauras: '#', // TODO: Comfy's UI addon package
   discord: 'https://discord.gg/rKF9G7zusj',
-  tip: 'https://streamelements.com/thecomfywizard-bba10/tip',
+  donate: 'https://fundraise.atriumhealthfoundation.org/give/255923/#!/donation/checkout',
   youtube: 'https://youtube.com/@thecomfywizard',
   x: 'https://x.com/TheComfyWizard',
   tiktok: 'https://www.tiktok.com/@thecomfywizard',
