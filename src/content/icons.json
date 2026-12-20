@@ -719,6 +719,11 @@
     "icon": "inv_chest_leather_02",
     "kind": "item"
   },
+  "item:278212": {
+    "id": 278212,
+    "icon": "inv_shoulder_19",
+    "kind": "item"
+  },
   "item:278271": {
     "id": 278271,
     "icon": "inv_jewelry_necklace_01",
@@ -727,6 +732,16 @@
   "item:278237": {
     "id": 278237,
     "icon": "inv_misc_bandana_01",
+    "kind": "item"
+  },
+  "item:278497": {
+    "id": 278497,
+    "icon": "inv_belt_leather_raiddruidhyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:278248": {
+    "id": 278248,
+    "icon": "inv_pants_09",
     "kind": "item"
   },
   "item:278218": {
@@ -742,6 +757,11 @@
   "item:278259": {
     "id": 278259,
     "icon": "inv_cape_leather_raidroguehyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:278269": {
+    "id": 278269,
+    "icon": "inv_jewelry_ring_37",
     "kind": "item"
   },
   "item:278461": {
@@ -777,6 +797,16 @@
   "item:278298": {
     "id": 278298,
     "icon": "inv_jewelry_necklace_22",
+    "kind": "item"
+  },
+  "item:278273": {
+    "id": 278273,
+    "icon": "inv_helmet_17",
+    "kind": "item"
+  },
+  "item:278547": {
+    "id": 278547,
+    "icon": "inv_jewelry_ring_28",
     "kind": "item"
   },
   "item:278426": {
@@ -824,9 +854,9 @@
     "icon": "inv_chest_leather_03",
     "kind": "item"
   },
-  "item:279029": {
-    "id": 279029,
-    "icon": "inv_shoulder_22",
+  "item:280876": {
+    "id": 280876,
+    "icon": "inv_shoulder_leather_raidroguehyjalc60_d_01",
     "kind": "item"
   },
   "item:278300": {
@@ -839,6 +869,16 @@
     "icon": "inv_jewelry_ring_34",
     "kind": "item"
   },
+  "item:278308": {
+    "id": 278308,
+    "icon": "inv_belt_leather_raidroguehyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:278540": {
+    "id": 278540,
+    "icon": "inv_throwingknife_05",
+    "kind": "item"
+  },
   "item:278319": {
     "id": 278319,
     "icon": "inv_pants_10",
@@ -849,14 +889,29 @@
     "icon": "inv_boots_cloth_02",
     "kind": "item"
   },
+  "item:278323": {
+    "id": 278323,
+    "icon": "inv_jewelry_necklace_04",
+    "kind": "item"
+  },
   "item:278412": {
     "id": 278412,
     "icon": "inv_cape_plate_raidwarriorhyjalc60_d_01",
     "kind": "item"
   },
-  "item:279041": {
-    "id": 279041,
-    "icon": "inv_boots_plate_04",
+  "item:280878": {
+    "id": 280878,
+    "icon": "inv_boot_leather_raidroguehyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:278502": {
+    "id": 278502,
+    "icon": "inv_bracer_13",
+    "kind": "item"
+  },
+  "item:278224": {
+    "id": 278224,
+    "icon": "inv_sword_1h_raidhyjalc60_d_01",
     "kind": "item"
   },
   "item:278447": {
@@ -874,14 +929,34 @@
     "icon": "inv_boots_07",
     "kind": "item"
   },
+  "item:278446": {
+    "id": 278446,
+    "icon": "inv_misc_cape_09",
+    "kind": "item"
+  },
+  "item:278506": {
+    "id": 278506,
+    "icon": "inv_misc_root_02",
+    "kind": "item"
+  },
   "item:278475": {
     "id": 278475,
     "icon": "inv_jewelry_necklace_12",
     "kind": "item"
   },
-  "item:279025": {
-    "id": 279025,
-    "icon": "inv_chest_chain_03",
+  "item:278429": {
+    "id": 278429,
+    "icon": "inv_chest_leather_06",
+    "kind": "item"
+  },
+  "item:278464": {
+    "id": 278464,
+    "icon": "inv_gauntlets_21",
+    "kind": "item"
+  },
+  "item:280879": {
+    "id": 280879,
+    "icon": "inv_robe_leather_raidroguehyjalc60_d_01",
     "kind": "item"
   },
   "item:17075": {
@@ -904,9 +979,14 @@
     "icon": "inv_jewelry_necklace_09",
     "kind": "item"
   },
-  "item:279032": {
-    "id": 279032,
-    "icon": "inv_helmet_24",
+  "item:280877": {
+    "id": 280877,
+    "icon": "inv_helm_leather_raidroguehyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:278550": {
+    "id": 278550,
+    "icon": "inv_cape_plate_raidpaladinhyjalc60_d_01",
     "kind": "item"
   },
   "item:249470": {
@@ -1304,26 +1384,6 @@
     "icon": "inv_helm_armor_wildkingc60_d_01",
     "kind": "item"
   },
-  "item:280876": {
-    "id": 280876,
-    "icon": "inv_shoulder_leather_raidroguehyjalc60_d_01",
-    "kind": "item"
-  },
-  "item:280879": {
-    "id": 280879,
-    "icon": "inv_robe_leather_raidroguehyjalc60_d_01",
-    "kind": "item"
-  },
-  "item:278308": {
-    "id": 278308,
-    "icon": "inv_belt_leather_raidroguehyjalc60_d_01",
-    "kind": "item"
-  },
-  "item:280878": {
-    "id": 280878,
-    "icon": "inv_boot_leather_raidroguehyjalc60_d_01",
-    "kind": "item"
-  },
   "item:280212": {
     "id": 280212,
     "icon": "inv_jewelry_ring_ahnqiraj_05",
@@ -1334,19 +1394,9 @@
     "icon": "inv_weapon_shortblade_13",
     "kind": "item"
   },
-  "item:280877": {
-    "id": 280877,
-    "icon": "inv_helm_leather_raidroguehyjalc60_d_01",
-    "kind": "item"
-  },
   "item:273930": {
     "id": 273930,
     "icon": "inv_shoulder_leather_raidroguehyjalc60_d_01",
-    "kind": "item"
-  },
-  "item:278502": {
-    "id": 278502,
-    "icon": "inv_bracer_13",
     "kind": "item"
   },
   "item:280209": {

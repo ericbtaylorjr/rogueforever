@@ -1275,6 +1275,12 @@
               "name": "Grovewalker Treads",
               "quality": "epic",
               "slot": "Feet"
+            },
+            {
+              "itemId": 278212,
+              "name": "Mantle of the Greatstag",
+              "quality": "epic",
+              "slot": "Shoulder"
             }
           ],
           "gear": [
@@ -1369,6 +1375,18 @@
               "name": "Mask of Festering Madness",
               "quality": "epic",
               "slot": "Head"
+            },
+            {
+              "itemId": 278497,
+              "name": "Cord of Ancient Burden",
+              "quality": "epic",
+              "slot": "Waist"
+            },
+            {
+              "itemId": 278248,
+              "name": "Leggings of Forgotten Duty",
+              "quality": "epic",
+              "slot": "Legs"
             }
           ],
           "gear": [
@@ -1483,6 +1501,12 @@
               "name": "Vaelorian's Clutches",
               "quality": "epic",
               "slot": "Hands"
+            },
+            {
+              "itemId": 278269,
+              "name": "Basaltus' Seal",
+              "quality": "epic",
+              "slot": "Finger"
             }
           ],
           "gear": [
@@ -1620,6 +1644,18 @@
               "name": "Skywarden Pendant",
               "quality": "epic",
               "slot": "Neck"
+            },
+            {
+              "itemId": 278273,
+              "name": "Roostkeeper's Visage",
+              "quality": "epic",
+              "slot": "Head"
+            },
+            {
+              "itemId": 278547,
+              "name": "Nighthunt Signet",
+              "quality": "epic",
+              "slot": "Finger"
             }
           ],
           "gear": [
@@ -1946,8 +1982,8 @@
               "slot": "Chest"
             },
             {
-              "itemId": 279029,
-              "name": "Corrupted Pauldrons of the Sentinel",
+              "itemId": 280876,
+              "name": "Grimstitch Spaulders",
               "quality": "epic",
               "slot": "Shoulder"
             }
@@ -2058,6 +2094,18 @@
               "name": "Ring of Last Light",
               "quality": "epic",
               "slot": "Finger"
+            },
+            {
+              "itemId": 278308,
+              "name": "Moonsplitter Cord",
+              "quality": "epic",
+              "slot": "Waist"
+            },
+            {
+              "itemId": 278540,
+              "name": "Starlight Throwing Knives",
+              "quality": "epic",
+              "slot": "Thrown"
             }
           ],
           "gear": [
@@ -2157,6 +2205,12 @@
               "name": "Beastbreaker",
               "quality": "epic",
               "slot": "One-Hand"
+            },
+            {
+              "itemId": 278323,
+              "name": "Great Bear's Mark",
+              "quality": "epic",
+              "slot": "Neck"
             }
           ],
           "gear": [
@@ -2245,10 +2299,22 @@
               "slot": "Hands"
             },
             {
-              "itemId": 279041,
-              "name": "Corrupted Boots of the Sentinel",
+              "itemId": 280878,
+              "name": "Grimstitch Boots",
               "quality": "epic",
               "slot": "Feet"
+            },
+            {
+              "itemId": 278502,
+              "name": "Stillwind's Bindings",
+              "quality": "epic",
+              "slot": "Wrist"
+            },
+            {
+              "itemId": 278224,
+              "name": "Yjn'raathma, Sword of the Still Wind",
+              "quality": "epic",
+              "slot": "One-Hand"
             }
           ],
           "gear": [
@@ -2341,6 +2407,18 @@
               "name": "Ashleaf Treads",
               "quality": "epic",
               "slot": "Feet"
+            },
+            {
+              "itemId": 278446,
+              "name": "Cloak of the Verdant Conclave",
+              "quality": "epic",
+              "slot": "Back"
+            },
+            {
+              "itemId": 278506,
+              "name": "Ring of Root and Star",
+              "quality": "epic",
+              "slot": "Finger"
             }
           ],
           "gear": [
@@ -2431,6 +2509,24 @@
               "name": "Gorget of Remorse",
               "quality": "epic",
               "slot": "Neck"
+            },
+            {
+              "itemId": 278429,
+              "name": "Dreambound Husk",
+              "quality": "epic",
+              "slot": "Chest"
+            },
+            {
+              "itemId": 278464,
+              "name": "Gloves of Bitter Service",
+              "quality": "epic",
+              "slot": "Hands"
+            },
+            {
+              "itemId": 278461,
+              "name": "Secare'alas, Edge of Shattering Skies",
+              "quality": "epic",
+              "slot": "One-Hand"
             }
           ],
           "gear": [
@@ -2509,8 +2605,8 @@
           ],
           "drops": [
             {
-              "itemId": 279025,
-              "name": "Corrupted Chestguard of the Sentinel",
+              "itemId": 280879,
+              "name": "Grimstitch Chestpiece",
               "quality": "epic",
               "slot": "Chest"
             },
@@ -2680,10 +2776,16 @@
               "slot": "Neck"
             },
             {
-              "itemId": 279032,
-              "name": "Corrupted Helm of the Sentinel",
+              "itemId": 280877,
+              "name": "Grimstitch Mask",
               "quality": "epic",
               "slot": "Head"
+            },
+            {
+              "itemId": 278550,
+              "name": "Regent's Veil",
+              "quality": "epic",
+              "slot": "Back"
             }
           ],
           "gear": [
@@ -2771,7 +2873,7 @@
   "changelog": [
     {
       "date": "Dec 19th, 2026",
-      "text": "Added boss strategies for Del'lynar Songwood, Ravus and Darlissa, and Sonya Darkhallow in Barrow Deeps, and reviewed all of the confirmed Barrow Deeps boss loot so far. Updated the Subtlety Hemo Death Mark build to remove Slice and Dice, which is no longer optimal now that Darkmantle has dropped out of the Best in Slot gearing."
+      "text": "Added boss strategies for Del'lynar Songwood, Ravus and Darlissa, and Sonya Darkhallow in Barrow Deeps, and reviewed all of the confirmed Barrow Deeps boss loot so far. Updated the Subtlety Hemo Death Mark build to remove Slice and Dice, which is no longer optimal now that Darkmantle has dropped out of the Best in Slot gearing. We also revisited the confirmed loot drops for all bosses, with The Wild King and Umbrinoth still needing full confirmation."
     },
     {
       "date": "Dec 17th, 2026",

@@ -540,7 +540,7 @@ const bisAlt = {
     crafted: true,
     note: 'Shoulder slot options are limited, so crafting these is a good place to start.',
   },
-  phantomCloak: { itemId: 278259, name: 'Phantom Commander Cloak', quality: 'epic', source: 'Vaelorian (Hyjal Summit)' },
+  phantomCloak: { itemId: 278259, name: 'Phantom Commander Cloak', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' },
   omenfurPelt: { itemId: 278962, name: 'Omenfur Pelt', quality: 'epic', source: 'Elder Tangleclaw (The Barrow Deeps)' },
   scarletfangVest: { itemId: 278935, name: 'Scarletfang Vest', quality: 'epic', source: 'Khalith the Dreadspinner (The Barrow Deeps)' },
   lightlessVest: { itemId: 278509, name: 'Vest of the Lightless Sky', quality: 'epic', source: bandalar },
