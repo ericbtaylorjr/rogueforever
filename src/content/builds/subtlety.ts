@@ -91,7 +91,7 @@ const hemoDeathMarkRotation: Rotation = {
     },
     {
       press: 'Hemorrhage',
-      note: 'With under 5 combo points, while Garrote has 6s or more left or you have more than 75 energy.',
+      note: 'With under 5 combo points, while Garrote has 6s or more left. Also, if you are about to cap energy and nothing needs to be refreshed, even if at 4 or 5 combo points.',
     },
     { press: 'Eviscerate', note: 'Only if the fight is about to end and you have more than 3 combo points.' },
   ],
