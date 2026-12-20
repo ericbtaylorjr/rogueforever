@@ -946,6 +946,13 @@
           "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
           "strategy": [
             {
+              "heading": "Preparation",
+              "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
+                "Use Greater Arcane Protection Potion"
+              ]
+            },
+            {
               "heading": "Single Phase",
               "lines": [
                 "Move with boss around the room to avoid Image AOE",
@@ -1011,7 +1018,23 @@
           "name": "Ravus and Darlissa",
           "mobType": "Demon",
           "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
-          "strategy": [],
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
+                "Use Greater Shadow Protection Potion"
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "Drop the Out With a Bang debuff tightly overlapping in the designated area",
+                "DPS out mind controlled players ASAP",
+                "Kill bosses before you run out of space"
+              ]
+            }
+          ],
           "drops": [
             {
               "itemId": 280875,
@@ -1060,7 +1083,38 @@
           "name": "Sonya Darkhallow",
           "mobType": "Humanoid",
           "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
-          "strategy": [],
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                "Optimal Spec: Subtlety Hemo Death Mark",
+                "Use Greater Shadow Protection Potion",
+                "Save cooldowns for Final Phase at 25%"
+              ]
+            },
+            {
+              "heading": "Starting Phase",
+              "lines": [
+                "Stay near boss",
+                "If fixated, kite beam away from players"
+              ]
+            },
+            {
+              "heading": "Intermission Phase",
+              "lines": [
+                "Starts with Enveloping Shadows cast, stack with group",
+                "Boss will appear 3 times, move away with group and avoid traps"
+              ]
+            },
+            {
+              "heading": "Final Phase (25%)",
+              "lines": [
+                "Blow cooldowns and DPS down the Avatar add ASAP",
+                "Be mindful of clone damage, use GSPP to help mitigate",
+                "After Avatar is dead, finish the boss"
+              ]
+            }
+          ],
           "drops": [
             {
               "itemId": 280872,
@@ -2715,6 +2769,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "Dec 19th, 2026",
+      "text": "Added boss strategies for Del'lynar Songwood, Ravus and Darlissa, and Sonya Darkhallow in Barrow Deeps, and reviewed all of the confirmed Barrow Deeps boss loot so far. Updated the Subtlety Hemo Death Mark build to remove Slice and Dice, which is no longer optimal now that Darkmantle has dropped out of the Best in Slot gearing."
+    },
     {
       "date": "Dec 17th, 2026",
       "text": "Updated the Best in Slot gear for every end game build: both rings are now Band of Fallen Ambition and The Uncertain Circle, Trinket 2 is set per build, and Loop of Lingering Echoes is an alternative for Ring 2 on all of them. Added a tip above the Best in Slot list explaining it is optimized for Hyjal Summit and its raid-wide biome, and that you should sim the best combination per boss. Updated the Subtlety Hemo Death Mark talents. Repopulated both the Race performance chart and the comparison table, which is now named Raid BiS Performance. They are simulated as Undead with no mob type, in the Hyjal Summit zone with its raid-wide biome active."
