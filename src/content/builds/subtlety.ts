@@ -67,6 +67,7 @@ const ruptureStep = { press: 'Rupture', note: "With 3 or more combo points, when
  */
 const hemoDeathMarkRotation: Rotation = {
   opener: [
+    'Stealth (-5s)',
     'Sprint (-4s)',
     'Premeditation (-2s)',
     'Garrote',
