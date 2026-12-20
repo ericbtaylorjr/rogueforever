@@ -470,8 +470,7 @@ export const preRaidGear = (b: PreRaid): Record<GearSetId, GearItem[]> => {
   };
 };
 
-/** Best in Slot: the pieces the builds share and the few they swap. Sources marked 'TBD' aren't in the Forever database yet. */
-const TBD = 'TBD';
+/** Best in Slot: the pieces the builds share and the few they swap. */
 const bisPieces = {
   head: { slot: 'Head', itemId: 278488, name: 'Thaloruun, Crown of the Wild King', quality: 'epic', source: 'The Wild King (Hyjal Summit)', enchant: '+8 Agility', enchantSpellId: 15401 },
   locket: { slot: 'Neck', itemId: 279498, name: 'Locket of Forbidden Love', quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)', enchant: '+5 Agility', enchantSpellId: 13365 },
@@ -493,7 +492,7 @@ const bisRings = {
 } as const satisfies Record<string, Piece>;
 
 const bisWeapons = {
-  secarealas: { itemId: 278461, name: "Secare'alas, Edge of Shattering Skies", quality: 'epic', source: 'Nythus the Dreambound (The Barrow Deeps)' },
+  secarealas: { itemId: 278461, name: "Secare'alas, Edge of Shattering Skies", quality: 'epic', source: 'Nythus the Dreambound (Hyjal Summit)' },
   felstriker: weapons.felstriker,
   rumination: { itemId: 278218, name: 'Rumination', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' },
   leftClaw: { itemId: 18202, name: "Eskhandar's Left Claw", quality: 'epic', source: 'Bandalar, Summit Guardian (Hyjal Summit)' },
@@ -522,7 +521,6 @@ interface BestInSlot {
   offHand: keyof typeof bisWeapons;
 }
 
-const TBD_ALT = TBD;
 const bandalar = 'Bandalar, Summit Guardian (Hyjal Summit)';
 const sylvestris = 'Sylvestris Dusksong (Hyjal Summit)';
 const chillhowl = 'Chillhowl (The Barrow Deeps)';
@@ -550,7 +548,7 @@ const bisAlt = {
   bandsOfTheAbyss: { itemId: 278435, name: 'Bands of the Abyss', quality: 'epic', source: 'Gharalis the Abyssal (Hyjal Summit)' },
   stillwindsBindings: { itemId: 278502, name: "Stillwind's Bindings", quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)', note: 'Good if you are wielding two swords.' },
   stolenDivinity: { itemId: 280209, name: 'Gloves of Stolen Divinity', quality: 'epic', source: 'The Wild King (Hyjal Summit)' },
-  ironRavenTalons: { itemId: 279503, name: 'Talons of the Iron Raven', quality: 'epic', source: TBD_ALT },
+  ironRavenTalons: { itemId: 279503, name: 'Talons of the Iron Raven', quality: 'epic', source: 'Sonya Darkhallow (The Barrow Deeps)' },
   godhunterGrips: { itemId: 278390, name: 'Godhunter Grips', quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)' },
   loversGuile: { itemId: 278965, name: "Lover's Guile", quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)' },
   assassinsWaistguard: { itemId: 272395, name: "Assassin's Waistguard", quality: 'epic', source: undermineReals.text, sourceLinks: [undermineReals] },
@@ -569,7 +567,7 @@ const bisAlt = {
   rumination: { itemId: 278218, name: 'Rumination', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' },
   knucklebreaker: { itemId: 278555, name: 'Deepscar Knucklebreaker', quality: 'epic', source: chillhowl },
   edgeOfObsession: { itemId: 278670, name: 'Edge of Obsession', quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)' },
-  secarealas: { itemId: 278461, name: "Secare'alas, Edge of Shattering Skies", quality: 'epic', source: 'Nythus the Dreambound (The Barrow Deeps)' },
+  secarealas: { itemId: 278461, name: "Secare'alas, Edge of Shattering Skies", quality: 'epic', source: 'Nythus the Dreambound (Hyjal Summit)' },
   razor: { itemId: 272596, name: "Premier High Warlord's Razor", quality: 'epic', source: 'PvP (Rank 14)' },
   grandMarshalsDirk: { itemId: 272843, name: "Premier Grand Marshal's Dirk", quality: 'epic', source: 'PvP (Rank 14)' },
   felstriker: { ...weapons.felstriker },

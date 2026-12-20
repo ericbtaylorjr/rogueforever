@@ -67,10 +67,10 @@ const ruptureStep = { press: 'Rupture', note: "With 3 or more combo points, when
  */
 const hemoDeathMarkRotation: Rotation = {
   opener: [
-    'Sprint (-3s)',
+    'Sprint (-4s)',
     'Premeditation (-2s)',
-    'Slice and Dice (-1s)',
-    { text: 'Evasion + Major Frenzy Potion + Trinket + Racial + Vanish + Garrote', icon: 'Garrote' },
+    'Garrote',
+    { text: 'Evasion + Major Frenzy Potion + Trinket + Racial', icon: 'Evasion' },
     'Shank',
     'Death Mark',
     'Hemorrhage to 4CP',
@@ -85,10 +85,6 @@ const hemoDeathMarkRotation: Rotation = {
     { press: 'Death Mark', note: 'With 4 or more combo points and more than 6s left in encounter.' },
     endgameRuptureStep,
     {
-      press: 'Slice and Dice',
-      note: 'With 3 or less combo points, ONLY when Garrote, Death Mark, and Rupture are already active on the target.',
-    },
-    {
       press: 'Ghostly Strike',
       note: 'With under 5 combo points, when Garrote has 4s or less left, so the next Garrote needs no Stealth.',
     },
@@ -99,12 +95,6 @@ const hemoDeathMarkRotation: Rotation = {
     { press: 'Eviscerate', note: 'Only if the fight is about to end and you have more than 3 combo points.' },
   ],
   tips: [
-    {
-      text: 'A simpler variant of this build is available: skip the Improved Slice and Dice talent and remove Slice and Dice from the rotation. It yields about 2-4% less damage, but is still completely viable and less prone to player error, which may ultimately yield more output than playing the main build poorly.',
-      links: {
-        'simpler variant': 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd005320011-320003-025210231321101151_t5/0CDEhj1AB2bbCeDGHjKpnMsrTv1F',
-      },
-    },
     tip.meleeUptime,
     tip.premeditation,
     { text: 'Trinkets on cooldown. Trolls use Berserking on cooldown too.' },
@@ -193,11 +183,11 @@ export const subtlety: Build[] = [
     name: 'Hemo Death Mark',
     grade: 'S',
     rank: 1,
-    talents: points(14, 6, 31),
+    talents: points(13, 7, 31),
     talentNote:
-      'A Subtlety bleed build: Garrote is kept up at all times (Ghostly Strike lets you reapply it, with Vanish as a backup), Hemorrhage builds combo points, and Shank adds 2 more through Boot Knife. Death Mark and Rupture finish, and Slice and Dice follows once Garrote, Death Mark and Rupture are all active. Open with Premeditation, Slice and Dice, Garrote, Shank, Death Mark, Hemorrhage to 4 combo points and Rupture.',
+      'A Subtlety bleed build: Garrote is kept up at all times (Ghostly Strike lets you reapply it, with Vanish as a backup), Hemorrhage builds combo points, and Shank adds 2 more through Boot Knife. Death Mark and Rupture finish. Open with Premeditation, Garrote, Shank, Death Mark, Hemorrhage to 4 combo points and Rupture.',
     keyTalents: [],
-    link: 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd005303012-320001-025210231321101151_t0_r95/0CDFh1ABf2bbCGeDHjKMnprsTv0J',
+    link: 'https://www.wowhead.com/forever/talent-calc/rogue/vgakgd005320012-320002-025210231321101151_t0_r95/0CD1ABf2bbCGeDHjKMnprsTv0EhJ1f',
     stats: hemoDeathMarkStats,
     gear: preRaidGear({
       trinket: trinkets.blackhandsBreadth,

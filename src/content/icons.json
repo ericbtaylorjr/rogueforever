@@ -489,16 +489,6 @@
     "icon": "spell_holy_nullifydisease",
     "kind": "item"
   },
-  "item:278555": {
-    "id": 278555,
-    "icon": "8095489",
-    "kind": "item"
-  },
-  "item:278666": {
-    "id": 278666,
-    "icon": "inv_bow_1h_raidbarrowc60_d_01",
-    "kind": "item"
-  },
   "item:18204": {
     "id": 18204,
     "icon": "inv_misc_cape_07",
@@ -507,6 +497,16 @@
   "item:278616": {
     "id": 278616,
     "icon": "inv_belt_03",
+    "kind": "item"
+  },
+  "item:278555": {
+    "id": 278555,
+    "icon": "8095489",
+    "kind": "item"
+  },
+  "item:278666": {
+    "id": 278666,
+    "icon": "inv_bow_1h_raidbarrowc60_d_01",
     "kind": "item"
   },
   "item:286613": {
@@ -579,9 +579,9 @@
     "icon": "inv_boots_05",
     "kind": "item"
   },
-  "item:278939": {
-    "id": 278939,
-    "icon": "spell_nature_web",
+  "item:278936": {
+    "id": 278936,
+    "icon": "inv_misc_bandana_03",
     "kind": "item"
   },
   "item:278660": {
@@ -594,14 +594,19 @@
     "icon": "inv_chest_fur",
     "kind": "item"
   },
-  "item:278930": {
-    "id": 278930,
-    "icon": "inv_boots_cloth_12",
+  "item:278939": {
+    "id": 278939,
+    "icon": "spell_nature_web",
     "kind": "item"
   },
   "item:278933": {
     "id": 278933,
     "icon": "inv_jewelry_necklace_29",
+    "kind": "item"
+  },
+  "item:278930": {
+    "id": 278930,
+    "icon": "inv_boots_cloth_12",
     "kind": "item"
   },
   "item:19289": {
@@ -634,6 +639,36 @@
     "icon": "inv_jewelry_ring_09",
     "kind": "item"
   },
+  "item:278945": {
+    "id": 278945,
+    "icon": "inv_jewelry_ring_21",
+    "kind": "item"
+  },
+  "item:278665": {
+    "id": 278665,
+    "icon": "inv_axe_1h_raidbarrowc60_d_01",
+    "kind": "item"
+  },
+  "item:278975": {
+    "id": 278975,
+    "icon": "inv_misc_pocketwatch_02",
+    "kind": "item"
+  },
+  "item:280875": {
+    "id": 280875,
+    "icon": "inv_glove_leather_raidroguehyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:279498": {
+    "id": 279498,
+    "icon": "inv_jewelry_necklace_05",
+    "kind": "item"
+  },
+  "item:278965": {
+    "id": 278965,
+    "icon": "inv_belt_25",
+    "kind": "item"
+  },
   "item:278670": {
     "id": 278670,
     "icon": "inv_knife_1h_raidbarrowc60_d_01",
@@ -642,6 +677,31 @@
   "item:278264": {
     "id": 278264,
     "icon": "inv_gauntlets_22",
+    "kind": "item"
+  },
+  "item:280872": {
+    "id": 280872,
+    "icon": "inv_pant_leather_raidroguehyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:279503": {
+    "id": 279503,
+    "icon": "inv_gauntlets_13",
+    "kind": "item"
+  },
+  "item:276786": {
+    "id": 276786,
+    "icon": "inv_sword_1h_raidbarrowc60_d_01",
+    "kind": "item"
+  },
+  "item:269027": {
+    "id": 269027,
+    "icon": "inv_sword_1h_raidbarrowc60_d_01",
+    "kind": "item"
+  },
+  "item:278977": {
+    "id": 278977,
+    "icon": "inv_bracer_leather_raiddruidhyjalc60_d_01",
     "kind": "item"
   },
   "item:18202": {
@@ -1244,11 +1304,6 @@
     "icon": "inv_helm_armor_wildkingc60_d_01",
     "kind": "item"
   },
-  "item:279498": {
-    "id": 279498,
-    "icon": "inv_jewelry_necklace_05",
-    "kind": "item"
-  },
   "item:280876": {
     "id": 280876,
     "icon": "inv_shoulder_leather_raidroguehyjalc60_d_01",
@@ -1259,24 +1314,9 @@
     "icon": "inv_robe_leather_raidroguehyjalc60_d_01",
     "kind": "item"
   },
-  "item:278977": {
-    "id": 278977,
-    "icon": "inv_bracer_leather_raiddruidhyjalc60_d_01",
-    "kind": "item"
-  },
-  "item:280875": {
-    "id": 280875,
-    "icon": "inv_glove_leather_raidroguehyjalc60_d_01",
-    "kind": "item"
-  },
   "item:278308": {
     "id": 278308,
     "icon": "inv_belt_leather_raidroguehyjalc60_d_01",
-    "kind": "item"
-  },
-  "item:280872": {
-    "id": 280872,
-    "icon": "inv_pant_leather_raidroguehyjalc60_d_01",
     "kind": "item"
   },
   "item:280878": {
@@ -1287,11 +1327,6 @@
   "item:280212": {
     "id": 280212,
     "icon": "inv_jewelry_ring_ahnqiraj_05",
-    "kind": "item"
-  },
-  "item:278945": {
-    "id": 278945,
-    "icon": "inv_jewelry_ring_21",
     "kind": "item"
   },
   "item:272596": {
@@ -1317,16 +1352,6 @@
   "item:280209": {
     "id": 280209,
     "icon": "inv_gauntlets_25",
-    "kind": "item"
-  },
-  "item:279503": {
-    "id": 279503,
-    "icon": "inv_gauntlets_13",
-    "kind": "item"
-  },
-  "item:278965": {
-    "id": 278965,
-    "icon": "inv_belt_25",
     "kind": "item"
   },
   "item:275981": {
