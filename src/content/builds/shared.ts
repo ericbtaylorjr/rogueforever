@@ -487,8 +487,8 @@ const bisPieces = {
 } as const satisfies Record<string, GearItem>;
 
 const bisRings = {
-  fallenAmbition: { itemId: 280212, name: 'Band of Fallen Ambition', quality: 'epic', source: TBD },
-  uncertainCircle: { itemId: 278945, name: 'The Uncertain Circle', quality: 'epic', source: TBD },
+  fallenAmbition: { itemId: 280212, name: 'Band of Fallen Ambition', quality: 'epic', source: 'The Wild King (Hyjal Summit)' },
+  uncertainCircle: { itemId: 278945, name: 'The Uncertain Circle', quality: 'epic', source: "Del'lynar Songwood (The Barrow Deeps)" },
   loop: { itemId: 278433, name: 'Loop of Lingering Echoes', quality: 'epic', source: 'Gharalis the Abyssal (Hyjal Summit)' },
 } as const satisfies Record<string, Piece>;
 
@@ -560,7 +560,7 @@ const bisAlt = {
   grovewalkerTreads: { itemId: 278211, name: 'Grovewalker Treads', quality: 'epic', source: bandalar },
   foreststalkerTreads: { itemId: 278480, name: 'Foreststalker Treads', quality: 'epic', source: 'Elder Minderel (Hyjal Summit)' },
   loop: { itemId: 278433, name: 'Loop of Lingering Echoes', quality: 'epic', source: 'Gharalis the Abyssal (Hyjal Summit)' },
-  uncertainCircle: { itemId: 278945, name: 'The Uncertain Circle', quality: 'epic', source: TBD_ALT },
+  uncertainCircle: { itemId: 278945, name: 'The Uncertain Circle', quality: 'epic', source: "Del'lynar Songwood (The Barrow Deeps)" },
   donJulios: { itemId: 19325, name: "Don Julio's Band", quality: 'epic', source: 'Alterac Valley exalted reputation' },
   wardensSignet: { itemId: 275981, name: "Warden's Signet of Ferocity", quality: 'epic', source: 'The Watchers exalted reputation' },
   battleChicken: { itemId: 10725, name: 'Gnomish Battle Chicken', quality: 'common', source: 'Engineering' },
@@ -568,7 +568,7 @@ const bisAlt = {
   vilebranchMedallion: trinketAlternatives.find((a) => a.itemId === 270275) as GearAlternative,
   rumination: { itemId: 278218, name: 'Rumination', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' },
   knucklebreaker: { itemId: 278555, name: 'Deepscar Knucklebreaker', quality: 'epic', source: chillhowl },
-  edgeOfObsession: { itemId: 278670, name: 'Edge of Obsession', quality: 'epic', source: TBD_ALT },
+  edgeOfObsession: { itemId: 278670, name: 'Edge of Obsession', quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)' },
   secarealas: { itemId: 278461, name: "Secare'alas, Edge of Shattering Skies", quality: 'epic', source: 'Nythus the Dreambound (The Barrow Deeps)' },
   razor: { itemId: 272596, name: "Premier High Warlord's Razor", quality: 'epic', source: 'PvP (Rank 14)' },
   grandMarshalsDirk: { itemId: 272843, name: "Premier Grand Marshal's Dirk", quality: 'epic', source: 'PvP (Rank 14)' },
