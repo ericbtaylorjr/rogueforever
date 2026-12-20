@@ -305,14 +305,32 @@
       "note": "+1 physical damage for 30 minutes. A tiny, cheap bonus for the last fraction of a percent."
     },
     {
+      "n": "Potion of Beast Slaying",
+      "s": true,
+      "k": "Potion",
+      "note": "+180 attack power against Beasts for 5 minutes. Requires level 40."
+    },
+    {
+      "n": "Potion of Demon Slaying",
+      "s": true,
+      "k": "Potion",
+      "note": "+180 attack power against Demons for 5 minutes. Requires level 40."
+    },
+    {
+      "n": "Troll's Blood Elixir",
+      "s": true,
+      "k": "Elixir",
+      "note": "Restores 12 health every 5 seconds for 1 hour."
+    },
+    {
       "n": "Mind-numbing Poison III",
       "k": "Poison",
       "note": "Casting slow (60% for 14 seconds). Carry a few for caster adds."
     },
     {
-      "n": "Wound Poison III",
+      "n": "Wound Poison IV",
       "k": "Poison",
-      "note": "Reduces healing received by 128, stacking up to 5 times. PvP tool, occasionally a PvE add answer."
+      "note": "Reduces healing received by 165, stacking up to 5 times. PvP tool, occasionally a PvE add answer."
     },
     {
       "n": "Crippling Poison II",

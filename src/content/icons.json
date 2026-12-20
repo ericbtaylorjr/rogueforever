@@ -124,13 +124,28 @@
     "icon": "inv_potion_77",
     "kind": "item"
   },
+  "Potion of Beast Slaying": {
+    "id": 250955,
+    "icon": "inv_alchemy_80_potion02yellow",
+    "kind": "item"
+  },
+  "Potion of Demon Slaying": {
+    "id": 9224,
+    "icon": "inv_potion_27",
+    "kind": "item"
+  },
+  "Troll's Blood Elixir": {
+    "id": 3826,
+    "icon": "inv_potion_80",
+    "kind": "item"
+  },
   "Mind-numbing Poison III": {
     "id": 9186,
     "icon": "spell_nature_nullifydisease",
     "kind": "item"
   },
-  "Wound Poison III": {
-    "id": 10921,
+  "Wound Poison IV": {
+    "id": 10922,
     "icon": "inv_misc_herb_16",
     "kind": "item"
   },
