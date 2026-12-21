@@ -192,7 +192,7 @@ export interface StrategyPhase {
 /** One boss fight. Empty sections render a "coming soon" line, so an encounter can be filled in piece by piece. */
 export interface Encounter {
   name: string;
-  /** Creature type (Beast, Dragonkin...). Forever's conditional affixes key off it. Shown as "TBD" until set. */
+  /** Creature type (Beast, Dragonkin...), then any sub-type, comma separated: "Humanoid, Elf". Add "(Tentative)" after one that isn't confirmed. Forever's conditional affixes key off it. Shown as "TBD" until set. */
   mobType?: string;
   /** Biome type (Grassland...). Same: conditional affixes key off it. Shown as "TBD" until set. */
   biome?: string;

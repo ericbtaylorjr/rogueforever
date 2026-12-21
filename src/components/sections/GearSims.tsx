@@ -46,8 +46,9 @@ export function GearSims() {
         role="region"
         aria-label={copy.title}
         // A scroll area needs keyboard access (WCAG 2.1.1) when the table is wider than a phone.
+        // `relative` keeps the sr-only labels inside the scroll area; without it they widen the page on phones.
         tabIndex={0}
-        className="overflow-x-auto px-[12px] pt-[14px] pb-[4px] sm:px-[18px]"
+        className="relative overflow-x-auto px-[12px] pt-[14px] pb-[4px] sm:px-[18px]"
       >
         <table className="w-full min-w-[420px] border-collapse text-[13px]">
           <caption className="sr-only">{copy.title}</caption>

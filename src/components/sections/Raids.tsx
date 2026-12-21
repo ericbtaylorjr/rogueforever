@@ -164,8 +164,8 @@ function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
           ] as const
         ).map(([label, value]) => (
           <div key={label} className="panel-inner flex items-baseline justify-between gap-[10px] px-[15px] py-[11px]">
-            <dt className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-faint">{label}</dt>
-            <dd className={`text-[13px] font-semibold ${value ? 'text-ink' : 'italic text-faint'}`}>
+            <dt className="shrink-0 whitespace-nowrap text-[11.5px] font-bold uppercase tracking-[0.12em] text-faint">{label}</dt>
+            <dd className={`text-right text-[13px] font-semibold ${value ? 'text-ink' : 'italic text-faint'}`}>
               {value ?? copy.unknown}
             </dd>
           </div>

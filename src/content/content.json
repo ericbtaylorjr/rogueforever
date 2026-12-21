@@ -645,7 +645,7 @@
         },
         {
           "name": "Elder Tangleclaw",
-          "mobType": "Humanoid",
+          "mobType": "Humanoid, Furbolg",
           "biome": "Forest and Grassland, Marsh and Swamp, Haunted, Cavernous or Underground",
           "strategy": [
             {
@@ -821,7 +821,7 @@
         },
         {
           "name": "Well of Sorrow",
-          "mobType": "Elemental",
+          "mobType": "Elemental, Aquatic",
           "biome": "Forest and Grassland, Marsh and Swamp, Haunted, Cavernous or Underground",
           "strategy": [
             {
@@ -910,7 +910,7 @@
         },
         {
           "name": "Amethrax",
-          "mobType": "Giant",
+          "mobType": "Giant, Earth Elemental",
           "biome": "Cavernous or Underground, Snowy, Haunted",
           "strategy": [
             {
@@ -947,7 +947,7 @@
         },
         {
           "name": "Del'lynar Songwood",
-          "mobType": "Humanoid",
+          "mobType": "Humanoid, Elf",
           "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
           "strategy": [
             {
@@ -1026,7 +1026,7 @@
         },
         {
           "name": "Ravus and Darlissa",
-          "mobType": "Demon",
+          "mobType": "Demon, Winged",
           "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
           "strategy": [
             {
@@ -1085,6 +1085,11 @@
             {
               "itemId": 280573,
               "name": "Right Tusk of Umbrinoth",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278461,
+              "name": "Secare'alas, Edge of Shattering Skies",
               "quality": "epic"
             },
             {
@@ -1214,7 +1219,7 @@
         },
         {
           "name": "Umbrinoth",
-          "mobType": "Demon",
+          "mobType": "Demon, Winged",
           "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
           "strategy": [],
           "drops": [],
@@ -1232,6 +1237,11 @@
             {
               "itemId": 280573,
               "name": "Right Tusk of Umbrinoth",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278461,
+              "name": "Secare'alas, Edge of Shattering Skies",
               "quality": "epic"
             },
             {
@@ -1370,7 +1380,7 @@
         },
         {
           "name": "Ancient of Decay",
-          "mobType": "Elemental",
+          "mobType": "Elemental, Plant",
           "biome": "Forest and Grassland, Mountainous, Haunted",
           "strategy": [
             {
@@ -1471,7 +1481,7 @@
         },
         {
           "name": "Time-Lost Battalion",
-          "mobType": "Humanoid, Giant, Dragonkin",
+          "mobType": "Humanoid, Elf, Winged (Tentative), Giant, Earth Elemental (Tentative), Dragonkin",
           "biome": "Forest and Grassland, Mountainous, Haunted",
           "strategy": [
             {
@@ -1606,7 +1616,7 @@
         },
         {
           "name": "Sylvestris Dusksong",
-          "mobType": "Humanoid, Beast",
+          "mobType": "Humanoid, Elf, Beast, Winged",
           "biome": "Forest and Grassland, Mountainous, Haunted",
           "strategy": [
             {
@@ -1710,6 +1720,11 @@
               "quality": "epic"
             },
             {
+              "itemId": 278461,
+              "name": "Secare'alas, Edge of Shattering Skies",
+              "quality": "epic"
+            },
+            {
               "itemId": 278980,
               "name": "Hunter's Trophy",
               "quality": "epic"
@@ -1770,7 +1785,7 @@
         },
         {
           "name": "Old Gloomlurker",
-          "mobType": "Elemental",
+          "mobType": "Elemental, Plant",
           "biome": "Forest and Grassland, Mountainous, Haunted, Marsh and Swamp, Cavernous or Underground",
           "strategy": [
             {
@@ -1871,7 +1886,7 @@
         },
         {
           "name": "Gharalis the Abyssal",
-          "mobType": "Undead",
+          "mobType": "Undead, Dinosaur",
           "biome": "Forest and Grassland, Mountainous, Haunted, Marsh and Swamp, Cavernous or Underground",
           "strategy": [
             {
@@ -2085,7 +2100,7 @@
         },
         {
           "name": "Anara Chillwind",
-          "mobType": "Humanoid",
+          "mobType": "Humanoid, Elf",
           "biome": "Forest and Grassland, Mountainous, Snowy",
           "strategy": [
             {
@@ -2190,7 +2205,7 @@
         },
         {
           "name": "Elder Minderel",
-          "mobType": "Humanoid",
+          "mobType": "Humanoid, Elf",
           "biome": "Forest and Grassland, Mountainous, Snowy",
           "strategy": [
             {
@@ -2295,7 +2310,7 @@
         },
         {
           "name": "Tracker Stillwind",
-          "mobType": "Humanoid",
+          "mobType": "Humanoid, Elf",
           "biome": "Forest and Grassland, Mountainous, Snowy",
           "strategy": [
             {
@@ -2400,7 +2415,7 @@
         {
           "name": "Council of Thorns",
           "tip": "This strategy is not optimized yet and may change.",
-          "mobType": "Humanoid",
+          "mobType": "Humanoid, Elf",
           "biome": "Forest and Grassland, Mountainous",
           "strategy": [
             {
@@ -2503,7 +2518,7 @@
         },
         {
           "name": "Nythus the Dreambound",
-          "mobType": "Dragonkin",
+          "mobType": "Dragonkin, Plant",
           "biome": "Forest and Grassland, Mountainous",
           "strategy": [
             {
@@ -2591,7 +2606,7 @@
         },
         {
           "name": "The Wild King",
-          "mobType": "Humanoid",
+          "mobType": "Humanoid, Elf, Winged",
           "biome": "Forest and Grassland, Mountainous",
           "strategy": [
             {
@@ -2656,6 +2671,11 @@
             {
               "itemId": 18202,
               "name": "Eskhandar's Left Claw",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278461,
+              "name": "Secare'alas, Edge of Shattering Skies",
               "quality": "epic"
             },
             {
@@ -2896,6 +2916,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "Dec 21st, 2026",
+      "text": "Added confirmed mob sub-types (Elf, Winged, Plant and so on) to Mob type for raid encounters in Barrow Deeps and Hyjal Summit, based on Warcraft Logs data. Any we aren't fully confident in are marked Tentative, and bosses where we couldn't find a sub-type are unchanged. Added Secare'alas, Edge of Shattering Skies to Gear to consider for Ravus and Darlissa, Umbrinoth, Sylvestris Dusksong and The Wild King, since its bonus also applies to Winged enemies. Fixed the page being slightly wider than the screen on phones."
+    },
     {
       "date": "Dec 20th, 2026",
       "text": "Added several items to Gear to consider for various raid encounters, to provide better coverage of the confirmed mob types and biome types. Eskhandar's Left Claw is now listed for Humanoid encounters, Houndmaster's Rifle for Beast encounters, Specter's Blade for Undead encounters, and Quel'Shalla, the Perfect Darkness and Right Tusk of Umbrinoth for Demon encounters. Removed Grovewalker Treads, since its biome bonus is only movement speed."
