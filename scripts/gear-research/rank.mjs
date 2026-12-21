@@ -110,7 +110,7 @@ const ALT_RATIO = 0.8;
 const BRACKETS = [[MIN_LEVEL, 20], [21, 40], [41, MAX_LEVEL]];
 /**
  * Source mix: in each bracket a slot should offer a Bind on Equip item (a drop or a craft the player can also buy), a Bind on Pickup
- * quest/dungeon/vendor/reputation reward, and a craft, whenever one exists. The missing kind is added even when it is statistically
+ * quest/dungeon/vendor/reputation reward, a quest reward, a dungeon drop, and a craft, whenever one exists. The missing kind is added even when it is statistically
  * weaker, down to MIX_RATIO of a typical green (MIX_RATIO_FLOOR when nothing better exists).
  */
 const MIX_RATIO = 0.75;
@@ -498,16 +498,19 @@ for (const build of builds) {
       const kindsOf = (s) => {
         const c = crafted(s);
         const boe = bindOf(s) === 'equip';
-        return { boe, craft: c, reward: !c && !boe };
+        const from = s.item.avail[faction]?.kind;
+        return { boe, craft: c, reward: !c && !boe, quest: from === 'quest', dungeon: from === 'dungeon' };
       };
       for (const s of everything) if (!crafted(s) && s.ep >= MIX_LOOKUP_RATIO * base[clampLevel(s.item.level)] && bindOf(s) === undefined) needed.binds.add(s.item.id);
       // Rewards and BoE items are balanced in 10-level windows (a bracket can hide a stretch that is all BoE); crafts per bracket.
-      const MIX_WINDOWS = [[MIN_LEVEL, 20, 'reward', 'boe'], [21, 30, 'reward', 'boe'], [31, 40, 'reward', 'boe'], [41, 50, 'reward', 'boe'], [51, MAX_LEVEL, 'reward', 'boe'], ...BRACKETS.map(([a, b]) => [a, b, 'craft'])];
+      // Quest rewards and dungeon drops are wanted in each 10-level window if close to a green, and in each bracket down to the floor.
+      const MIX_WINDOWS = [[MIN_LEVEL, 20, 'reward', 'boe'], [21, 30, 'reward', 'boe'], [31, 40, 'reward', 'boe'], [41, 50, 'reward', 'boe'], [51, MAX_LEVEL, 'reward', 'boe'], ...BRACKETS.map(([a, b]) => [a, b, 'craft', 'quest', 'dungeon']), ...[[MIN_LEVEL, 20], [21, 30], [31, 40], [41, 50], [51, MAX_LEVEL]].map(([a, b]) => [a, b, 'questNear', 'dungeonNear'])];
       for (const [lo, hi, ...kinds] of MIX_WINDOWS) {
-        for (const kind of kinds) {
+        for (const want of kinds) {
+          const kind = want.replace('Near', '');
           const inBracket = () => out.filter((s) => s.item.level >= lo && s.item.level <= hi);
           if (!inBracket().length || inBracket().some((s) => kindsOf(s)[kind])) continue;
-          for (const r of [MIX_RATIO, MIX_RATIO_FLOOR]) {
+          for (const r of want === kind ? [MIX_RATIO, MIX_RATIO_FLOOR] : [MIX_RATIO]) {
             const c = better(everything.filter((s) => unused(s) && s.item.level >= lo && s.item.level <= hi && s.ep >= r * base[clampLevel(s.item.level)] && (crafted(s) || bindOf(s) !== undefined) && kindsOf(s)[kind]));
             if (c) { add(c, 'mix'); break; }
           }

@@ -83,7 +83,8 @@ No sims: the sim only runs at level 60, so it can't rank level 20 gear.
 - **Source mix**: every slot should offer, in each 10-level window (1–20, 21–30, 31–40, 41–50, 51–58; crafts per Handbook bracket), a mix of **Bind on Equip** items (drops and crafts
   anyone can buy), **Bind on Pickup quest/dungeon/vendor/reputation rewards**, and a **craft**, whenever one exists,
   even when it is statistically weaker than what's already there (down to 75% of a typical green, 50% if nothing better
-  exists). Added items are marked `✚` in the report. Bind type comes from Wowhead's tooltip (`lookups.json` `binds`,
+  exists). **Quest rewards and dungeon drops count separately**: each 10-level window wants one of each at 75% of a typical
+  green or better, and each Handbook bracket down to 50%. Added items are marked `✚` in the report. Bind type comes from Wowhead's tooltip (`lookups.json` `binds`,
   cached; the first run after a change does a few hundred polite lookups). Tune `MIX_RATIO*` in `rank.mjs`.
 
 ## Availability

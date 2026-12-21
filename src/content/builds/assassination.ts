@@ -214,7 +214,7 @@ export const assassination: Build[] = [
       mainHandAlternatives: [weapons.felstriker, ...combatMainHandAlternatives],
       offHand: [weapons.felstriker, 'crusader'],
       offHandAlternatives: hemoOffHandAlternatives,
-      bis: { build: 'other', neck: 'collar', rings: ['fallenAmbition', 'uncertainCircle'], trinket: 'vilebranchMedallion', mainHand: 'deathbringer', offHand: 'leftClaw' },
+      bis: { build: 'other', neck: 'collar', rings: ['fallenAmbition', 'loop'], trinket: 'vilebranchMedallion', mainHand: 'deathbringer', offHand: 'leftClaw' },
     }),
     rotation: hemoSealFateRotation,
     poisons: { mainHand: 'Deadly Poison', offHand: 'Instant Poison' },

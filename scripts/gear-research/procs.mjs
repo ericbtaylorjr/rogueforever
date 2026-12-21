@@ -114,6 +114,9 @@ let found = 0;
 for (const item of withEffects) {
   const list = [];
   const gameSpells = spellsOfItem(item.id);
+  // The rate the sim rolls (mostly measured in logs) beats the raw proc field. It is per item, so only use it when there is one on-hit effect.
+  const pr = item.itemEffects.filter((e) => e.proc).length === 1 && item.procRate?.rate > 0 ? item.procRate : undefined;
+  const simRate = pr?.kind === 1 ? { ppm: pr.rate } : pr?.kind === 2 ? { chance: pr.rate / 100 } : undefined;
   for (const e of item.itemEffects) {
     const trigger = e.proc ? 'onHit' : e.onUse ? 'use' : 'equip';
     const duration = (e.effectDurationMs ?? 0) / 1000;
@@ -127,7 +130,7 @@ for (const item of withEffects) {
     // Permanent (equip) auras are mostly set bonuses and enchant-like text: only keep ones the model can value.
     if (trigger === 'equip') effects = effects.filter((f) => f.kind !== 'unmodeled' && !(f.kind === 'damage'));
     if (!effects.length && trigger === 'equip') continue;
-    const rate = trigger !== 'onHit' ? undefined : e.proc.ppm !== undefined ? { ppm: e.proc.ppm } : e.proc.procChance !== undefined ? { chance: e.proc.procChance } : { assumed: true };
+    const rate = trigger !== 'onHit' ? undefined : simRate ? simRate : e.proc.ppm !== undefined ? { ppm: e.proc.ppm } : e.proc.procChance !== undefined ? { chance: e.proc.procChance } : { assumed: true };
     list.push({
       trigger,
       spell: e.buffId,

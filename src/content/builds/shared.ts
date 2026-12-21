@@ -478,7 +478,7 @@ const bisPieces = {
   shoulders: { slot: 'Shoulders', itemId: 280876, name: 'Grimstitch Spaulders', quality: 'epic', source: 'Kathris the Haunted (Hyjal Summit)' },
   back: { slot: 'Back', itemId: 18204, name: "Eskhandar's Pelt", quality: 'epic', source: 'Chillhowl (The Barrow Deeps)', enchant: '+5 Agility', enchantSpellId: 1219587 },
   chest: { slot: 'Chest', itemId: 280879, name: 'Grimstitch Chestpiece', quality: 'epic', source: 'The Wild King (Hyjal Summit)', enchant: 'Greater Stats', enchantSpellId: 19988 },
-  wrists: { slot: 'Wrists', itemId: 278977, name: 'Nightwarden Bindings', quality: 'epic', source: 'Sonya Darkhallow (The Barrow Deeps)', enchant: '+9 Agility', enchantSpellId: 1248599 },
+  wrists: { slot: 'Wrists', itemId: 278948, name: 'Destructive Bindings', quality: 'epic', source: '—', enchant: '+9 Agility', enchantSpellId: 1248599 },
   hands: { slot: 'Hands', itemId: 280875, name: 'Grimstitch Gloves', quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)', enchant: '+10 Agility', enchantSpellId: 20012 },
   waist: { slot: 'Waist', itemId: 278308, name: 'Moonsplitter Cord', quality: 'epic', source: 'Anara Chillwind (Hyjal Summit)' },
   legs: { slot: 'Legs', itemId: 280872, name: 'Grimstitch Pants', quality: 'epic', source: 'Sonya Darkhallow (The Barrow Deeps)', enchant: '+8 Agility', enchantSpellId: 15401 },
@@ -502,7 +502,6 @@ const bisWeapons = {
 
 const bisTrinkets = {
   vilebranchMedallion: trinketAlternatives.find((a) => a.itemId === 270275) as GearAlternative,
-  runeGuardCaptain: trinketAlternatives.find((a) => a.itemId === 19120) as GearAlternative,
   maelstrom: { itemId: 19289, name: 'Darkmoon Card: Maelstrom', quality: 'epic', source: 'Quest: Darkmoon Elementals Deck' },
 } as const satisfies Record<string, Piece>;
 
@@ -545,6 +544,7 @@ const bisAlt = {
   scarletfangVest: { itemId: 278935, name: 'Scarletfang Vest', quality: 'epic', source: 'Khalith the Dreadspinner (The Barrow Deeps)' },
   lightlessVest: { itemId: 278509, name: 'Vest of the Lightless Sky', quality: 'epic', source: bandalar },
   dawnArmor,
+  nightwardenBindings: { itemId: 278977, name: 'Nightwarden Bindings', quality: 'epic', source: 'Sonya Darkhallow (The Barrow Deeps)' },
   bandsOfTheAbyss: { itemId: 278435, name: 'Bands of the Abyss', quality: 'epic', source: 'Gharalis the Abyssal (Hyjal Summit)' },
   stillwindsBindings: { itemId: 278502, name: "Stillwind's Bindings", quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)', note: 'Good if you are wielding two swords.' },
   stolenDivinity: { itemId: 280209, name: 'Gloves of Stolen Divinity', quality: 'epic', source: 'The Wild King (Hyjal Summit)' },
@@ -586,7 +586,7 @@ const bisAlternatives: Record<string, AltRule[]> = {
   Shoulders: [{ item: bisAlt.craftedSpaulders }],
   Back: [{ item: bisAlt.phantomCloak }, { item: bisAlt.omenfurPelt }],
   Chest: [{ item: bisAlt.scarletfangVest }, { item: bisAlt.lightlessVest }, { item: bisAlt.dawnArmor }],
-  Wrists: [{ item: bisAlt.bandsOfTheAbyss }, { item: bisAlt.stillwindsBindings }],
+  Wrists: [{ item: bisAlt.nightwardenBindings }, { item: bisAlt.bandsOfTheAbyss }, { item: bisAlt.stillwindsBindings }],
   Hands: [{ item: bisAlt.stolenDivinity }, { item: bisAlt.ironRavenTalons }, { item: bisAlt.godhunterGrips }],
   Waist: [{ item: bisAlt.loversGuile }, { item: bisAlt.assassinsWaistguard }],
   Legs: [{ item: bisAlt.dusksongDungarees }, { item: bisAlt.nightsaberLeggings }],
@@ -610,7 +610,7 @@ const bisAlternatives: Record<string, AltRule[]> = {
   Ranged: [{ item: bisAlt.hornbow }, { item: bisAlt.javelin }, { item: bisAlt.boomstick }],
 };
 
-/** Best in Slot for one build: Heart of Wyrmthalak and Blackhand's Breadth as trinkets, Wraithfang Knives thrown. */
+/** Best in Slot for one build: Heart of Wyrmthalak plus the build's own Trinket 2, Wraithfang Knives thrown. */
 export const bestInSlot = (b: BestInSlot): GearItem[] => {
   const x = bisPieces;
   const list: GearItem[] = [

@@ -121,6 +121,9 @@ and Dungeons), so a build's list reflects its own stat weights.
    topped up to `MIN_OPTIONS` (3) per bracket (1–20, 21–40, 41–58) from the best unused available items at
    0.9× a typical green or better, then to `MIN_OPTIONS_FLOOR` (2) at 0.5× or better. Shortfalls are in
    the report's "Brackets with fewer than 3 options".
+   **Source mix**, before that top-up: BoE and Bind on Pickup rewards are wanted in each 10-level window, crafts in each
+   bracket. Quest rewards and dungeon drops are wanted separately: in each 10-level window at `MIX_RATIO` (0.75× a
+   typical green) or better, and in each bracket down to `MIX_RATIO_FLOOR` (0.5×).
 8. **Pins** (`curation.json`): items you know matter that the model can't see or undervalues
    (Thrash Blade). They're forced in for the builds and slots they fit when the database has them;
    the report's "Pinned items" table shows what each scored, and a warning says if the database

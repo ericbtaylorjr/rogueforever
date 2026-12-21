@@ -189,7 +189,7 @@ export function buildCandidates({ db, curation, recipes, lookups }) {
       suffixOptions = it.randomSuffixOptions
         .map((id) => suffixes.get(id))
         .filter(Boolean)
-        .map((s) => ({ name: s.name, stats: Object.fromEntries(Object.entries(shortStats(Object.fromEntries(s.stats.map((v, i) => [i, v]).filter(([, v]) => v)))).map(([k, v]) => [k, Math.round((v * so.randPropPoints) / 10000)])) }));
+        .map((s) => ({ name: s.name, stats: Object.fromEntries(Object.entries(shortStats(Object.fromEntries((s.unitStats?.stats ?? s.stats ?? []).map((v, i) => [i, v]).filter(([, v]) => v)))).map(([k, v]) => [k, Math.round((v * so.randPropPoints) / 10000)])) }));
     }
 
     // Level: the item's own requirement (the database, or what Wowhead lists for it). A quest's level is its

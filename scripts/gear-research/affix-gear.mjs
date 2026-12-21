@@ -101,11 +101,14 @@ function source(it) {
   return [...new Set(out)].slice(0, 3).join('; ') || 'none recorded';
 }
 
+// Conditional stats are a dense array under `unitStats` (a sparse map under `stats` before Dec 2026).
+const condStats = (x) => (x.unitStats ? Object.fromEntries((x.unitStats.stats ?? []).map((v, i) => [i, v]).filter(([, v]) => v)) : (x.stats ?? {}));
+
 const rows = db.items.filter(matches).map((it) => {
   const so = it.scalingOptions?.['0'] ?? Object.values(it.scalingOptions ?? {})[0] ?? {};
   const cond = [
-    ...(so.mobTypeStats ?? []).filter((m) => mob === undefined || m.mobTypes.includes(mob)).map((m) => fmt(m.stats)),
-    ...(so.areaStats ?? []).filter((a) => area === undefined || a.areaType === area).map((a) => fmt(a.stats)),
+    ...(so.mobTypeStats ?? []).filter((m) => mob === undefined || m.mobTypes.includes(mob)).map((m) => fmt(condStats(m))),
+    ...(so.areaStats ?? []).filter((a) => area === undefined || a.areaType === area).map((a) => fmt(condStats(a))),
   ].join(' | ');
   return {
     id: it.id,
