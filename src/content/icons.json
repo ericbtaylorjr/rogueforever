@@ -529,6 +529,11 @@
     "icon": "inv_mace_1h_raidhyjalc60_d_01",
     "kind": "item"
   },
+  "item:11629": {
+    "id": 11629,
+    "icon": "inv_weapon_rifle_07",
+    "kind": "item"
+  },
   "item:278433": {
     "id": 278433,
     "icon": "inv_jewelry_ring_39",
@@ -547,6 +552,11 @@
   "item:18465": {
     "id": 18465,
     "icon": "inv_jewelry_talisman_10",
+    "kind": "item"
+  },
+  "item:18202": {
+    "id": 18202,
+    "icon": "inv_misc_monsterclaw_04",
     "kind": "item"
   },
   "item:278980": {
@@ -572,11 +582,6 @@
   "item:270275": {
     "id": 270275,
     "icon": "inv_misc_coin_09",
-    "kind": "item"
-  },
-  "item:278211": {
-    "id": 278211,
-    "icon": "inv_boots_05",
     "kind": "item"
   },
   "item:278936": {
@@ -674,6 +679,16 @@
     "icon": "inv_knife_1h_raidbarrowc60_d_01",
     "kind": "item"
   },
+  "item:276786": {
+    "id": 276786,
+    "icon": "inv_sword_1h_raidbarrowc60_d_01",
+    "kind": "item"
+  },
+  "item:280573": {
+    "id": 280573,
+    "icon": "inv_misc_horn_03",
+    "kind": "item"
+  },
   "item:278264": {
     "id": 278264,
     "icon": "inv_gauntlets_22",
@@ -689,11 +704,6 @@
     "icon": "inv_gauntlets_13",
     "kind": "item"
   },
-  "item:276786": {
-    "id": 276786,
-    "icon": "inv_sword_1h_raidbarrowc60_d_01",
-    "kind": "item"
-  },
   "item:269027": {
     "id": 269027,
     "icon": "inv_sword_1h_raidbarrowc60_d_01",
@@ -704,11 +714,6 @@
     "icon": "inv_bracer_leather_raiddruidhyjalc60_d_01",
     "kind": "item"
   },
-  "item:18202": {
-    "id": 18202,
-    "icon": "inv_misc_monsterclaw_04",
-    "kind": "item"
-  },
   "item:278215": {
     "id": 278215,
     "icon": "inv_misc_cape_01",
@@ -717,6 +722,11 @@
   "item:278509": {
     "id": 278509,
     "icon": "inv_chest_leather_02",
+    "kind": "item"
+  },
+  "item:278211": {
+    "id": 278211,
+    "icon": "inv_boots_05",
     "kind": "item"
   },
   "item:278212": {
@@ -842,6 +852,11 @@
   "item:13246": {
     "id": 13246,
     "icon": "inv_sword_05",
+    "kind": "item"
+  },
+  "item:18758": {
+    "id": 18758,
+    "icon": "inv_weapon_shortblade_18",
     "kind": "item"
   },
   "item:13382": {
@@ -1992,11 +2007,6 @@
   "item:10800": {
     "id": 10800,
     "icon": "inv_bracer_08",
-    "kind": "item"
-  },
-  "item:11629": {
-    "id": 11629,
-    "icon": "inv_weapon_rifle_07",
     "kind": "item"
   },
   "item:11635": {
