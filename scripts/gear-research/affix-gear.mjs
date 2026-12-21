@@ -27,6 +27,7 @@ const AREA = {
 const FAMILY = {
   1: 'Naga', 2: 'Satyr', 3: 'Aquatic', 4: 'Earth Elemental', 5: 'Fire Elemental', 6: 'Mountain Giant', 7: 'Swine', 8: 'Plant', 9: 'Troll',
   10: 'Orc', 11: 'Ogre', 12: 'Wolf', 13: 'Worgen', 14: 'Murloc', 15: 'Furbolg', 16: 'Dwarf', 17: 'Dinosaur', 18: 'Serpentine',
+  19: 'Elf', 20: 'Winged',
 };
 const STAT = {
   0: 'Str', 1: 'Agi', 2: 'Sta', 3: 'Int', 4: 'Healing', 5: 'Spell Dmg', 12: 'Spell Pierce', 13: 'Spi', 14: 'AP', 15: 'RAP', 17: 'Hit', 18: 'Crit',

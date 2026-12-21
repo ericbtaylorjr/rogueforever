@@ -689,6 +689,11 @@
     "icon": "inv_misc_horn_03",
     "kind": "item"
   },
+  "item:278461": {
+    "id": 278461,
+    "icon": "inv_weapon_shortblade_39",
+    "kind": "item"
+  },
   "item:278264": {
     "id": 278264,
     "icon": "inv_gauntlets_22",
@@ -774,11 +779,6 @@
     "icon": "inv_jewelry_ring_37",
     "kind": "item"
   },
-  "item:278461": {
-    "id": 278461,
-    "icon": "inv_weapon_shortblade_39",
-    "kind": "item"
-  },
   "item:228165": {
     "id": 228165,
     "icon": "inv_spear_07",
@@ -847,6 +847,11 @@
   "item:13209": {
     "id": 13209,
     "icon": "inv_misc_armorkit_18",
+    "kind": "item"
+  },
+  "item:280032": {
+    "id": 280032,
+    "icon": "inv_misc_eye_01",
     "kind": "item"
   },
   "item:13246": {

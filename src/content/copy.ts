@@ -398,7 +398,7 @@ export const raidsCopy = {
   encounters: 'Encounters',
   strategy: 'Rogue Strategy',
   drops: 'Rogue Drops',
-  dropCols: { item: 'Item', slot: 'Slot', value: 'Value' },
+  dropCols: { item: 'Item', slot: 'Slot' },
   gear: 'Gear to consider using',
   /** Under the gear heading: these are boss-specific conditional bonuses, so they have to be simmed. */
   gearNote:

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { raids } from '../../content/content';
 import { raidsCopy as copy } from '../../content/copy';
 import { factionColor, qualityColor, wowheadUrl } from '../../content/gear';
-import type { DropValue, Encounter, EncounterItem, Raid, StrategyPhase } from '../../content/types';
+import type { Encounter, EncounterItem, Raid, StrategyPhase } from '../../content/types';
 import { track } from '../../lib/analytics';
 import { useHandbook } from '../../state/HandbookProvider';
 import { useTheme } from '../../state/ThemeProvider';
@@ -65,15 +65,9 @@ function FactionTag({ faction }: { faction: 'Alliance' | 'Horde' }) {
   return <Tag tone={tone(factionColor[faction])}>{faction}</Tag>;
 }
 
-const DROPS_GRID = 'minmax(0,1fr) 64px 60px';
-const VALUE_COLOR: Record<DropValue, string> = {
-  Bad: 'var(--bad)',
-  Good: 'var(--caution)',
-  Great: 'var(--venom)',
-  Amazing: 'var(--accent)',
-};
+const DROPS_GRID = 'minmax(0,1fr) 64px';
 
-/** One drop: the same icon and tooltip link as the gear table, then its slot and how good it is for a Rogue. */
+/** One drop: the same icon and tooltip link as the gear table, then its slot. */
 function DropRow({ item }: { item: EncounterItem }) {
   return (
     <div role="row" className="grid items-center border-t border-line py-[8px]" style={{ gridTemplateColumns: DROPS_GRID }}>
@@ -82,13 +76,6 @@ function DropRow({ item }: { item: EncounterItem }) {
       </span>
       <span role="cell" className="text-[12.5px] text-prose">
         {item.slot ?? 'TBD'}
-      </span>
-      <span
-        role="cell"
-        className="text-[12.5px] font-semibold"
-        style={item.value ? { color: VALUE_COLOR[item.value] } : { color: 'var(--faint)' }}
-      >
-        {item.value ?? 'TBD'}
       </span>
     </div>
   );
@@ -187,9 +174,9 @@ function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
         </EncounterCard>
         <EncounterCard title={copy.drops} hue={hue} empty={e.drops.length === 0}>
           <div tabIndex={0} className="table-scroll">
-            <div role="table" aria-label={copy.drops} style={{ minWidth: 300 }}>
+            <div role="table" aria-label={copy.drops} style={{ minWidth: 240 }}>
               <div role="row" className="grid items-center pb-[6px]" style={{ gridTemplateColumns: DROPS_GRID }}>
-                {[copy.dropCols.item, copy.dropCols.slot, copy.dropCols.value].map((c) => (
+                {[copy.dropCols.item, copy.dropCols.slot].map((c) => (
                   <span key={c} role="columnheader" className="t-eyebrow text-[10.5px] text-faint">
                     {c}
                   </span>

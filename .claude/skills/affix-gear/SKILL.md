@@ -29,7 +29,7 @@ text of procs and effects), `--min-level N`, `--all-classes` (also list what a R
 - **Biome / condition** (`areaTypes`, `areaStats`): Forest/Grassland, Mountainous, Snowy, Desert, Swamp,
   Wasteland, Haunted, Cavernous, Volcanic, Strongholds/Cities, plus Day, Night, Water and the four seasons.
 - **Creature family** (`creatureFamilies`): Naga, Satyr, Aquatic, Earth/Fire Elemental, Mountain Giant,
-  Swine, Plant, Troll, Orc, Ogre, Wolf, Worgen, Murloc, Furbolg, Dwarf, Dinosaur, Serpentine.
+  Swine, Plant, Troll, Orc, Ogre, Wolf, Worgen, Murloc, Furbolg, Dwarf, Dinosaur, Serpentine, Elf, Winged.
 
 The enums live in `~/dev/forever/proto/common.proto` (`MobType`, `AreaType`, `CreatureFamily`); if the
 script prints a number it doesn't know, the enum grew: update the tables at the top of the script.
@@ -59,7 +59,9 @@ Hit, Crit, Haste, Expertise, Armor Penetration, or an on-hit proc that scales wi
 ## Mapping to bosses
 
 - **Mob type** per boss is in `src/content/content.json` (`raids[].encounters[].mobType`, which can list
-  several: Time-Lost Battalion is Humanoid, Giant and Dragonkin; Sylvestris is Humanoid then Beast).
+  several: Time-Lost Battalion is Humanoid, Giant and Dragonkin; Sylvestris is Humanoid then Beast). It also
+  holds the sub-types (creature families) worked out from Warcraft Logs, e.g. "Undead, Dinosaur", so run
+  `--family` for those too; "(Tentative)" marks one that isn't confirmed.
 - **Biome** is only known per **zone** in the database (`zones[].areaTypes`): Hyjal Summit is
   Forest/Grassland + Mountainous, The Barrow Deeps is Haunted + Cavernous, Onyxia's Lair is Cavernous +
   Volcanic. There is no per-boss biome in the database (the sim's encounter data holds only generic
@@ -72,3 +74,8 @@ Hit, Crit, Haste, Expertise, Armor Penetration, or an on-hit proc that scales wi
   3.1 PPM Nature proc tripled vs Dragonkin, no source recorded yet) is a real upgrade candidate. The
   Dragonslayer's Javelin (Onyxia thrown, +24 AP vs Dragonkin) is a marginal ranged-slot option. Re-run
   rather than trusting this line; the database changes several times a day.
+- Sub-types (Dec 21 2026, master 078a20c8a1; simmed on 4 builds in BiS and pre-raid gear): only **Bolt's Charged
+  Eyeball** (Dinosaur, Gharalis: +0.4 to +2.4%), **Darkmoon Card: Maelstrom** (Aquatic, Well of Sorrow: about +2%)
+  and **Secare'alas** (Winged: up to +2.3% pre-raid) gain. The Plant weapons and trinkets, Hammer of Expertise
+  (Earth Elemental) and Gahz'rilla Fang (Aquatic) lose DPS, and Scented Runewood Brooch (Furbolg) is about even.
+  Prism of Duality (Elf) procs on harmful spellcasts and Stoneshatter on ranged shots: no Rogue proc in the logs.

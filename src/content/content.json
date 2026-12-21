@@ -1939,6 +1939,11 @@
               "quality": "rare"
             },
             {
+              "itemId": 280032,
+              "name": "Bolt's Charged Eyeball",
+              "quality": "rare"
+            },
+            {
               "itemId": 278435,
               "name": "Bands of the Abyss",
               "quality": "epic"
@@ -2918,7 +2923,7 @@
   "changelog": [
     {
       "date": "Dec 21st, 2026",
-      "text": "Added confirmed mob sub-types (Elf, Winged, Plant and so on) to Mob type for raid encounters in Barrow Deeps and Hyjal Summit, based on Warcraft Logs data. Any we aren't fully confident in are marked Tentative, and bosses where we couldn't find a sub-type are unchanged. Added Secare'alas, Edge of Shattering Skies to Gear to consider for Ravus and Darlissa, Umbrinoth, Sylvestris Dusksong and The Wild King, since its bonus also applies to Winged enemies. Fixed the page being slightly wider than the screen on phones."
+      "text": "Added confirmed mob sub-types (Elf, Winged, Plant and so on) to Mob type for raid encounters in Barrow Deeps and Hyjal Summit, based on Warcraft Logs data. Any we aren't fully confident in are marked Tentative, and bosses where we couldn't find a sub-type are unchanged. Added Secare'alas, Edge of Shattering Skies to Gear to consider for Ravus and Darlissa, Umbrinoth, Sylvestris Dusksong and The Wild King, since its bonus also applies to Winged enemies. Added Bolt's Charged Eyeball for Gharalis the Abyssal, since it deals triple damage to Dinosaurs. Removed the unused Value column from Rogue Drops. Fixed the page being slightly wider than the screen on phones."
     },
     {
       "date": "Dec 20th, 2026",

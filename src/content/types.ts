@@ -176,11 +176,7 @@ export interface EncounterItem {
   faction?: 'Alliance' | 'Horde';
   /** Drops table: the equipment slot ("Back", "Off Hand"...). */
   slot?: string;
-  /** Drops table: how good it is for a Rogue. Shown as "TBD" until set. */
-  value?: DropValue;
 }
-
-export type DropValue = 'Bad' | 'Good' | 'Great' | 'Amazing';
 
 /** One phase of a fight's strategy: a sub-heading (with the health % where it matters) and short bullets. */
 export interface StrategyPhase {
@@ -200,7 +196,7 @@ export interface Encounter {
   tip?: string;
   /** A quick strategy, one entry per phase: a sub-heading and brief bullets, with the Rogue-specific tips folded in. */
   strategy: StrategyPhase[];
-  /** Loot from this encounter that matters to a Rogue, shown as a table (item, slot, value). */
+  /** Loot from this encounter that matters to a Rogue, shown as a table (item, slot). */
   drops: EncounterItem[];
   /** Gear worth considering for this fight (resistance, immunity, utility). */
   gear: EncounterItem[];
