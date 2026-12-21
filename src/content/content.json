@@ -1222,7 +1222,14 @@
           "mobType": "Demon, Winged",
           "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
           "strategy": [],
-          "drops": [],
+          "drops": [
+            {
+              "itemId": 278948,
+              "name": "Destructive Bindings",
+              "quality": "epic",
+              "slot": "Wrist"
+            }
+          ],
           "gear": [
             {
               "itemId": 278670,

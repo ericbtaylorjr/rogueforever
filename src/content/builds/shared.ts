@@ -473,21 +473,21 @@ export const preRaidGear = (b: PreRaid): Record<GearSetId, GearItem[]> => {
 /** Best in Slot: the pieces the builds share and the few they swap. */
 const bisPieces = {
   head: { slot: 'Head', itemId: 278488, name: 'Thaloruun, Crown of the Wild King', quality: 'epic', source: 'The Wild King (Hyjal Summit)', enchant: '+8 Agility', enchantSpellId: 15401 },
-  locket: { slot: 'Neck', itemId: 279498, name: 'Locket of Forbidden Love', quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)', enchant: '+5 Agility', enchantSpellId: 13365 },
+  locket: { slot: 'Neck', itemId: 279498, name: 'Locket of Forbidden Love', quality: 'epic', source: 'Ravus and Darlissa (Barrow Deeps)', enchant: '+5 Agility', enchantSpellId: 13365 },
   collar: { slot: 'Neck', itemId: 18205, name: "Eskhandar's Collar", quality: 'epic', source: "Onyxia (Onyxia's Lair)", enchant: '+5 Agility', enchantSpellId: 13365 },
   shoulders: { slot: 'Shoulders', itemId: 280876, name: 'Grimstitch Spaulders', quality: 'epic', source: 'Kathris the Haunted (Hyjal Summit)' },
-  back: { slot: 'Back', itemId: 18204, name: "Eskhandar's Pelt", quality: 'epic', source: 'Chillhowl (The Barrow Deeps)', enchant: '+5 Agility', enchantSpellId: 1219587 },
+  back: { slot: 'Back', itemId: 18204, name: "Eskhandar's Pelt", quality: 'epic', source: 'Chillhowl (Barrow Deeps)', enchant: '+5 Agility', enchantSpellId: 1219587 },
   chest: { slot: 'Chest', itemId: 280879, name: 'Grimstitch Chestpiece', quality: 'epic', source: 'The Wild King (Hyjal Summit)', enchant: 'Greater Stats', enchantSpellId: 19988 },
-  wrists: { slot: 'Wrists', itemId: 278948, name: 'Destructive Bindings', quality: 'epic', source: '—', enchant: '+9 Agility', enchantSpellId: 1248599 },
-  hands: { slot: 'Hands', itemId: 280875, name: 'Grimstitch Gloves', quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)', enchant: '+10 Agility', enchantSpellId: 20012 },
+  wrists: { slot: 'Wrists', itemId: 278948, name: 'Destructive Bindings', quality: 'epic', source: 'Umbrinoth (Barrow Deeps)', enchant: '+9 Agility', enchantSpellId: 1248599 },
+  hands: { slot: 'Hands', itemId: 280875, name: 'Grimstitch Gloves', quality: 'epic', source: 'Ravus and Darlissa (Barrow Deeps)', enchant: '+10 Agility', enchantSpellId: 20012 },
   waist: { slot: 'Waist', itemId: 278308, name: 'Moonsplitter Cord', quality: 'epic', source: 'Anara Chillwind (Hyjal Summit)' },
-  legs: { slot: 'Legs', itemId: 280872, name: 'Grimstitch Pants', quality: 'epic', source: 'Sonya Darkhallow (The Barrow Deeps)', enchant: '+8 Agility', enchantSpellId: 15401 },
+  legs: { slot: 'Legs', itemId: 280872, name: 'Grimstitch Pants', quality: 'epic', source: 'Sonya Darkhallow (Barrow Deeps)', enchant: '+8 Agility', enchantSpellId: 15401 },
   feet: { slot: 'Feet', itemId: 280878, name: 'Grimstitch Boots', quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)', enchant: 'Minor Speed', enchantSpellId: 13889 },
 } as const satisfies Record<string, GearItem>;
 
 const bisRings = {
   fallenAmbition: { itemId: 280212, name: 'Band of Fallen Ambition', quality: 'epic', source: 'The Wild King (Hyjal Summit)' },
-  uncertainCircle: { itemId: 278945, name: 'The Uncertain Circle', quality: 'epic', source: "Del'lynar Songwood (The Barrow Deeps)" },
+  uncertainCircle: { itemId: 278945, name: 'The Uncertain Circle', quality: 'epic', source: "Del'lynar Songwood (Barrow Deeps)" },
   loop: { itemId: 278433, name: 'Loop of Lingering Echoes', quality: 'epic', source: 'Gharalis the Abyssal (Hyjal Summit)' },
 } as const satisfies Record<string, Piece>;
 
@@ -522,12 +522,12 @@ interface BestInSlot {
 
 const bandalar = 'Bandalar, Summit Guardian (Hyjal Summit)';
 const sylvestris = 'Sylvestris Dusksong (Hyjal Summit)';
-const chillhowl = 'Chillhowl (The Barrow Deeps)';
+const chillhowl = 'Chillhowl (Barrow Deeps)';
 
 const bisAlt = {
   grimstitchMask: { itemId: 280877, name: 'Grimstitch Mask', quality: 'epic', source: "Onyxia (Onyxia's Lair)" },
   festeringMadness: { itemId: 278237, name: 'Mask of Festering Madness', quality: 'epic', source: 'Ancient of Decay (Hyjal Summit)' },
-  locket: { itemId: 279498, name: 'Locket of Forbidden Love', quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)' },
+  locket: { itemId: 279498, name: 'Locket of Forbidden Love', quality: 'epic', source: 'Ravus and Darlissa (Barrow Deeps)' },
   seed: { itemId: 278271, name: 'Seed of Unreason', quality: 'epic', source: 'Ancient of Decay (Hyjal Summit)' },
   toothPendant: { itemId: 18404, name: 'Onyxia Tooth Pendant', quality: 'epic', source: 'Quest: For All To See / Celebrating Good Times' },
   collar: { itemId: 18205, name: "Eskhandar's Collar", quality: 'epic', source: "Onyxia (Onyxia's Lair)" },
@@ -540,25 +540,25 @@ const bisAlt = {
     note: 'Shoulder slot options are limited, so crafting these is a good place to start.',
   },
   phantomCloak: { itemId: 278259, name: 'Phantom Commander Cloak', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' },
-  omenfurPelt: { itemId: 278962, name: 'Omenfur Pelt', quality: 'epic', source: 'Elder Tangleclaw (The Barrow Deeps)' },
-  scarletfangVest: { itemId: 278935, name: 'Scarletfang Vest', quality: 'epic', source: 'Khalith the Dreadspinner (The Barrow Deeps)' },
+  omenfurPelt: { itemId: 278962, name: 'Omenfur Pelt', quality: 'epic', source: 'Elder Tangleclaw (Barrow Deeps)' },
+  scarletfangVest: { itemId: 278935, name: 'Scarletfang Vest', quality: 'epic', source: 'Khalith the Dreadspinner (Barrow Deeps)' },
   lightlessVest: { itemId: 278509, name: 'Vest of the Lightless Sky', quality: 'epic', source: bandalar },
   dawnArmor,
-  nightwardenBindings: { itemId: 278977, name: 'Nightwarden Bindings', quality: 'epic', source: 'Sonya Darkhallow (The Barrow Deeps)' },
+  nightwardenBindings: { itemId: 278977, name: 'Nightwarden Bindings', quality: 'epic', source: 'Sonya Darkhallow (Barrow Deeps)' },
   bandsOfTheAbyss: { itemId: 278435, name: 'Bands of the Abyss', quality: 'epic', source: 'Gharalis the Abyssal (Hyjal Summit)' },
   stillwindsBindings: { itemId: 278502, name: "Stillwind's Bindings", quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)', note: 'Good if you are wielding two swords.' },
   stolenDivinity: { itemId: 280209, name: 'Gloves of Stolen Divinity', quality: 'epic', source: 'The Wild King (Hyjal Summit)' },
-  ironRavenTalons: { itemId: 279503, name: 'Talons of the Iron Raven', quality: 'epic', source: 'Sonya Darkhallow (The Barrow Deeps)' },
+  ironRavenTalons: { itemId: 279503, name: 'Talons of the Iron Raven', quality: 'epic', source: 'Sonya Darkhallow (Barrow Deeps)' },
   godhunterGrips: { itemId: 278390, name: 'Godhunter Grips', quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)' },
-  loversGuile: { itemId: 278965, name: "Lover's Guile", quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)' },
+  loversGuile: { itemId: 278965, name: "Lover's Guile", quality: 'epic', source: 'Ravus and Darlissa (Barrow Deeps)' },
   assassinsWaistguard: { itemId: 272395, name: "Assassin's Waistguard", quality: 'epic', source: undermineReals.text, sourceLinks: [undermineReals] },
   dusksongDungarees: { itemId: 278294, name: 'Dusksong Dungarees', quality: 'epic', source: sylvestris },
   nightsaberLeggings: { itemId: 279488, name: 'Nightsaber Leggings', quality: 'epic', source: 'Council of Thorns (Hyjal Summit)' },
-  stillwaterStriders: { itemId: 278930, name: 'Stillwater Striders', quality: 'epic', source: 'Well of Sorrow (The Barrow Deeps)' },
+  stillwaterStriders: { itemId: 278930, name: 'Stillwater Striders', quality: 'epic', source: 'Well of Sorrow (Barrow Deeps)' },
   grovewalkerTreads: { itemId: 278211, name: 'Grovewalker Treads', quality: 'epic', source: bandalar },
   foreststalkerTreads: { itemId: 278480, name: 'Foreststalker Treads', quality: 'epic', source: 'Elder Minderel (Hyjal Summit)' },
   loop: { itemId: 278433, name: 'Loop of Lingering Echoes', quality: 'epic', source: 'Gharalis the Abyssal (Hyjal Summit)' },
-  uncertainCircle: { itemId: 278945, name: 'The Uncertain Circle', quality: 'epic', source: "Del'lynar Songwood (The Barrow Deeps)" },
+  uncertainCircle: { itemId: 278945, name: 'The Uncertain Circle', quality: 'epic', source: "Del'lynar Songwood (Barrow Deeps)" },
   donJulios: { itemId: 19325, name: "Don Julio's Band", quality: 'epic', source: 'Alterac Valley exalted reputation' },
   wardensSignet: { itemId: 275981, name: "Warden's Signet of Ferocity", quality: 'epic', source: 'The Watchers exalted reputation' },
   battleChicken: { itemId: 10725, name: 'Gnomish Battle Chicken', quality: 'common', source: 'Engineering' },
@@ -566,7 +566,7 @@ const bisAlt = {
   vilebranchMedallion: trinketAlternatives.find((a) => a.itemId === 270275) as GearAlternative,
   rumination: { itemId: 278218, name: 'Rumination', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' },
   knucklebreaker: { itemId: 278555, name: 'Deepscar Knucklebreaker', quality: 'epic', source: chillhowl },
-  edgeOfObsession: { itemId: 278670, name: 'Edge of Obsession', quality: 'epic', source: 'Ravus and Darlissa (The Barrow Deeps)' },
+  edgeOfObsession: { itemId: 278670, name: 'Edge of Obsession', quality: 'epic', source: 'Ravus and Darlissa (Barrow Deeps)' },
   secarealas: { itemId: 278461, name: "Secare'alas, Edge of Shattering Skies", quality: 'epic', source: 'Nythus the Dreambound (Hyjal Summit)' },
   razor: { itemId: 272596, name: "Premier High Warlord's Razor", quality: 'epic', source: 'PvP (Rank 14)' },
   grandMarshalsDirk: { itemId: 272843, name: "Premier Grand Marshal's Dirk", quality: 'epic', source: 'PvP (Rank 14)' },
