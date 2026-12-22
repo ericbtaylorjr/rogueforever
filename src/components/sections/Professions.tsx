@@ -2,15 +2,13 @@ import { professions } from '../../content/content';
 import { professionsCopy as copy } from '../../content/copy';
 import { GradeBadge } from '../ui/GradeBadge';
 import { SectionHeading } from '../ui/SectionHeading';
-import { Tip } from '../ui/Tip';
+import { WowheadText } from '../ui/WowheadText';
 
 /** Profession meta for every Rogue: a compact graded list, styled like the race list. */
 export function Professions() {
   return (
     <section id="professions" aria-label="Professions">
       <SectionHeading id="professions" scope="all" />
-
-      <Tip>{copy.tip}</Tip>
 
       {/* Plain ruled rows, not bordered cards: this list is read-only, unlike the build lists. */}
       <div className="panel mt-[16px]">
@@ -32,7 +30,9 @@ export function Professions() {
                   <span className="sr-only">: </span>
                   {p.kind}
                 </span>
-                <span className="mt-[6px] block text-[13px] leading-[1.5] text-prose">{p.note}</span>
+                <span className="mt-[6px] block text-[13px] leading-[1.5] text-prose">
+                  <WowheadText text={p.note} />
+                </span>
               </span>
             </li>
           ))}

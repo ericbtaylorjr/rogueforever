@@ -489,6 +489,16 @@
     "icon": "inv_ammo_snowball",
     "kind": "item"
   },
+  "Gnomish Battle Chicken": {
+    "id": 10725,
+    "icon": "spell_magic_polymorphchicken",
+    "kind": "item"
+  },
+  "Arcanite Dragonling": {
+    "id": 16022,
+    "icon": "inv_misc_head_dragon_01",
+    "kind": "item"
+  },
   "Occult Poison II": {
     "id": 234444,
     "icon": "spell_holy_nullifydisease",

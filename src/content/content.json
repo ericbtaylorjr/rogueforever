@@ -484,31 +484,19 @@
       "name": "Engineering",
       "kind": "Primary",
       "grade": "S",
-      "note": "Explosives like Dense Dynamite and Goblin Sapper Charges add burst on cleave and AoE pulls, and grenades and gadgets are a big edge in PvP. In Classic it was the strongest Rogue profession, so it is the one to beat until Forever recipes are known."
-    },
-    {
-      "name": "Leatherworking",
-      "kind": "Primary",
-      "grade": "A",
-      "note": "Crafts leather armor you actually wear. In Classic the Devilsaur set carried Rogues into raids, and the new recipes are likely to keep leather crafting relevant."
-    },
-    {
-      "name": "Skinning",
-      "kind": "Gathering",
-      "grade": "B",
-      "note": "The natural pair for Leatherworking, and steady gold while leveling since you are killing beasts anyway."
+      "note": "Explosives like Dense Dynamite and Goblin Sapper Charge add burst on cleave and AoE pulls, and grenades and gadgets are a big edge in PvP. Gnomish Battle Chicken and Arcanite Dragonling fight alongside you for extra damage on a long cooldown."
     },
     {
       "name": "Alchemy",
       "kind": "Primary",
-      "grade": "B",
-      "note": "Makes your own potions, elixirs and flasks, which cuts the cost of raiding. No Rogue-specific perks, so its value is mostly gold saved."
+      "grade": "A",
+      "note": "Makes your own potions, elixirs and flasks, which cuts the cost of raiding. Transmutes and flask crafting are also a good source of gold."
     },
     {
       "name": "Enchanting",
       "kind": "Primary",
-      "grade": "B",
-      "note": "Lets you enchant your own gear and sell enchants. In Classic there were no enchanter-only bonuses, so it is convenience and income rather than damage."
+      "grade": "A",
+      "note": "Lets you enchant your own gear and sell enchants. Once you have the recipes, selling enchants is a good source of gold."
     },
     {
       "name": "Mining",
@@ -523,16 +511,28 @@
       "note": "Feeds Alchemy and sells well. Like the other gathering professions, it pays for your consumables rather than adding power."
     },
     {
-      "name": "Blacksmithing",
-      "kind": "Primary",
-      "grade": "C",
-      "note": "Mostly plate and weapons for other classes in Classic, with few Rogue items worth crafting. Worth a second look if Forever adds leather-friendly or Rogue weapon recipes."
-    },
-    {
       "name": "Tailoring",
       "kind": "Primary",
+      "grade": "C",
+      "note": "Cloth armor and bags. Little for a Rogue beyond selling bags, but the Mooncloth transmute cooldown is a little passive gold."
+    },
+    {
+      "name": "Leatherworking",
+      "kind": "Primary",
       "grade": "D",
-      "note": "Cloth armor and bags. Little for a Rogue beyond selling bags."
+      "note": "Crafts leather armor you actually wear."
+    },
+    {
+      "name": "Skinning",
+      "kind": "Gathering",
+      "grade": "D",
+      "note": "The natural pair for Leatherworking, and steady gold while leveling since you are killing beasts anyway."
+    },
+    {
+      "name": "Blacksmithing",
+      "kind": "Primary",
+      "grade": "D",
+      "note": "Mostly plate and weapons for other classes, with few Rogue items worth crafting. Worth a second look if Forever adds leather-friendly or Rogue weapon recipes."
     }
   ],
   "gearSlots": [
@@ -2934,6 +2934,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "Dec 22nd, 2026",
+      "text": "Updated the Professions meta. Alchemy and Enchanting move up to A: transmutes and flask crafting are a good source of gold, and so is selling enchants once you have the recipes. Tailoring moves up to C, with its Mooncloth transmute cooldown noted as a little passive gold. Leatherworking, Skinning and Blacksmithing drop to D. Engineering now mentions Gnomish Battle Chicken and Arcanite Dragonling, and its explosives and gadgets link to their Wowhead tooltips. Removed the outdated Classic comparisons and the \"still being determined\" tip at the top of the section."
+    },
     {
       "date": "Dec 21st, 2026",
       "text": "Added confirmed mob sub-types (Elf, Winged, Plant and so on) to Mob type for raid encounters in Barrow Deeps and Hyjal Summit, based on Warcraft Logs data. Any we aren't fully confident in are marked Tentative, and bosses where we couldn't find a sub-type are unchanged. Added Secare'alas, Edge of Shattering Skies to Gear to consider for Ravus and Darlissa, Umbrinoth, Sylvestris Dusksong and The Wild King, since its bonus also applies to Winged enemies. Added Bolt's Charged Eyeball for Gharalis the Abyssal, since it deals triple damage to Dinosaurs. Removed the unused Value column from Rogue Drops. Replaced SAF-T Clever Dynamite with Dense Dynamite in Consumables (still sweaty), added Potion of Elemental Purging (sweaty), and the Beast Slaying, Demon Slaying and Elemental Purging potions now say to drink them 2 minutes before the pull, so the shared potion cooldown is ready when the fight starts. Fixed the page being slightly wider than the screen on phones. Updated the Best in Slot gear for every end game build: the wrists are now Destructive Bindings, Loop of Lingering Echoes is now Ring 2 for Combat Venom and both Hemo builds, Combat Venom also has a new neck, main hand and off hand, and Combat Backstab now uses Cleansed Vilebranch Medallion for Trinket 2. Everything replaced is listed as an alternative. Refreshed the gear lists for every leveling build with newly sourced items, including drops from the new dungeons, and a better spread of quest rewards from level 21 onward."

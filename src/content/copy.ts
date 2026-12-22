@@ -345,7 +345,6 @@ export const gear = {
 } as const;
 
 export const professionsCopy = {
-  tip: "This is still being determined. Forever adds hundreds of new profession recipes, so expect a much clearer picture some time into launch, once recipes have been discovered and simulations have been run.",
   listTitle: 'Profession meta',
   listLabel: 'Professions ranked by meta grade',
 } as const;
