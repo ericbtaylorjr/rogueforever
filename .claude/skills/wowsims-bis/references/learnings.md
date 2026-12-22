@@ -63,3 +63,15 @@
 - User rules, Dec 21: two copies allowed unless Unique or quest-only (legal() + questOnly()); fight length stays 120 s,
   WCL kill times not used for the encounter for now. WCL access confirmed (9000 points/hour; fastest Well of Sorrow kills
   98-99 s, Dec 17-21).
+
+## 2026-12-22 full rerun (first under the current rules; forever 4af434ec04; results in ~/wowsims-bis/2026-12-22-final)
+- Timings, 32 cores, BIS_SCALE 0.3: 4 h in all (muti 13 min, sub groups 4-23 min each, then about 40 min of finals).
+- Trap: `eligible()` checks an item's own faction restriction, not its quest's. Rune of the Guard Captain (Horde quest)
+  and Cleansed Vilebranch Medallion (Alliance quest) are the same trinket, and four winners wore both. Worked around by
+  putting every item whose sources are all Alliance into the job's `exclude` and rerunning the six groups that held the
+  Medallion (91 min). Fixed afterwards by the user's rule: `legal()` rejects a set
+  with both. Only this pair is covered; other Alliance-only quest items are still in the pool, and `references/base/*.siml`
+  still wear the Medallion (same stats).
+- Trap: the dev site on 8081 serves whatever `dist` was last built, so links can show an old sim after a sync. A build
+  of the run's commit in a scratch clone takes about a minute; all 25 form links then matched within 0.14%.
+- verify-link.cjs opens only the first form and waits a fixed 100 s; the site settles in a few seconds when idle.

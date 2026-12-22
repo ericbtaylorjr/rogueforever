@@ -262,8 +262,17 @@ func (s *searcher) legal(g *gearSet) bool {
 			}
 		}
 	}
+	// The Horde and Alliance rewards of the same quest trinket: no character can own both (the user's rule).
+	if seen[runeOfTheGuardCaptain] > 0 && seen[cleansedVilebranchMedallion] > 0 {
+		return false
+	}
 	return len(s.professions(g)) <= 2
 }
+
+const (
+	runeOfTheGuardCaptain       = 19120  // Horde quest 7862.
+	cleansedVilebranchMedallion = 270275 // Alliance quest 2994, same stats.
+)
 
 // questOnly: every recorded source is a quest reward. An item with no recorded source is not treated as one (it is
 // flagged "no source in database" in the results instead).

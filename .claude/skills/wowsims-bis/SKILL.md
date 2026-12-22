@@ -29,6 +29,9 @@ Searches gear (items, random suffixes, enchants) per boss and writes `.siml` fil
   The export's `profession1`/`profession2` lines are set to that pair: the only non-gear, non-encounter change.
 - **Two copies of an item are allowed** (two of one weapon, ring or trinket) unless it is Unique or only quests give it
   (a quest is done once). An item with no recorded source is allowed and flagged. Say so when a result wears two.
+- **Rune of the Guard Captain (19120) and Cleansed Vilebranch Medallion (270275) are never worn together**: they are the
+  Horde and Alliance versions of one quest trinket, with the same stats. The harness rejects any set with both
+  (`legal()`). A set may still name either one; for the user's Horde Undead read the Medallion as the Rune.
 - **Fight length stays the base SIML's 120 s** for every boss (the user's choice for now). Warcraft Logs kill times
   (`~/dev/wcl`, 9000 points/hour) are for cross-checks, not the encounter, unless the user changes this.
 - On Onyxia the flask is Flask of Supreme Power (Natural Precision is Hyjal and Barrow only).
