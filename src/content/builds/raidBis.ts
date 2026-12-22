@@ -23,7 +23,6 @@ const royalSeal: Piece = {
   sourceLinks: [quest('Garona: A Study on Stealth and Treachery', 7498, 'garona-a-study-on-stealth-and-treachery')],
 };
 const wildGodsFavor: Piece = { itemId: 278487, name: "Wild God's Favor", quality: 'epic', source: 'The Wild King (Hyjal Summit)' };
-const chargedEyeball: Piece = { itemId: 280032, name: "Bolt's Charged Eyeball", quality: 'rare', source: "Bolt (The Shaper's Terrace)" };
 const houndmastersRifle: Piece = { itemId: 11629, name: "Houndmaster's Rifle", quality: 'rare', source: 'Houndmaster Grebmar (Blackrock Depths)' };
 const rune = bisAlt.runeGuardCaptain;
 const { maelstrom } = bisTrinkets;
@@ -106,7 +105,7 @@ export const encounterBis: Record<string, EncounterBis | undefined> = {
   'Time-Lost Battalion': hemo(dragonkin),
   'Sylvestris Dusksong': hemo(gearFor({ trinkets: [wildGodsFavor, rune], ranged: houndmastersRifle })),
   'Old Gloomlurker': hemo(gearFor({ trinkets: [maelstrom, rune], offHand: { slot: 'Off hand', ...bisWeapons.leftClaw, ...elementalSlayer } })),
-  'Gharalis the Abyssal': hemo(gearFor({ trinkets: [sealOfTheDawn, chargedEyeball], wrists: abyssWrists, ranged: wraithfangKnives })),
+  'Gharalis the Abyssal': hemo(gearFor({ trinkets: [sealOfTheDawn, rune], wrists: abyssWrists, ranged: wraithfangKnives })),
   'Kathris the Haunted': hemo(gearFor({ trinkets: [sealOfTheDawn, rune], wrists: abyssWrists, ranged: wraithfangKnives })),
   'Anara Chillwind': hemo(humanoid),
   'Elder Minderel': hemo(humanoid),
