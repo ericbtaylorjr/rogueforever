@@ -124,11 +124,6 @@
     "icon": "inv_potion_27",
     "kind": "item"
   },
-  "Potion of Elemental Purging": {
-    "id": 250954,
-    "icon": "inv_alchemy_80_potion02blue",
-    "kind": "item"
-  },
   "Troll's Blood Elixir": {
     "id": 3826,
     "icon": "inv_potion_80",
