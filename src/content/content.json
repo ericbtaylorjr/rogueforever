@@ -1365,403 +1365,6 @@
           ]
         },
         {
-          "name": "Ancient of Decay",
-          "mobType": "Elemental, Plant",
-          "biome": "Forest and Grassland, Mountainous, Haunted",
-          "strategy": [
-            {
-              "heading": "Preparation",
-              "lines": [
-                {
-                  "text": "Skyborne is the optimal race.",
-                  "sweaty": true
-                },
-                "Use Greater Nature Protection Potion."
-              ]
-            },
-            {
-              "heading": "Single Phase",
-              "lines": [
-                "Stay away from the front of the boss.",
-                "Putrefaction cast: move as a raid away from the spawning mushrooms.",
-                "Mycosis debuff: move to the designated drop location and cleanse it to drop the mushrooms.",
-                {
-                  "text": "Consider using Purification Potion.",
-                  "sweaty": true
-                },
-                "Avoid mushrooms on the ground for the duration of the fight."
-              ]
-            }
-          ],
-          "drops": [
-            {
-              "itemId": 278271,
-              "name": "Seed of Unreason",
-              "quality": "epic",
-              "slot": "Neck"
-            },
-            {
-              "itemId": 278237,
-              "name": "Mask of Festering Madness",
-              "quality": "epic",
-              "slot": "Head"
-            },
-            {
-              "itemId": 278497,
-              "name": "Cord of Ancient Burden",
-              "quality": "epic",
-              "slot": "Waist"
-            },
-            {
-              "itemId": 278248,
-              "name": "Leggings of Forgotten Duty",
-              "quality": "epic",
-              "slot": "Legs"
-            }
-          ],
-          "gear": [
-            {
-              "itemId": 280071,
-              "name": "Flamebreak Talisman",
-              "quality": "rare"
-            },
-            {
-              "itemId": 278227,
-              "name": "Dreadmire Hatchet",
-              "quality": "epic"
-            },
-            {
-              "itemId": 18323,
-              "name": "Satyr's Bow",
-              "quality": "rare"
-            },
-            {
-              "itemId": 278421,
-              "name": "Spaulders of Lost Paths",
-              "quality": "epic"
-            },
-            {
-              "itemId": 278433,
-              "name": "Loop of Lingering Echoes",
-              "quality": "epic"
-            },
-            {
-              "itemId": 270226,
-              "name": "Golden Banana",
-              "quality": "uncommon"
-            },
-            {
-              "itemId": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "uncommon",
-              "faction": "Horde"
-            },
-            {
-              "itemId": 270275,
-              "name": "Cleansed Vilebranch Medallion",
-              "quality": "uncommon",
-              "faction": "Alliance"
-            }
-          ]
-        },
-        {
-          "name": "Time-Lost Battalion",
-          "mobType": "Humanoid, Elf, Winged (Tentative), Giant, Earth Elemental (Tentative), Dragonkin",
-          "biome": "Forest and Grassland, Mountainous, Haunted",
-          "strategy": [
-            {
-              "heading": "Overview",
-              "lines": [
-                "Keep DPSing each boss until it becomes immune and rotates out."
-              ]
-            },
-            {
-              "heading": "Vaelorian",
-              "lines": [
-                "Avoid the fire pools dropped near the boss."
-              ]
-            },
-            {
-              "heading": "Basaltus (Giant)",
-              "lines": [
-                "Stay away from the front of the boss and move if he turns.",
-                "Avalanche Wave cast: you are knocked up."
-              ]
-            },
-            {
-              "heading": "Astraea (Dragonkin)",
-              "lines": [
-                "Arcane Bloom debuff: drop it away from the raid. It also knocks you up.",
-                "Prismatic Aegis cast: dodge orbs."
-              ]
-            }
-          ],
-          "drops": [
-            {
-              "itemId": 278218,
-              "name": "Rumination",
-              "quality": "epic",
-              "slot": "One-Hand"
-            },
-            {
-              "itemId": 278260,
-              "name": "Wraithfang Knives",
-              "quality": "epic",
-              "slot": "Thrown"
-            },
-            {
-              "itemId": 278259,
-              "name": "Phantom Commander Cloak",
-              "quality": "epic",
-              "slot": "Back"
-            },
-            {
-              "itemId": 278264,
-              "name": "Vaelorian's Clutches",
-              "quality": "epic",
-              "slot": "Hands"
-            },
-            {
-              "itemId": 278269,
-              "name": "Basaltus' Seal",
-              "quality": "epic",
-              "slot": "Finger"
-            }
-          ],
-          "gear": [
-            {
-              "itemId": 18465,
-              "name": "Royal Seal of Eldre'Thalas",
-              "quality": "rare"
-            },
-            {
-              "itemId": 278555,
-              "name": "Deepscar Knucklebreaker",
-              "quality": "epic"
-            },
-            {
-              "itemId": 18202,
-              "name": "Eskhandar's Left Claw",
-              "quality": "epic"
-            },
-            {
-              "itemId": 278461,
-              "name": "Secare'alas, Edge of Shattering Skies",
-              "quality": "epic"
-            },
-            {
-              "itemId": 228165,
-              "name": "Dragonslayer's Javelin",
-              "quality": "epic"
-            },
-            {
-              "itemId": 278980,
-              "name": "Hunter's Trophy",
-              "quality": "epic"
-            },
-            {
-              "itemId": 18205,
-              "name": "Eskhandar's Collar",
-              "quality": "epic"
-            },
-            {
-              "itemId": 18204,
-              "name": "Eskhandar's Pelt",
-              "quality": "epic"
-            },
-            {
-              "itemId": 278433,
-              "name": "Loop of Lingering Echoes",
-              "quality": "epic"
-            },
-            {
-              "itemId": 270226,
-              "name": "Golden Banana",
-              "quality": "uncommon"
-            },
-            {
-              "itemId": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "uncommon",
-              "faction": "Horde"
-            },
-            {
-              "itemId": 270275,
-              "name": "Cleansed Vilebranch Medallion",
-              "quality": "uncommon",
-              "faction": "Alliance"
-            }
-          ]
-        },
-        {
-          "name": "Sylvestris Dusksong",
-          "mobType": "Humanoid, Elf, Beast, Winged",
-          "biome": "Forest and Grassland, Mountainous, Haunted",
-          "strategy": [
-            {
-              "heading": "Preparation",
-              "lines": [
-                {
-                  "text": "Dwarf or Troll are the optimal races.",
-                  "sweaty": true
-                },
-                "Use Greater Nature Protection Potion."
-              ]
-            },
-            {
-              "heading": "Phase 1: Sylvestris (Humanoid)",
-              "lines": [
-                "Consider melee stack groups to mitigate Ricochet damage."
-              ]
-            },
-            {
-              "heading": "Phase 2: Stormwraith (Beast)",
-              "lines": [
-                "Sylvestris takes 99% less damage when the gryphon lands, so swap to the Stormwraith.",
-                "Ruination curse debuff needs to be dispelled.",
-                {
-                  "text": "Consider using a Purification Potion to remove the curse.",
-                  "sweaty": true
-                }
-              ]
-            },
-            {
-              "heading": "Phase 3: Both",
-              "lines": [
-                "Cleave and multi-dot until both are dead."
-              ]
-            }
-          ],
-          "drops": [
-            {
-              "itemId": 18203,
-              "name": "Eskhandar's Right Claw",
-              "quality": "epic",
-              "slot": "Main Hand"
-            },
-            {
-              "itemId": 278220,
-              "name": "Stormwraith's Talon",
-              "quality": "epic",
-              "slot": "One-Hand"
-            },
-            {
-              "itemId": 278294,
-              "name": "Dusksong Dungarees",
-              "quality": "epic",
-              "slot": "Legs"
-            },
-            {
-              "itemId": 278219,
-              "name": "Featherstorm Longbow",
-              "quality": "epic",
-              "slot": "Ranged"
-            },
-            {
-              "itemId": 278298,
-              "name": "Skywarden Pendant",
-              "quality": "epic",
-              "slot": "Neck"
-            },
-            {
-              "itemId": 278273,
-              "name": "Roostkeeper's Visage",
-              "quality": "epic",
-              "slot": "Head"
-            },
-            {
-              "itemId": 278547,
-              "name": "Nighthunt Signet",
-              "quality": "epic",
-              "slot": "Finger"
-            }
-          ],
-          "gear": [
-            {
-              "itemId": 286613,
-              "name": "King Mosh's Tooth",
-              "quality": "rare"
-            },
-            {
-              "itemId": 18465,
-              "name": "Royal Seal of Eldre'Thalas",
-              "quality": "rare"
-            },
-            {
-              "itemId": 278555,
-              "name": "Deepscar Knucklebreaker",
-              "quality": "epic"
-            },
-            {
-              "itemId": 18202,
-              "name": "Eskhandar's Left Claw",
-              "quality": "epic"
-            },
-            {
-              "itemId": 278461,
-              "name": "Secare'alas, Edge of Shattering Skies",
-              "quality": "epic"
-            },
-            {
-              "itemId": 278980,
-              "name": "Hunter's Trophy",
-              "quality": "epic"
-            },
-            {
-              "itemId": 18205,
-              "name": "Eskhandar's Collar",
-              "quality": "epic"
-            },
-            {
-              "itemId": 18204,
-              "name": "Eskhandar's Pelt",
-              "quality": "epic"
-            },
-            {
-              "itemId": 278487,
-              "name": "Wild God's Favor",
-              "quality": "epic"
-            },
-            {
-              "itemId": 278390,
-              "name": "Godhunter Grips",
-              "quality": "epic"
-            },
-            {
-              "itemId": 278222,
-              "name": "Beastbreaker",
-              "quality": "epic"
-            },
-            {
-              "itemId": 11629,
-              "name": "Houndmaster's Rifle",
-              "quality": "rare"
-            },
-            {
-              "itemId": 278433,
-              "name": "Loop of Lingering Echoes",
-              "quality": "epic"
-            },
-            {
-              "itemId": 270226,
-              "name": "Golden Banana",
-              "quality": "uncommon"
-            },
-            {
-              "itemId": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "uncommon",
-              "faction": "Horde"
-            },
-            {
-              "itemId": 270275,
-              "name": "Cleansed Vilebranch Medallion",
-              "quality": "uncommon",
-              "faction": "Alliance"
-            }
-          ]
-        },
-        {
           "name": "Old Gloomlurker",
           "mobType": "Elemental, Plant",
           "biome": "Forest and Grassland, Mountainous, Haunted, Marsh and Swamp, Cavernous or Underground",
@@ -2390,6 +1993,403 @@
           ]
         },
         {
+          "name": "Ancient of Decay",
+          "mobType": "Elemental, Plant",
+          "biome": "Forest and Grassland, Mountainous, Haunted",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                {
+                  "text": "Skyborne is the optimal race.",
+                  "sweaty": true
+                },
+                "Use Greater Nature Protection Potion."
+              ]
+            },
+            {
+              "heading": "Single Phase",
+              "lines": [
+                "Stay away from the front of the boss.",
+                "Putrefaction cast: move as a raid away from the spawning mushrooms.",
+                "Mycosis debuff: move to the designated drop location and cleanse it to drop the mushrooms.",
+                {
+                  "text": "Consider using Purification Potion.",
+                  "sweaty": true
+                },
+                "Avoid mushrooms on the ground for the duration of the fight."
+              ]
+            }
+          ],
+          "drops": [
+            {
+              "itemId": 278271,
+              "name": "Seed of Unreason",
+              "quality": "epic",
+              "slot": "Neck"
+            },
+            {
+              "itemId": 278237,
+              "name": "Mask of Festering Madness",
+              "quality": "epic",
+              "slot": "Head"
+            },
+            {
+              "itemId": 278497,
+              "name": "Cord of Ancient Burden",
+              "quality": "epic",
+              "slot": "Waist"
+            },
+            {
+              "itemId": 278248,
+              "name": "Leggings of Forgotten Duty",
+              "quality": "epic",
+              "slot": "Legs"
+            }
+          ],
+          "gear": [
+            {
+              "itemId": 280071,
+              "name": "Flamebreak Talisman",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278227,
+              "name": "Dreadmire Hatchet",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18323,
+              "name": "Satyr's Bow",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278421,
+              "name": "Spaulders of Lost Paths",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            }
+          ]
+        },
+        {
+          "name": "Time-Lost Battalion",
+          "mobType": "Humanoid, Elf, Winged (Tentative), Giant, Earth Elemental (Tentative), Dragonkin",
+          "biome": "Forest and Grassland, Mountainous, Haunted",
+          "strategy": [
+            {
+              "heading": "Overview",
+              "lines": [
+                "Keep DPSing each boss until it becomes immune and rotates out."
+              ]
+            },
+            {
+              "heading": "Vaelorian",
+              "lines": [
+                "Avoid the fire pools dropped near the boss."
+              ]
+            },
+            {
+              "heading": "Basaltus (Giant)",
+              "lines": [
+                "Stay away from the front of the boss and move if he turns.",
+                "Avalanche Wave cast: you are knocked up."
+              ]
+            },
+            {
+              "heading": "Astraea (Dragonkin)",
+              "lines": [
+                "Arcane Bloom debuff: drop it away from the raid. It also knocks you up.",
+                "Prismatic Aegis cast: dodge orbs."
+              ]
+            }
+          ],
+          "drops": [
+            {
+              "itemId": 278218,
+              "name": "Rumination",
+              "quality": "epic",
+              "slot": "One-Hand"
+            },
+            {
+              "itemId": 278260,
+              "name": "Wraithfang Knives",
+              "quality": "epic",
+              "slot": "Thrown"
+            },
+            {
+              "itemId": 278259,
+              "name": "Phantom Commander Cloak",
+              "quality": "epic",
+              "slot": "Back"
+            },
+            {
+              "itemId": 278264,
+              "name": "Vaelorian's Clutches",
+              "quality": "epic",
+              "slot": "Hands"
+            },
+            {
+              "itemId": 278269,
+              "name": "Basaltus' Seal",
+              "quality": "epic",
+              "slot": "Finger"
+            }
+          ],
+          "gear": [
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18202,
+              "name": "Eskhandar's Left Claw",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278461,
+              "name": "Secare'alas, Edge of Shattering Skies",
+              "quality": "epic"
+            },
+            {
+              "itemId": 228165,
+              "name": "Dragonslayer's Javelin",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            }
+          ]
+        },
+        {
+          "name": "Sylvestris Dusksong",
+          "mobType": "Humanoid, Elf, Beast, Winged",
+          "biome": "Forest and Grassland, Mountainous, Haunted",
+          "strategy": [
+            {
+              "heading": "Preparation",
+              "lines": [
+                {
+                  "text": "Dwarf or Troll are the optimal races.",
+                  "sweaty": true
+                },
+                "Use Greater Nature Protection Potion."
+              ]
+            },
+            {
+              "heading": "Phase 1: Sylvestris (Humanoid)",
+              "lines": [
+                "Consider melee stack groups to mitigate Ricochet damage."
+              ]
+            },
+            {
+              "heading": "Phase 2: Stormwraith (Beast)",
+              "lines": [
+                "Sylvestris takes 99% less damage when the gryphon lands, so swap to the Stormwraith.",
+                "Ruination curse debuff needs to be dispelled.",
+                {
+                  "text": "Consider using a Purification Potion to remove the curse.",
+                  "sweaty": true
+                }
+              ]
+            },
+            {
+              "heading": "Phase 3: Both",
+              "lines": [
+                "Cleave and multi-dot until both are dead."
+              ]
+            }
+          ],
+          "drops": [
+            {
+              "itemId": 18203,
+              "name": "Eskhandar's Right Claw",
+              "quality": "epic",
+              "slot": "Main Hand"
+            },
+            {
+              "itemId": 278220,
+              "name": "Stormwraith's Talon",
+              "quality": "epic",
+              "slot": "One-Hand"
+            },
+            {
+              "itemId": 278294,
+              "name": "Dusksong Dungarees",
+              "quality": "epic",
+              "slot": "Legs"
+            },
+            {
+              "itemId": 278219,
+              "name": "Featherstorm Longbow",
+              "quality": "epic",
+              "slot": "Ranged"
+            },
+            {
+              "itemId": 278298,
+              "name": "Skywarden Pendant",
+              "quality": "epic",
+              "slot": "Neck"
+            },
+            {
+              "itemId": 278273,
+              "name": "Roostkeeper's Visage",
+              "quality": "epic",
+              "slot": "Head"
+            },
+            {
+              "itemId": 278547,
+              "name": "Nighthunt Signet",
+              "quality": "epic",
+              "slot": "Finger"
+            }
+          ],
+          "gear": [
+            {
+              "itemId": 286613,
+              "name": "King Mosh's Tooth",
+              "quality": "rare"
+            },
+            {
+              "itemId": 18465,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278555,
+              "name": "Deepscar Knucklebreaker",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18202,
+              "name": "Eskhandar's Left Claw",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278461,
+              "name": "Secare'alas, Edge of Shattering Skies",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278980,
+              "name": "Hunter's Trophy",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "epic"
+            },
+            {
+              "itemId": 18204,
+              "name": "Eskhandar's Pelt",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278487,
+              "name": "Wild God's Favor",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278390,
+              "name": "Godhunter Grips",
+              "quality": "epic"
+            },
+            {
+              "itemId": 278222,
+              "name": "Beastbreaker",
+              "quality": "epic"
+            },
+            {
+              "itemId": 11629,
+              "name": "Houndmaster's Rifle",
+              "quality": "rare"
+            },
+            {
+              "itemId": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": "epic"
+            },
+            {
+              "itemId": 270226,
+              "name": "Golden Banana",
+              "quality": "uncommon"
+            },
+            {
+              "itemId": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "uncommon",
+              "faction": "Horde"
+            },
+            {
+              "itemId": 270275,
+              "name": "Cleansed Vilebranch Medallion",
+              "quality": "uncommon",
+              "faction": "Alliance"
+            }
+          ]
+        },
+        {
           "name": "Council of Thorns",
           "tip": "This strategy is not optimized yet and may change.",
           "mobType": "Humanoid, Elf",
@@ -2891,7 +2891,7 @@
   "changelog": [
     {
       "date": "Dec 22nd, 2026",
-      "text": "Updated the Professions meta. Alchemy and Enchanting move up to A: transmutes and flask crafting are a good source of gold, and so is selling enchants once you have the recipes. Tailoring moves up to C, with its Mooncloth transmute cooldown noted as a little passive gold. Leatherworking, Skinning and Blacksmithing drop to D. Engineering now mentions Gnomish Battle Chicken and Arcanite Dragonling, and its explosives and gadgets link to their Wowhead tooltips. Removed the outdated Classic comparisons and the \"still being determined\" tip at the top of the section. Added a Best Spec card to every raid encounter, listing the highest simulated Best in Slot gear for that boss's top performing spec, with a View on WoWSims button that opens the sim. It replaces the Optimal Spec line in each Rogue Strategy. Removed Greater Arcane Elixir, Elixir of Fire Power and Potion of Elemental Purging from Consumables."
+      "text": "Updated the Professions meta. Alchemy and Enchanting move up to A: transmutes and flask crafting are a good source of gold, and so is selling enchants once you have the recipes. Tailoring moves up to C, with its Mooncloth transmute cooldown noted as a little passive gold. Leatherworking, Skinning and Blacksmithing drop to D. Engineering now mentions Gnomish Battle Chicken and Arcanite Dragonling, and its explosives and gadgets link to their Wowhead tooltips. Removed the outdated Classic comparisons and the \"still being determined\" tip at the top of the section. Added a Best Spec card to every raid encounter, listing the highest simulated Best in Slot gear for that boss's top performing spec, with a View on WoWSims button that opens the sim. It replaces the Optimal Spec line in each Rogue Strategy. Removed Greater Arcane Elixir, Elixir of Fire Power and Potion of Elemental Purging from Consumables. Reordered the Hyjal Summit bosses."
     },
     {
       "date": "Dec 21st, 2026",
