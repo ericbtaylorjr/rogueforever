@@ -84,6 +84,9 @@ pinned.push({ name: 'Snowball', id: 17202, kind: 'item' });
 // Named in the Engineering profession note (content.json professions).
 pinned.push({ name: 'Gnomish Battle Chicken', id: 10725, kind: 'item' });
 pinned.push({ name: 'Arcanite Dragonling', id: 16022, kind: 'item' });
+// Named in the Best Spec note for Demon bosses (builds/raidBis.ts).
+pinned.push({ name: "Quel'Shalla, the Perfect Darkness", id: 276786, kind: 'item' });
+pinned.push({ name: 'Right Tusk of Umbrinoth', id: 280573, kind: 'item' });
 // Poisons, pinned to the top rank (a name search lands on rank I) plus the Forever-only ones.
 for (const [name, id] of [
   ['Instant Poison', 8928],

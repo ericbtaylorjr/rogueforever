@@ -329,6 +329,24 @@ function LevelingPanel({ items }: { items: LevelingItem[] }) {
   );
 }
 
+/** One row per gear slot. Shared by the Gear section and each raid encounter's Best in Slot; the caller supplies the scroll area. */
+export function GearTable({ items, label }: { items: GearItem[]; label: string }) {
+  return (
+    <div role="table" aria-label={label} style={{ minWidth: 600 }}>
+      <div role="row" className="grid items-center px-[14px] py-[10px]" style={{ gridTemplateColumns: GRID }}>
+        {[copy.cols.slot, copy.cols.item, copy.cols.source, copy.cols.enchant].map((c) => (
+          <span key={c} role="columnheader" className="t-eyebrow text-[10.5px] text-faint">
+            {c}
+          </span>
+        ))}
+      </div>
+      {gearSlots.map((slot) => (
+        <GearRow key={slot} slot={slot} items={items} />
+      ))}
+    </div>
+  );
+}
+
 /** Pre-raid BiS and BiS tabs for a level 60 build. A list with no items says it's coming. */
 function EndgameGear({ gear }: { gear: Record<GearSetId, GearItem[]> }) {
   const { gearSet: current, setGearSet } = useHandbook();
@@ -365,22 +383,7 @@ function EndgameGear({ gear }: { gear: Record<GearSetId, GearItem[]> }) {
           tabIndex={0}
           className="table-scroll panel mt-[16px]"
         >
-          <div role="table" aria-label={copy.tableLabel} style={{ minWidth: 600 }}>
-            <div
-              role="row"
-              className="grid items-center px-[14px] py-[10px]"
-              style={{ gridTemplateColumns: GRID }}
-            >
-              {[copy.cols.slot, copy.cols.item, copy.cols.source, copy.cols.enchant].map((c) => (
-                <span key={c} role="columnheader" className="t-eyebrow text-[10.5px] text-faint">
-                  {c}
-                </span>
-              ))}
-            </div>
-            {gearSlots.map((slot) => (
-              <GearRow key={slot} slot={slot} items={items} />
-            ))}
-          </div>
+          <GearTable items={items} label={copy.tableLabel} />
         </div>
       )}
     </>

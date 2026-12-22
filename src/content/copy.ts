@@ -398,6 +398,15 @@ export const raidsCopy = {
   strategy: 'Rogue Strategy',
   drops: 'Rogue Drops',
   dropCols: { item: 'Item', slot: 'Slot' },
+  /** Title of the per-boss Best in Slot card (data: builds/raidBis.ts). */
+  bestSpec: (spec: string) => `Best Spec: ${spec}`,
+  bestSpecNote:
+    "This is the highest simulated configuration of gear for the top performing spec on this boss, based on a 2 minute kill time and considers the boss's mob types and biome types.",
+  noteLabel: 'Note:',
+  viewSim: 'View on WoWSims',
+  /** Read by screen readers after "View on WoWSims". */
+  viewSimLabel: (boss: string) => ` for ${boss} (opens in a new tab)`,
+  bestSpecTable: (boss: string) => `Best in Slot gear for ${boss}`,
   gear: 'Gear to consider using',
   /** Under the gear heading: these are boss-specific conditional bonuses, so they have to be simmed. */
   gearNote:

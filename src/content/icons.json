@@ -29,16 +29,6 @@
     "icon": "trade_alchemy_dpotion_a25",
     "kind": "item"
   },
-  "Greater Arcane Elixir": {
-    "id": 13454,
-    "icon": "inv_potion_109",
-    "kind": "item"
-  },
-  "Elixir of Fire Power": {
-    "id": 6373,
-    "icon": "inv_potion_55",
-    "kind": "item"
-  },
   "Swiftstrike Steak": {
     "id": 250072,
     "icon": "inv_misc_food_49",
@@ -497,6 +487,16 @@
   "Arcanite Dragonling": {
     "id": 16022,
     "icon": "inv_misc_head_dragon_01",
+    "kind": "item"
+  },
+  "Quel'Shalla, the Perfect Darkness": {
+    "id": 276786,
+    "icon": "inv_sword_1h_raidbarrowc60_d_01",
+    "kind": "item"
+  },
+  "Right Tusk of Umbrinoth": {
+    "id": 280573,
+    "icon": "inv_misc_horn_03",
     "kind": "item"
   },
   "Occult Poison II": {

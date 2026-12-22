@@ -157,7 +157,7 @@ export const forLeveling = (rotation: Rotation, cooldowns: string[]): Rotation =
  */
 export const noEndgameGear: Record<GearSetId, GearItem[]> = { prebis: [], bis: [] };
 
-type Piece = Omit<GearItem, 'slot'>;
+export type Piece = Omit<GearItem, 'slot'>;
 
 /**
  * Pre-raid BiS: the slots every end game build shares, plus what differs per build (trinkets, leg
@@ -179,7 +179,7 @@ const deepJungleRifle: GearAlternative = {
   source: "Thunderhoof (The Shaper's Terrace)",
 };
 
-const quest = (text: string, id: number, slug: string) => ({ text, href: `https://www.wowhead.com/forever/quest=${id}/${slug}` });
+export const quest = (text: string, id: number, slug: string) => ({ text, href: `https://www.wowhead.com/forever/quest=${id}/${slug}` });
 const undermineReals = {
   text: 'Tarnished Undermine Reals',
   href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real',
@@ -362,7 +362,7 @@ export const trinkets = {
   blackhandsBreadth: { itemId: 13965, name: "Blackhand's Breadth", quality: 'rare', source: "Quest: General Drakkisath's Demise / For The Horde!", sourceLinks: [{ text: "General Drakkisath's Demise", href: 'https://www.wowhead.com/forever/quest=5102' }, { text: 'For The Horde!', href: 'https://www.wowhead.com/forever/quest=4974' }] },
 } as const satisfies Record<string, Piece>;
 
-const crusader = { enchant: 'Crusader', enchantSpellId: 20007 };
+export const crusader = { enchant: 'Crusader', enchantSpellId: 20007 };
 const agilityWeapon = { enchant: '+15 Agility', enchantSpellId: 23794 };
 
 export const weapons = {
@@ -421,7 +421,7 @@ export const mutilateOffHandAlternatives: GearAlternative[] = [
 ];
 
 /** A main hand or off hand with its enchant: Crusader or the +15 Agility weapon enchant. */
-const weaponWith = (slot: 'Main hand' | 'Off hand', item: Piece, enchant: 'crusader' | 'agility'): GearItem => ({
+export const weaponWith = (slot: 'Main hand' | 'Off hand', item: Piece, enchant: 'crusader' | 'agility'): GearItem => ({
   slot,
   ...item,
   ...(enchant === 'crusader' ? crusader : agilityWeapon),
@@ -471,7 +471,7 @@ export const preRaidGear = (b: PreRaid): Record<GearSetId, GearItem[]> => {
 };
 
 /** Best in Slot: the pieces the builds share and the few they swap. */
-const bisPieces = {
+export const bisPieces = {
   head: { slot: 'Head', itemId: 278488, name: 'Thaloruun, Crown of the Wild King', quality: 'epic', source: 'The Wild King (Hyjal Summit)', enchant: '+8 Agility', enchantSpellId: 15401 },
   locket: { slot: 'Neck', itemId: 279498, name: 'Locket of Forbidden Love', quality: 'epic', source: 'Ravus and Darlissa (Barrow Deeps)', enchant: '+5 Agility', enchantSpellId: 13365 },
   collar: { slot: 'Neck', itemId: 18205, name: "Eskhandar's Collar", quality: 'epic', source: "Onyxia (Onyxia's Lair)", enchant: '+5 Agility', enchantSpellId: 13365 },
@@ -485,13 +485,13 @@ const bisPieces = {
   feet: { slot: 'Feet', itemId: 280878, name: 'Grimstitch Boots', quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)', enchant: 'Minor Speed', enchantSpellId: 13889 },
 } as const satisfies Record<string, GearItem>;
 
-const bisRings = {
+export const bisRings = {
   fallenAmbition: { itemId: 280212, name: 'Band of Fallen Ambition', quality: 'epic', source: 'The Wild King (Hyjal Summit)' },
   uncertainCircle: { itemId: 278945, name: 'The Uncertain Circle', quality: 'epic', source: "Del'lynar Songwood (Barrow Deeps)" },
   loop: { itemId: 278433, name: 'Loop of Lingering Echoes', quality: 'epic', source: 'Gharalis the Abyssal (Hyjal Summit)' },
 } as const satisfies Record<string, Piece>;
 
-const bisWeapons = {
+export const bisWeapons = {
   secarealas: { itemId: 278461, name: "Secare'alas, Edge of Shattering Skies", quality: 'epic', source: 'Nythus the Dreambound (Hyjal Summit)' },
   felstriker: weapons.felstriker,
   rumination: { itemId: 278218, name: 'Rumination', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' },
@@ -500,12 +500,12 @@ const bisWeapons = {
   razor: { itemId: 272596, name: "Premier High Warlord's Razor", quality: 'epic', source: 'PvP (Rank 14)' },
 } as const satisfies Record<string, Piece>;
 
-const bisTrinkets = {
+export const bisTrinkets = {
   vilebranchMedallion: trinketAlternatives.find((a) => a.itemId === 270275) as GearAlternative,
   maelstrom: { itemId: 19289, name: 'Darkmoon Card: Maelstrom', quality: 'epic', source: 'Quest: Darkmoon Elementals Deck' },
 } as const satisfies Record<string, Piece>;
 
-const wraithfangKnives: GearItem = { slot: 'Ranged', itemId: 278260, name: 'Wraithfang Knives', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' };
+export const wraithfangKnives: GearItem = { slot: 'Ranged', itemId: 278260, name: 'Wraithfang Knives', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' };
 
 interface BestInSlot {
   /** Which build this is, for the alternatives that only some builds list. */
@@ -524,7 +524,7 @@ const bandalar = 'Bandalar, Summit Guardian (Hyjal Summit)';
 const sylvestris = 'Sylvestris Dusksong (Hyjal Summit)';
 const chillhowl = 'Chillhowl (Barrow Deeps)';
 
-const bisAlt = {
+export const bisAlt = {
   grimstitchMask: { itemId: 280877, name: 'Grimstitch Mask', quality: 'epic', source: "Onyxia (Onyxia's Lair)" },
   festeringMadness: { itemId: 278237, name: 'Mask of Festering Madness', quality: 'epic', source: 'Ancient of Decay (Hyjal Summit)' },
   locket: { itemId: 279498, name: 'Locket of Forbidden Love', quality: 'epic', source: 'Ravus and Darlissa (Barrow Deeps)' },

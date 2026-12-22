@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { encounterBis, encounterSimUrl } from '../../content/builds/raidBis';
 import { raids } from '../../content/content';
 import { raidsCopy as copy } from '../../content/copy';
 import { factionColor, qualityColor, wowheadUrl } from '../../content/gear';
@@ -13,6 +14,7 @@ import { SectionHeading } from '../ui/SectionHeading';
 import { Tip } from '../ui/Tip';
 import { WowheadText } from '../ui/WowheadText';
 import { useTooltip } from '../ui/Tooltip';
+import { GearTable } from './Gear';
 
 /** A chevron in a ring, centred on the row; it turns over when the panel opens. */
 function Caret({ open, size = 26 }: { open: boolean; size?: number }) {
@@ -85,21 +87,25 @@ function EncounterCard({
   title,
   hue,
   empty,
+  action,
   children,
 }: {
   title: string;
   hue: string;
   empty: boolean;
+  /** A link or button at the right of the title. */
+  action?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
     <section className="panel-inner p-[15px]" aria-label={title}>
-      <h6
-        className="border-b-2 pb-[7px] text-[11.5px] font-bold uppercase tracking-[0.12em] text-ink"
+      <div
+        className="flex flex-wrap items-center justify-between gap-x-[12px] gap-y-[8px] border-b-2 pb-[7px]"
         style={{ borderColor: hue }}
       >
-        {title}
-      </h6>
+        <h6 className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-ink">{title}</h6>
+        {action}
+      </div>
       <div className="mt-[12px]">
         {empty ? (
           <p className="text-[12.5px] italic leading-[1.55] text-faint">{copy.soon}</p>
@@ -113,6 +119,8 @@ function EncounterCard({
 
 function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
   const { sweaty } = useHandbook();
+  const best = encounterBis[e.name];
+  const simUrl = encounterSimUrl(e.name);
   const bullets = (lines: StrategyPhase['lines']) => (
     <ul className="flex flex-col gap-[8px]">
       {lines
@@ -133,8 +141,7 @@ function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
               />
             )}
             <span>
-              {/* Build names (Death Mark, Mutilate) aren't links here, just the spec's name. */}
-              {l.text.startsWith('Optimal Spec:') ? l.text : <WowheadText text={l.text} />}
+              <WowheadText text={l.text} />
             </span>
           </li>
         ))}
@@ -189,6 +196,39 @@ function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
           </div>
         </EncounterCard>
       </div>
+      {best && (
+        <EncounterCard
+          title={copy.bestSpec(best.spec)}
+          hue={hue}
+          empty={false}
+          action={
+            simUrl && (
+              <a
+                href={simUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex shrink-0 items-center gap-[6px] rounded-[7px] border border-line px-[10px] py-[5px] text-[12px] font-semibold leading-none text-mute transition-colors hover:border-accent hover:bg-accent-dim hover:text-accent"
+              >
+                {copy.viewSim}
+                <span aria-hidden="true">↗</span>
+                <span className="sr-only">{copy.viewSimLabel(e.name)}</span>
+              </a>
+            )
+          }
+        >
+          <p className="mb-[12px] text-[12.5px] leading-[1.55] text-prose">{copy.bestSpecNote}</p>
+          {best.note && (
+            <div className="mb-[12px]">
+              <Tip label={copy.noteLabel}>
+                <WowheadText text={best.note} />
+              </Tip>
+            </div>
+          )}
+          <div tabIndex={0} role="region" aria-label={copy.bestSpecTable(e.name)} className="table-scroll">
+            <GearTable items={best.gear} label={copy.bestSpecTable(e.name)} />
+          </div>
+        </EncounterCard>
+      )}
       <EncounterCard title={copy.gear} hue={hue} empty={e.gear.length === 0}>
         <p className="mb-[12px] text-[12.5px] leading-[1.55] text-prose">{copy.gearNote}</p>
         <ul className="flex flex-wrap items-center gap-x-[20px] gap-y-[10px]">

@@ -30,6 +30,7 @@ src/
     talent-trees.json        Rogue talent trees from Wowhead's calculator (`npm run talents`)
     gathering.json           per-zone Mining/Herbalism/Skinning requirements for the Gathering Reference Tool (`npm run gathering -- <export.json>`)
     raceSims.json            Race-by-build sim results for the Races chart (`npm run race-sims -- <export.json>`)
+    raidSims.json            WoWSims settings per raid encounter, behind each Best Spec card's View on WoWSims button
     searchIndex.ts           ~126-entry command palette index
   state/HandbookProvider.tsx all page state, scroll-spy, keyboard, persistence
   components/shell/          sidebar, mobile bar, drawer, palette, spec bar, top tabs
