@@ -1,0 +1,99 @@
+siml 1
+spec rogue
+talents "005320012-320002-025210231321101151"
+
+settings:
+  name "Player"
+  race undead
+  profession1 engineering
+  reaction_time 100ms
+  distance_from_target 5
+  healing_model()
+  healing_settings(group_size=10)
+
+gear:
+  head       thaloruun_crown_of_the_wild_king + lesser_arcane_amalgamation_1508
+  neck       eskhandars_collar + necklace_agility
+  shoulder   grimstitch_spaulders_ilvl65
+  back       eskhandars_pelt + cloak_agility
+  chest      grimstitch_chestpiece + chest_greater_stats
+  wrist      destructive_bindings + bracer_agility_7656
+  hands      grimstitch_gloves_ilvl65 + gloves_greater_agility
+  waist      moonsplitter_cord
+  legs       grimstitch_pants_ilvl65 + lesser_arcane_amalgamation_1508
+  feet       grimstitch_boots_ilvl65 + boots_speed
+  finger1    band_of_fallen_ambition
+  finger2    loop_of_lingering_echoes
+  trinket1   heart_of_wyrmthalak
+  trinket2   cleansed_vilebranch_medallion
+  main_hand  deathbringer + weapon_crusader
+  off_hand   eskhandars_left_claw + weapon_crusader
+  ranged     wraithfang_knives
+  bonus_stats()
+
+item_swap: prepull_bonus_stats()
+
+consumables:
+  flask flask_of_natural_precision
+  food swiftstrike_steak
+  conjured thistle_tea
+  explosive saf_t_clever_dynamite
+  mh_imbue elemental_sharpening_stone
+  oh_imbue elemental_sharpening_stone
+  extra ground_scorpok_assay,
+      juju_power,
+      goblin_sapper_charge,
+      rumsey_rum_black_label,
+      dragonbreath_chili,
+      oil_of_immolation
+  elixir juju_might,
+      elixir_of_the_mongoose,
+      elixir_of_the_phalanx,
+      greater_arcane_elixir,
+      elixir_of_fire_power,
+      elixir_of_minor_force
+  mh_weapon_imbue deadly_poison_iv
+  oh_weapon_imbue instant_poison_vi
+  offensive_pot major_frenzy_potion
+
+buffs:
+  greater_blessing_of_kings
+  greater_blessing_of_might 1
+
+party_buffs:
+
+raid_buffs:
+  mark_of_the_wild, power_word_fortitude
+  strength_of_earth_totem 1
+  grace_of_air_totem 1
+  windfury_totem
+  battle_shout 1
+  leader_of_the_pack, moonkin_aura
+
+debuffs:
+  curse_of_elements, curse_of_recklessness, faerie_fire, sunder_armor, gift_of_arthas, armor_shatter
+
+encounter:
+  duration 120
+  duration_variation 5
+  execute_proportion_20 0.2
+  execute_proportion_35 0.35
+  targets(id=31146,
+      name="Raid Target",
+      level=63,
+      stats(attack_power=337.47, armor=3731, health=1428900),
+      min_base_damage=5085.15,
+      damage_spread=0.116,
+      swing_speed=3,
+      parry_haste,
+      can_crush,
+      creature_melee_damage_mod=1.05)
+  area_types forest_grassland, mountainous
+  zone_id 16597
+  season winter
+
+simple:
+  start_in_stealth
+  cooldowns()
+
+cooldowns:
