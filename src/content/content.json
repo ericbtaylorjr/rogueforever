@@ -243,10 +243,10 @@
       "note": "450 to 750 Fire damage to everything nearby, and 375 to 625 to you. 5 minute cooldown. Requires Engineering (205)."
     },
     {
-      "n": "SAF-T Clever Dynamite",
+      "n": "Dense Dynamite",
       "s": true,
       "k": "Engineering",
-      "note": "340 to 460 Fire damage in a 5 yard radius. 1 minute cooldown, so it can be used on every pull."
+      "note": "340 to 460 Fire damage in a 5 yard radius. 1 minute cooldown, so it can be used on every pull. Requires Engineering (250)."
     },
     {
       "n": "Dense Sharpening Stone",
@@ -308,13 +308,19 @@
       "n": "Potion of Beast Slaying",
       "s": true,
       "k": "Potion",
-      "note": "+180 attack power against Beasts for 5 minutes. Requires level 40."
+      "note": "+180 attack power against Beasts for 5 minutes. Requires level 40. Drink it 2 minutes before the pull, so the shared potion cooldown is ready again when the fight starts."
     },
     {
       "n": "Potion of Demon Slaying",
       "s": true,
       "k": "Potion",
-      "note": "+180 attack power against Demons for 5 minutes. Requires level 40."
+      "note": "+180 attack power against Demons for 5 minutes. Requires level 40. Drink it 2 minutes before the pull, so the shared potion cooldown is ready again when the fight starts."
+    },
+    {
+      "n": "Potion of Elemental Purging",
+      "s": true,
+      "k": "Potion",
+      "note": "+105 spell damage against Elementals for 5 minutes. Requires level 40. Drink it 2 minutes before the pull, so the shared potion cooldown is ready again when the fight starts."
     },
     {
       "n": "Troll's Blood Elixir",
@@ -2930,7 +2936,7 @@
   "changelog": [
     {
       "date": "Dec 21st, 2026",
-      "text": "Added confirmed mob sub-types (Elf, Winged, Plant and so on) to Mob type for raid encounters in Barrow Deeps and Hyjal Summit, based on Warcraft Logs data. Any we aren't fully confident in are marked Tentative, and bosses where we couldn't find a sub-type are unchanged. Added Secare'alas, Edge of Shattering Skies to Gear to consider for Ravus and Darlissa, Umbrinoth, Sylvestris Dusksong and The Wild King, since its bonus also applies to Winged enemies. Added Bolt's Charged Eyeball for Gharalis the Abyssal, since it deals triple damage to Dinosaurs. Removed the unused Value column from Rogue Drops. Fixed the page being slightly wider than the screen on phones. Updated the Best in Slot gear for every end game build: the wrists are now Destructive Bindings, Loop of Lingering Echoes is now Ring 2 for Combat Venom and both Hemo builds, Combat Venom also has a new neck, main hand and off hand, and Combat Backstab now uses Cleansed Vilebranch Medallion for Trinket 2. Everything replaced is listed as an alternative. Refreshed the gear lists for every leveling build with newly sourced items, including drops from the new dungeons, and a better spread of quest rewards from level 21 onward."
+      "text": "Added confirmed mob sub-types (Elf, Winged, Plant and so on) to Mob type for raid encounters in Barrow Deeps and Hyjal Summit, based on Warcraft Logs data. Any we aren't fully confident in are marked Tentative, and bosses where we couldn't find a sub-type are unchanged. Added Secare'alas, Edge of Shattering Skies to Gear to consider for Ravus and Darlissa, Umbrinoth, Sylvestris Dusksong and The Wild King, since its bonus also applies to Winged enemies. Added Bolt's Charged Eyeball for Gharalis the Abyssal, since it deals triple damage to Dinosaurs. Removed the unused Value column from Rogue Drops. Replaced SAF-T Clever Dynamite with Dense Dynamite in Consumables (still sweaty), added Potion of Elemental Purging (sweaty), and the Beast Slaying, Demon Slaying and Elemental Purging potions now say to drink them 2 minutes before the pull, so the shared potion cooldown is ready when the fight starts. Fixed the page being slightly wider than the screen on phones. Updated the Best in Slot gear for every end game build: the wrists are now Destructive Bindings, Loop of Lingering Echoes is now Ring 2 for Combat Venom and both Hemo builds, Combat Venom also has a new neck, main hand and off hand, and Combat Backstab now uses Cleansed Vilebranch Medallion for Trinket 2. Everything replaced is listed as an alternative. Refreshed the gear lists for every leveling build with newly sourced items, including drops from the new dungeons, and a better spread of quest rewards from level 21 onward."
     },
     {
       "date": "Dec 20th, 2026",

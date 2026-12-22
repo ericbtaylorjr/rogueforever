@@ -69,8 +69,8 @@
     "icon": "spell_fire_selfdestruct",
     "kind": "item"
   },
-  "SAF-T Clever Dynamite": {
-    "id": 260814,
+  "Dense Dynamite": {
+    "id": 18641,
     "icon": "inv_misc_bomb_06",
     "kind": "item"
   },
@@ -132,6 +132,11 @@
   "Potion of Demon Slaying": {
     "id": 9224,
     "icon": "inv_potion_27",
+    "kind": "item"
+  },
+  "Potion of Elemental Purging": {
+    "id": 250954,
+    "icon": "inv_alchemy_80_potion02blue",
     "kind": "item"
   },
   "Troll's Blood Elixir": {
@@ -717,6 +722,11 @@
   "item:278977": {
     "id": 278977,
     "icon": "inv_bracer_leather_raiddruidhyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:278948": {
+    "id": 278948,
+    "icon": "inv_bracer_01",
     "kind": "item"
   },
   "item:278215": {
@@ -1402,11 +1412,6 @@
   "item:278488": {
     "id": 278488,
     "icon": "inv_helm_armor_wildkingc60_d_01",
-    "kind": "item"
-  },
-  "item:278948": {
-    "id": 278948,
-    "icon": "inv_bracer_01",
     "kind": "item"
   },
   "item:280212": {
