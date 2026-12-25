@@ -38,6 +38,8 @@ const PRESETS = {
   'Subtlety Hemo': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
   'Subtlety Death Mark': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
   'Death Mark with Slice': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
+  // The build's own talents, since Dec 25 2026 ("with Slice" is now a different build).
+  'Death Mark no Slice': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
   'Hemo Seal Fate': { id: 'assassination_hemo_seal_fate', name: 'Assassination Hemo Seal Fate', build: 'assassination/hemo-seal-fate' },
 };
 
@@ -89,8 +91,8 @@ function buildLinks() {
 
 /** → { generated, durations, races: [{name, raw}], specs: [{ id, name, sims: { [d]: { [raceName]: { dps?, pct?, link? } } } }] } */
 function fromCsv(path) {
-  // The export tags each setting with its poison order, e.g. "Undead (DP/IP)"; the race is what the chart needs.
-  const rows = parseCsv(readFileSync(path, 'utf8')).map((r) => ({ ...r, settings: r.settings.replace(/\s*\((?:DP|IP)\/(?:DP|IP)\)$/, '') }));
+  // The export tags each setting with its poison order, e.g. "Undead (DP/IP)" or "Undead / DP/IP / Full Buffs"; the race is what the chart needs.
+  const rows = parseCsv(readFileSync(path, 'utf8')).map((r) => ({ ...r, settings: r.settings.replace(/\s*(?:\((?:DP|IP)\/(?:DP|IP)\)|\/ (?:DP|IP)\/(?:DP|IP)(?: \/ .*)?)$/, '') }));
   if (!rows.length || !('dps' in rows[0]) || !('settings' in rows[0])) {
     throw new Error('This CSV needs the columns talents, duration, settings (race) and dps.');
   }

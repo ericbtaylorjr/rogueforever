@@ -26,6 +26,7 @@ const PRESETS = {
   'Subtlety Hemo': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
   'Subtlety Death Mark': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
   'Death Mark with Slice': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
+  'Death Mark no Slice': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
   'Hemo Seal Fate': { id: 'assassination_hemo_seal_fate', name: 'Assassination Hemo Seal Fate', build: 'assassination/hemo-seal-fate' },
 };
 const warn = (m) => console.warn(`! ${m}`);
@@ -71,8 +72,8 @@ function buildLinks() {
   return out;
 }
 
-// The export tags the race with its poison order, e.g. "Undead (DP/IP)"; the race is what the table needs.
-const rows = parseCsv(readFileSync(src, 'utf8')).map((r) => ({ ...r, settings: (r.settings ?? '').replace(/\s*\((?:DP|IP)\/(?:DP|IP)\)$/, '') }));
+// The export tags the race with its poison order, e.g. "Undead (DP/IP)" or "Undead / DP/IP / Full Buffs"; the race is what the table needs.
+const rows = parseCsv(readFileSync(src, 'utf8')).map((r) => ({ ...r, settings: (r.settings ?? '').replace(/\s*(?:\((?:DP|IP)\/(?:DP|IP)\)|\/ (?:DP|IP)\/(?:DP|IP)(?: \/ .*)?)$/, '') }));
 if (!rows.length || !('dps' in rows[0]) || !('talents' in rows[0]) || !('duration' in rows[0])) {
   throw new Error('This CSV needs the columns talents, duration and dps.');
 }

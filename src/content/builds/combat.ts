@@ -251,7 +251,7 @@ export const combat: Build[] = [
       offHand: [weapons.flurryAxe, 'crusader'],
       // Everything Assassination Mutilate lists too, without listing Bonescraper twice.
       offHandAlternatives: [...combatOffHandAlternatives, ...mutilateOffHandAlternatives.filter((a) => !combatOffHandAlternatives.some((c) => c.itemId === a.itemId))],
-      bis: { build: 'other', neck: 'locket', rings: ['fallenAmbition', 'loop'], trinket: 'vilebranchMedallion', mainHand: 'deathbringer', offHand: 'rumination' },
+      bis: { build: 'other', neck: 'locket', rings: ['fallenAmbition', 'loop'], trinket: 'vilebranchMedallion', mainHand: 'quelshalla', offHand: 'rumination' },
     }),
     rotation: venomRotation,
   },

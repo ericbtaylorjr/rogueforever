@@ -32,7 +32,7 @@ const elementalSlayer = { enchant: 'Lesser Elemental Slayer', enchantSpellId: 13
 
 interface BossGear {
   trinkets: [Piece, Piece];
-  /** Defaults to Deathbringer with Crusader. */
+  /** Defaults to Quel'Shalla, the Perfect Darkness with Crusader. */
   mainHand?: GearItem;
   /** Defaults to Eskhandar's Left Claw with +15 Agility. */
   offHand?: GearItem;
@@ -51,20 +51,19 @@ const gearFor = (b: BossGear): GearItem[] => {
     { slot: 'Ring 2', ...bisRings.loop },
     { slot: 'Trinket 1', ...b.trinkets[0] },
     { slot: 'Trinket 2', ...b.trinkets[1] },
-    b.mainHand ?? weaponWith('Main hand', bisWeapons.deathbringer, 'crusader'),
+    b.mainHand ?? weaponWith('Main hand', bisWeapons.quelshalla, 'crusader'),
     b.offHand ?? weaponWith('Off hand', bisWeapons.leftClaw, 'agility'),
     { slot: 'Ranged', ...(b.ranged ?? bisAlt.hornbow) },
   ];
 };
 
-const knucklebreaker = weaponWith('Main hand', bisAlt.knucklebreaker, 'crusader');
 const abyssWrists: GearItem = { ...bisPieces.wrists, ...bisAlt.bandsOfTheAbyss };
 
-const humanoid = gearFor({ trinkets: [royalSeal, rune], mainHand: knucklebreaker });
-const humanoidMaelstrom = gearFor({ trinkets: [royalSeal, maelstrom], mainHand: knucklebreaker });
+const humanoid = gearFor({ trinkets: [royalSeal, rune] });
+const humanoidMaelstrom = gearFor({ trinkets: [royalSeal, maelstrom] });
 const beast = gearFor({ trinkets: [wildGodsFavor, maelstrom], ranged: houndmastersRifle });
 const dragonkin = gearFor({ trinkets: [maelstrom, rune], ranged: bisAlt.javelin });
-const heartMaelstrom = gearFor({ trinkets: [heart, maelstrom] });
+const demon = gearFor({ trinkets: [bisTrinkets.rightTusk, maelstrom] });
 
 interface EncounterBis {
   spec: string;
@@ -74,10 +73,6 @@ interface EncounterBis {
 }
 
 const hemo = (gear: GearItem[], note?: string): EncounterBis => ({ spec: 'Subtlety Hemo Death Mark', gear, note });
-
-/** Delete once both proc rates are verified and simulated. */
-const demonWeapons =
-  "Right Tusk of Umbrinoth and Quel'Shalla, the Perfect Darkness are not currently included due to unconfirmed proc rates, but are very likely Best in Slot. They will be added once their proc rates are verified, if they are Best in Slot.";
 
 /** Keyed by encounter name in content.json. */
 export const encounterBis: Record<string, EncounterBis | undefined> = {
@@ -94,11 +89,11 @@ export const encounterBis: Record<string, EncounterBis | undefined> = {
       offHand: weaponWith('Off hand', bisWeapons.felstriker, 'crusader'),
     }),
   },
-  Amethrax: hemo(heartMaelstrom),
+  Amethrax: hemo(gearFor({ trinkets: [heart, maelstrom] })),
   "Del'lynar Songwood": hemo(humanoidMaelstrom),
-  'Ravus and Darlissa': hemo(heartMaelstrom, demonWeapons),
+  'Ravus and Darlissa': hemo(demon),
   'Sonya Darkhallow': hemo(humanoidMaelstrom),
-  Umbrinoth: hemo(heartMaelstrom, demonWeapons),
+  Umbrinoth: hemo(demon),
   // Hyjal Summit
   Bandalar: hemo(humanoid),
   'Ancient of Decay': hemo(gearFor({ trinkets: [maelstrom, rune] })),

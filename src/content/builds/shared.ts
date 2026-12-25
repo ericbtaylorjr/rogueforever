@@ -498,11 +498,13 @@ export const bisWeapons = {
   leftClaw: { itemId: 18202, name: "Eskhandar's Left Claw", quality: 'epic', source: 'Bandalar, Summit Guardian (Hyjal Summit)' },
   deathbringer: { itemId: 17068, name: 'Deathbringer', quality: 'epic', source: "Onyxia (Onyxia's Lair)" },
   razor: { itemId: 272596, name: "Premier High Warlord's Razor", quality: 'epic', source: 'PvP (Rank 14)' },
+  quelshalla: { itemId: 276786, name: "Quel'Shalla, the Perfect Darkness", quality: 'epic', source: 'Sonya Darkhallow (Barrow Deeps, quest)' },
 } as const satisfies Record<string, Piece>;
 
 export const bisTrinkets = {
   vilebranchMedallion: trinketAlternatives.find((a) => a.itemId === 270275) as GearAlternative,
   maelstrom: { itemId: 19289, name: 'Darkmoon Card: Maelstrom', quality: 'epic', source: 'Quest: Darkmoon Elementals Deck' },
+  rightTusk: { itemId: 280573, name: 'Right Tusk of Umbrinoth', quality: 'epic', source: 'Umbrinoth (Barrow Deeps)' },
 } as const satisfies Record<string, Piece>;
 
 export const wraithfangKnives: GearItem = { slot: 'Ranged', itemId: 278260, name: 'Wraithfang Knives', quality: 'epic', source: 'Time-Lost Battalion (Hyjal Summit)' };
@@ -594,6 +596,7 @@ const bisAlternatives: Record<string, AltRule[]> = {
   'Ring 2': [{ item: bisAlt.loop }, { item: bisAlt.uncertainCircle }, { item: bisAlt.donJulios }, { item: bisAlt.wardensSignet }],
   'Trinket 1': [{ item: bisAlt.battleChicken }, { item: bisAlt.runeGuardCaptain }, { item: bisAlt.vilebranchMedallion }],
   'Main hand': [
+    { item: bisWeapons.deathbringer, not: ['mutilate', 'backstab'] },
     { item: bisAlt.rumination, not: ['mutilate', 'backstab'] },
     { item: bisAlt.knucklebreaker, not: ['mutilate', 'backstab'] },
     { item: bisAlt.edgeOfObsession, only: ['mutilate', 'backstab'] },
