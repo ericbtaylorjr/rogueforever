@@ -15,8 +15,6 @@ const LIGHT_SURFACES = ['#cbb386', '#eee1b9'];
 
 /** Lightest dark-theme surface text sits on, across all intensities (subtle panel2). */
 const DARK_SURFACES = ['#1e1e26'];
-/** The holiday theme's lightest surface (its panel2), a little lighter than the dark theme's. */
-export const CHRISTMAS_SURFACES = ['#18402b'];
 
 const toRgb = (hex: string): [number, number, number] => {
   const h = hex.replace('#', '');
@@ -100,7 +98,7 @@ export function readableOnLight(hex: string, min = 4.5): string {
   return out;
 }
 
-/** Lighten `hex` (keeping its hue) until it reaches `min`:1 on every dark surface. */
+/** Lighten `hex` (keeping its hue) until it reaches `min`:1 on every dark surface. Seasonal themes pass their own (lib/seasons.ts). */
 export function readableOnDark(hex: string, min = 4.5, surfaces: string[] = DARK_SURFACES): string {
   if (!/^#[0-9a-f]{3,6}$/i.test(hex)) return hex;
   const key = `dark|${surfaces.join()}|${hex}|${min}`;

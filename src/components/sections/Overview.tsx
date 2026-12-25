@@ -3,7 +3,7 @@ import { hero } from '../../content/copy';
 import { links, wowsimsLink } from '../../content/links';
 import { useHandbook } from '../../state/HandbookProvider';
 import { useTheme } from '../../state/ThemeProvider';
-import { Flake } from '../shell/Christmas';
+import { decorFor } from '../shell/seasonalDecor';
 import { LinkedText } from '../ui/LinkedText';
 import { StarIcon } from '../ui/StarIcon';
 import { XIcon, YouTubeIcon } from '../ui/SocialIcons';
@@ -42,8 +42,10 @@ function PoisonDrip() {
   );
 }
 
-/** The holiday theme's version of PoisonDrip: snowflakes drift off the candy-cane rule instead. */
-function SnowDrip() {
+type HeroDrop = NonNullable<ReturnType<typeof decorFor>>['HeroDrop'];
+
+/** A seasonal theme's version of PoisonDrip: snowflakes or stars drift off the rule instead. */
+function SeasonalDrip({ Drop }: { Drop: HeroDrop }) {
   return (
     <div className="relative mt-[22px] h-[22px] w-full max-w-[520px]" aria-hidden="true">
       <TaperedRule className="absolute left-0 top-0" />
@@ -52,7 +54,7 @@ function SnowDrip() {
         { left: '38%', cls: 'animate-flake-slow' },
         { left: '61%', cls: 'animate-flake' },
       ].map((d) => (
-        <Flake key={d.left} className={`xmas-hero-flake absolute top-[3px] ${d.cls}`} style={{ left: d.left }} />
+        <Drop key={d.left} className={`decor-hero-drop absolute top-[3px] ${d.cls}`} style={{ left: d.left }} />
       ))}
     </div>
   );
@@ -113,7 +115,7 @@ function CuratorNote() {
 
 export function Overview() {
   const { jump } = useHandbook();
-  const { theme } = useTheme();
+  const decor = decorFor(useTheme().theme);
 
   return (
     <section
@@ -131,7 +133,7 @@ export function Overview() {
         </span>
       </h1>
 
-      {theme === 'christmas' ? <SnowDrip /> : <PoisonDrip />}
+      {decor ? <SeasonalDrip Drop={decor.HeroDrop} /> : <PoisonDrip />}
 
       <div className="mt-[26px] grid gap-[26px] hero:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div>

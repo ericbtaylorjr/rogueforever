@@ -131,7 +131,7 @@ authored them in markup.
 ## Accessibility
 
 Target: WCAG 2.2 AA. Last audited 8 December 2026 with axe-core 4.14.1 (0 violations at 1440px
-and 390px, in the dark, light and holiday themes, on three level 60 builds and three leveling builds)
+and 390px, in the dark, light and holiday themes (New Year's is audited too since 25 December), on three level 60 builds and three leveling builds)
 and an 81-stop keyboard walk (every stop shows a focus ring), both from `npm run audit:a11y` (see
 Auditing). Two things came up: the Pre-raid BiS table's scroll area (`overflow-x-auto`, wider than a
 phone) had no keyboard access (axe `scrollable-region-focusable`), so its wrapper, and the race chart's,
@@ -312,22 +312,39 @@ npm run audit:security                                # CSP, dependencies, patte
 
 **Holiday theme (`data-theme="christmas"`).** A dark pine-green theme with candy-cane red, snowfall,
 string lights, a Santa hat on the logo, holly after section titles and snowflakes instead of the hero's
-poison drips. It is the default for a visitor who hasn't chosen yet (28 Nov 2026 onwards); the toggle cycles
-dark → holiday → light → dark, and its icon is the destination, so in dark mode it is a snowflake that
-pulses frost three times (a 5 second cap, WCAG 2.2.2) and then rests with a faint glow. Palette and decorations live in
+poison drips. It runs 1 to 25 December. Palette and decorations live in
 `styles/index.css` (every text token is ≥4.5:1 on all three greens, checked with the maths in
-`lib/tone.ts`; `tone()` uses `CHRISTMAS_SURFACES`); the snow, lights, hat and flake are in
+`lib/tone.ts`; `tone()` uses the theme's `surface` in `lib/seasons.ts`); the snow, lights, hat and flake are in
 `components/shell/Christmas.tsx`. The decorations are `aria-hidden` and `pointer-events: none`, reduced
-motion removes the snow, and a round button bottom-right pauses the snow and lights (`rc:snow`).
-To take it out, delete `Christmas.tsx`, the `christmas` block in `styles/index.css` and the `christmas`
-entries in `ThemeProvider.tsx`, `theme-init.js`, `lib/theme.ts` and `ThemeToggle.tsx`.
+motion removes the snow, and a round button bottom-right (`MotionToggle.tsx`, shared by every seasonal theme)
+pauses the decorations (`rc:snow`).
 
-The holiday theme is the default; dark and light are one toggle press away (light is a papyrus "bounty letter"). Which one you get: a choice made
-with the sidebar toggle (`localStorage['rc:theme']`, saved as `<theme>@<tag>` and kept for every later visit, so someone who switches away is never
-switched back) → the holiday theme. A saved choice only counts while its tag (`CHOICE_TAG` in `ThemeProvider.tsx` and the matching string in `theme-init.js`, currently `xmas26`) is the current one, so bumping the tag shows everyone the default once more without losing choices made afterwards. The device's `prefers-color-scheme` is no longer consulted. `src/theme-init.js` (inlined into `index.html` at build, allowed by its CSP hash) resolves this before
-first paint (no flash) and `src/state/ThemeProvider.tsx` owns it afterwards; both write
-`data-theme` on `<html>`. To go back to following the device, restore the `prefers-color-scheme` lookup in both
-(see git history before this change).
+**New Year theme (`data-theme="newyear"`).** A midnight-blue sky with champagne gold: fireworks, twinkling
+stars, balloons, pennants that spell the new year, a glinting gold party hat on the logo, clinking glasses
+after section titles and gold stars falling off the hero's rule. It runs 26 December to 14 January. The
+decorations are in `components/shell/NewYear.tsx`; reduced motion leaves only still stars and the pennants.
+
+**Seasonal themes run on dates.** `src/lib/seasons.ts` is the one table of them: id, first and last day (the
+visitor's local date), browser colour and lightest surface. All of them follow the same rules:
+
+- A seasonal theme can only be picked on its dates. The toggle cycles dark → seasonal → light → dark while one
+  is running and dark ↔ light otherwise. Its icon is the destination; a seasonal one pulses three times (a
+  5 second cap, WCAG 2.2.2) and then rests with a faint glow.
+- On its first day it becomes the default for everyone, whatever they had before, once a year. Changing the
+  theme saves a choice for the rest of that season.
+- When it ends, visitors get the last light or dark they picked, else their device's `prefers-color-scheme`,
+  else dark. A tab left open past the date catches up when it's next looked at.
+
+A choice is saved in `localStorage['rc:theme']` as `<theme>@<season key>@<last light or dark>`. The key names
+the season and the year it started in (`xmas26`, `newyear26`), and a choice counts during a season only if its
+key matches, which is what makes the default come back once a year. `src/theme-init.js` (inlined into
+`index.html` at build with the season table filled in, allowed by its CSP hash) resolves this before first
+paint (no flash) and `src/state/ThemeProvider.tsx` owns it afterwards; both write `data-theme` on `<html>`.
+
+To add one: a row in `lib/seasons.ts`, a palette block in `styles/index.css`, its decorations in
+`components/shell/seasonalDecor.tsx`, an icon in `ThemeToggle.tsx` plus its `.season-<id>` colour, a label in
+`content/copy.ts`, and a date in `scripts/audit/a11y.mjs`. TypeScript flags a missing decoration or label. To preview one early,
+add `?date=2026-12-28` to the dev server's URL (ignored in the built site).
 
 - **Tokens, not hex.** Every colour comes from a CSS variable defined twice in
   `styles/index.css` (`:root` = dark, `:root[data-theme="light"]` = light). Tints are

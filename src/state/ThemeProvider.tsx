@@ -8,9 +8,11 @@ import {
   type ReactNode,
 } from 'react';
 import { track } from '../lib/analytics';
-import { CHRISTMAS_SURFACES, readableOnDark, readableOnLight } from '../lib/tone';
+import { SEASONS, currentSeason, type Season, type SeasonId } from '../lib/seasons';
+import { readableOnDark, readableOnLight } from '../lib/tone';
 
-export type Theme = 'light' | 'dark' | 'christmas';
+type PlainTheme = 'light' | 'dark';
+export type Theme = PlainTheme | SeasonId;
 
 interface ThemeState {
   theme: Theme;
@@ -21,70 +23,105 @@ interface ThemeState {
   tone: (hex: string, min?: number) => string;
 }
 
-const STORE_KEY = 'rc:theme';
 /**
- * A choice is saved as "<theme>@<tag>" and only honoured while its tag is this one. Bumping the tag makes
- * every visitor see DEFAULT_THEME once more; their next toggle press saves a choice under the new tag.
- * Keep it in sync with src/theme-init.js.
+ * A choice is saved as "<theme>@<season key>@<last light or dark>". During a season it only counts if it was
+ * made in that season (the key names the season and year), so each seasonal theme is everyone's default once
+ * a year. Keep the format and rules in sync with src/theme-init.js.
  */
-const CHOICE_TAG = 'xmas26';
-const META_COLOR: Record<Theme, string> = { dark: '#0B0B0D', light: '#EBDEB6', christmas: '#0B1F15' };
-/** Dark → holiday → light → dark. */
-const NEXT: Record<Theme, Theme> = { dark: 'christmas', christmas: 'light', light: 'dark' };
-/** What a first-time visitor gets. Any choice made with the toggle is stored and wins from then on. */
-const DEFAULT_THEME: Theme = 'christmas';
+const STORE_KEY = 'rc:theme';
+const PLAIN_COLOR: Record<PlainTheme, string> = { dark: '#0B0B0D', light: '#EBDEB6' };
+
+const isPlain = (t: string | undefined): t is PlainTheme => t === 'light' || t === 'dark';
+const seasonOf = (theme: Theme) => SEASONS.find((s) => s.id === theme);
+
+/** Dev server only: `?date=2026-12-28` shows the site as if it were that day. vite.config.ts does the same for theme-init.js. */
+const PREVIEW_DATE = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('date') : null;
+const seasonNow = () => currentSeason(PREVIEW_DATE ? new Date(`${PREVIEW_DATE}T12:00:00`) : new Date());
 
 const Ctx = createContext<ThemeState | null>(null);
 
-/** A choice made with the toggle, if any. Anything else in storage is ignored. */
-function readStored(): Theme | null {
+function readStored(): string[] {
   try {
-    const [v, tag] = (localStorage.getItem(STORE_KEY) ?? '').split('@');
-    return tag === CHOICE_TAG && (v === 'light' || v === 'dark' || v === 'christmas') ? v : null;
+    return (localStorage.getItem(STORE_KEY) ?? '').split('@');
   } catch {
-    return null;
+    return [];
   }
 }
 
+/** The last light or dark the visitor picked, or null. */
+function storedPlain(): PlainTheme | null {
+  const [theme, , plain] = readStored();
+  return isPlain(theme) ? theme : isPlain(plain) ? plain : null;
+}
+
+/** What to show given what's saved and the season. The same decision as theme-init.js. */
+function resolveTheme(season: Season | null): Theme {
+  if (season) {
+    const [theme, key] = readStored();
+    return key === season.key && isPlain(theme) ? theme : season.id;
+  }
+  return storedPlain() ?? (window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+}
+
 function initialTheme(): Theme {
-  if (typeof document === 'undefined') return DEFAULT_THEME;
+  if (typeof document === 'undefined') return 'dark';
   // theme-init.js already resolved this before first paint; trust it so React can't disagree.
   const applied = document.documentElement.getAttribute('data-theme');
-  if (applied === 'light' || applied === 'dark' || applied === 'christmas') return applied;
-  return readStored() ?? DEFAULT_THEME;
+  if (applied && (isPlain(applied) || SEASONS.some((s) => s.id === applied))) return applied as Theme;
+  return resolveTheme(seasonNow());
+}
+
+/** Dark → seasonal theme, if one is running → light → dark. */
+function nextTheme(theme: Theme, season: Season | null): Theme {
+  if (theme === 'light') return 'dark';
+  return theme === 'dark' && season ? season.id : 'light';
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [season, setSeason] = useState(seasonNow);
   const [theme, setTheme] = useState<Theme>(initialTheme);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', META_COLOR[theme]);
+    const color = isPlain(theme) ? PLAIN_COLOR[theme] : seasonOf(theme)!.color;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
   }, [theme]);
 
+  // A tab left open past a season's first or last day catches up when the visitor comes back to it.
+  useEffect(() => {
+    const check = () => {
+      const now = seasonNow();
+      if (document.visibilityState !== 'visible' || now?.key === season?.key) return;
+      setSeason(now);
+      setTheme(resolveTheme(now));
+    };
+    document.addEventListener('visibilitychange', check);
+    return () => document.removeEventListener('visibilitychange', check);
+  }, [season]);
+
+  const next = nextTheme(theme, season);
+
   const toggleTheme = useCallback(() => {
-    const next = NEXT[theme];
+    const plain = isPlain(next) ? next : isPlain(theme) ? theme : (storedPlain() ?? '');
     try {
-      localStorage.setItem(STORE_KEY, `${next}@${CHOICE_TAG}`);
+      localStorage.setItem(STORE_KEY, `${next}@${season?.key ?? ''}@${plain}`);
     } catch {
       /* a preference, not a requirement */
     }
     setTheme(next);
     track('theme_toggle', { theme: next });
-  }, [theme]);
+  }, [theme, next, season]);
 
-  const value = useMemo<ThemeState>(
-    () => ({
+  const value = useMemo<ThemeState>(() => {
+    const surface = seasonOf(theme)?.surface;
+    const surfaces = surface ? [surface] : undefined;
+    return {
       theme,
-      next: NEXT[theme],
+      next,
       toggleTheme,
-      tone: (hex, min) =>
-        theme === 'light'
-          ? readableOnLight(hex, min)
-          : readableOnDark(hex, min, theme === 'christmas' ? CHRISTMAS_SURFACES : undefined),
-    }),
-    [theme, toggleTheme],
-  );
+      tone: (hex, min) => (theme === 'light' ? readableOnLight(hex, min) : readableOnDark(hex, min, surfaces)),
+    };
+  }, [theme, next, toggleTheme]);
 
   return <Ctx value={value}>{children}</Ctx>;
 }

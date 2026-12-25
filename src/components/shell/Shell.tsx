@@ -3,12 +3,13 @@ import { config } from '../../config';
 import { shell } from '../../content/copy';
 import { themeVars } from '../../lib/theme';
 import { useTheme } from '../../state/ThemeProvider';
-import { Garland, Snowfall } from './Christmas';
 import { CommandPalette } from './CommandPalette';
 import { ConsentBanner } from './ConsentBanner';
 import { Drawer } from './Drawer';
 import { MobileBar } from './MobileBar';
+import { MotionToggle } from './MotionToggle';
 import { PrivacyPolicy } from './PrivacyPolicy';
+import { decorFor } from './seasonalDecor';
 import { Sidebar } from './Sidebar';
 import { TopTabs } from './TopTabs';
 
@@ -19,6 +20,7 @@ import { TopTabs } from './TopTabs';
  */
 export function Shell({ children }: { children: ReactNode }) {
   const { theme } = useTheme();
+  const decor = decorFor(theme);
   const railNav = config.navLayout === 'sidebar';
 
   return (
@@ -38,12 +40,17 @@ export function Shell({ children }: { children: ReactNode }) {
         }`}
       >
         <div className="mx-auto max-w-[1180px] px-[15px] pb-[80px] sm:px-[22px] sm:pb-[120px] rail:px-[30px] wide:max-w-[1420px]">
-          {theme === 'christmas' && <Garland />}
+          {decor && <decor.Garland />}
           {children}
         </div>
       </main>
 
-      {theme === 'christmas' && <Snowfall />}
+      {decor && (
+        <>
+          <decor.Scene />
+          <MotionToggle />
+        </>
+      )}
       <ConsentBanner />
       <PrivacyPolicy />
       <CommandPalette />

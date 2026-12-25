@@ -1,8 +1,3 @@
-import { useEffect, useState } from 'react';
-import { theme as copy } from '../../content/copy';
-
-const STILL_KEY = 'rc:snow';
-
 /** Flakes with fixed, hand-picked numbers (no Math.random), so the snow looks the same on every render. */
 const FLAKES = Array.from({ length: 56 }, (_, i) => ({
   left: `${(i * 37 + 11) % 100}%`,
@@ -13,83 +8,30 @@ const FLAKES = Array.from({ length: 56 }, (_, i) => ({
   drift: `${((i % 2 ? 1 : -1) * (20 + ((i * 11) % 60))).toString()}px`,
 }));
 
-function PauseIcon({ playing }: { playing: boolean }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-      {playing ? (
-        <>
-          <rect x="2.5" y="2" width="3" height="10" rx="1" />
-          <rect x="8.5" y="2" width="3" height="10" rx="1" />
-        </>
-      ) : (
-        <path d="M3.5 1.8v10.4c0 .5.5.8.9.5l8-5.2c.4-.3.4-.8 0-1l-8-5.2c-.4-.3-.9 0-.9.5z" />
-      )}
-    </svg>
-  );
-}
-
 /**
- * The holiday theme's falling snow, plus a button to pause it and the lights (WCAG 2.2.2: moving
- * content that starts on its own and runs longer than five seconds needs a way to stop it).
- * Reduced-motion visitors get no snow at all (styles/index.css) and the lights hold still.
+ * The holiday theme's falling snow. MotionToggle.tsx pauses it and the lights. Reduced-motion visitors get
+ * no snow at all (styles/index.css) and the lights hold still.
  */
 export function Snowfall() {
-  const [still, setStill] = useState(() => {
-    try {
-      return localStorage.getItem(STILL_KEY) === 'off';
-    } catch {
-      return false;
-    }
-  });
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('xmas-still', still);
-    return () => document.documentElement.classList.remove('xmas-still');
-  }, [still]);
-
-  const toggle = () => {
-    const next = !still;
-    setStill(next);
-    try {
-      if (next) localStorage.setItem(STILL_KEY, 'off');
-      else localStorage.removeItem(STILL_KEY);
-    } catch {
-      /* a preference, not a requirement */
-    }
-  };
-
   return (
-    <>
-      <div className="xmas-snow" aria-hidden="true">
-        {FLAKES.map((f, i) => (
-          <span
-            key={i}
-            className="xmas-flake"
-            style={
-              {
-                '--l': f.left,
-                '--s': `${f.size}px`,
-                '--o': f.opacity,
-                '--d': `${f.duration}s`,
-                '--dl': `${f.delay}s`,
-                '--x': f.drift,
-              } as React.CSSProperties
-            }
-          />
-        ))}
-      </div>
-      <button
-        type="button"
-        onClick={toggle}
-        aria-pressed={still}
-        aria-label={still ? copy.playSnow : copy.pauseSnow}
-        title={still ? copy.playSnow : copy.pauseSnow}
-        className="fixed right-[14px] bottom-[calc(14px+env(safe-area-inset-bottom,0px))] z-[48] grid size-[38px] place-items-center rounded-full border border-line text-mute transition-colors hover:border-accent hover:text-accent"
-        style={{ background: 'var(--surface-pop)' }}
-      >
-        <PauseIcon playing={!still} />
-      </button>
-    </>
+    <div className="xmas-snow" aria-hidden="true">
+      {FLAKES.map((f, i) => (
+        <span
+          key={i}
+          className="xmas-flake"
+          style={
+            {
+              '--l': f.left,
+              '--s': `${f.size}px`,
+              '--o': f.opacity,
+              '--d': `${f.duration}s`,
+              '--dl': `${f.delay}s`,
+              '--x': f.drift,
+            } as React.CSSProperties
+          }
+        />
+      ))}
+    </div>
   );
 }
 

@@ -5,21 +5,33 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { config } from './src/config.ts';
+import { SEASONS } from './src/lib/seasons.ts';
 
 /**
  * The pre-paint theme script (src/theme-init.js) is inlined into index.html so it doesn't
  * cost a render-blocking request, and allowed by its exact hash: any other inline script
  * is still refused. The hash is computed from the file at build time, so edits can't drift.
  */
-const themeInit = readFileSync(new URL('./src/theme-init.js', import.meta.url), 'utf8').trim();
+const themeInit = readFileSync(new URL('./src/theme-init.js', import.meta.url), 'utf8')
+  .trim()
+  // The script's own line, not the mention in its comment. Only what the script reads.
+  .replace('= __SEASONS__;', () => `= ${JSON.stringify(SEASONS.map(({ id, tag, start, end, color }) => ({ id, tag, start, end, color })))};`);
+if (!themeInit.includes('"start"')) throw new Error('src/theme-init.js no longer takes the season table');
 const themeInitHash = `'sha256-${createHash('sha256').update(themeInit).digest('base64')}'`;
 
 const inlineThemeInit = (): Plugin => ({
   name: 'inline-theme-init',
-  transformIndexHtml: (html) => {
+  transformIndexHtml: (html, ctx) => {
     const tag = '<script src="/theme-init.js"></script>';
     if (!html.includes(tag)) throw new Error('index.html no longer loads /theme-init.js');
-    return html.replace(tag, () => `<script>${themeInit}</script>`);
+    // Dev server only: ?date=2026-12-28 previews a seasonal theme (see PREVIEW_DATE in src/state/ThemeProvider.tsx).
+    const script = ctx.server
+      ? themeInit.replace(
+          'var now = new Date();',
+          "var d = new URLSearchParams(location.search).get('date'); var now = d ? new Date(d + 'T12:00:00') : new Date();",
+        )
+      : themeInit;
+    return html.replace(tag, () => `<script>${script}</script>`);
   },
 });
 

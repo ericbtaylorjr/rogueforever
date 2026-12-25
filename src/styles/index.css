@@ -269,10 +269,10 @@
 
 /* ---------------------------------------------------------------------------
    Holiday theme — a dark pine-green night with candy-cane red, snowfall and string lights.
-   Only ever chosen with the theme toggle (the snowflake it grows in dark mode), never applied for you.
+   Runs 1-25 December (src/lib/seasons.ts has the rules for every seasonal theme).
    Every text token clears 4.5:1 on all three green surfaces, including --panel2, the lightest
    (checked with the same contrast maths as src/lib/tone.ts): red accent 5.1:1, body copy 8.9:1+,
-   muted 8:1. `tone()` darkens/lightens content colours against #18402b (CHRISTMAS_SURFACES).
+   muted 8:1. `tone()` darkens/lightens content colours against #18402b (`surface` in lib/seasons.ts).
    The decorations (snow, lights, hat, holly) are aria-hidden and pointer-events: none.
 --------------------------------------------------------------------------- */
 :root[data-theme="christmas"] {
@@ -372,17 +372,19 @@
   mask-image: linear-gradient(90deg, #000 35%, transparent);
 }
 
-/* The toggle's frost: three pulses to say "something's here", then a faint resting glow. */
-.frost-btn {
-  color: #8fd8ff;
-  border-color: rgba(143, 216, 255, 0.55);
-  box-shadow: 0 0 9px rgba(143, 216, 255, 0.3);
+/* The toggle's seasonal glow (frost, or gold): three pulses to say "something's here", then a faint resting glow. */
+.season-btn {
+  color: rgb(var(--season-rgb));
+  border-color: rgba(var(--season-rgb), 0.55);
+  box-shadow: 0 0 9px rgba(var(--season-rgb), 0.3);
   animation: rc-frost 1.6s ease-out 3;
 }
-.frost-btn svg {
+.season-christmas { --season-rgb: 143, 216, 255; }
+.season-newyear { --season-rgb: 255, 215, 106; }
+.season-btn svg {
   transition: transform 500ms ease;
 }
-.frost-btn:hover svg {
+.season-btn:hover svg {
   transform: rotate(60deg);
 }
 
@@ -434,10 +436,192 @@
 .xmas-bulb-unit:nth-child(4n + 2) { --bulb: #5ee08a; }
 .xmas-bulb-unit:nth-child(4n + 3) { --bulb: #ffd56a; }
 .xmas-bulb-unit:nth-child(4n + 4) { --bulb: #8fd8ff; }
-/* "Pause the snow and lights": everything festive holds still. */
-.xmas-still .xmas-flake,
-.xmas-still .xmas-bulb-unit::after,
-.xmas-still .xmas-hero-flake {
+
+/* ---------------------------------------------------------------------------
+   New Year theme — a midnight-blue sky with champagne gold, fireworks, stars and balloons.
+   Runs 26 December to 14 January (src/lib/seasons.ts). Text tokens clear 4.5:1 on all three blues,
+   including --panel2, the lightest. The decorations (src/components/shell/NewYear.tsx) are aria-hidden
+   and pointer-events: none; each firework fades in and out once every 7+ seconds, far under the
+   three-flashes-a-second limit (WCAG 2.3.1).
+--------------------------------------------------------------------------- */
+:root[data-theme="newyear"] {
+  --accent: #ffd76a;
+  --accent-dim: rgba(255, 215, 106, 0.16);
+  --accent-ink: #231802;
+  --accent-rgb: 255, 215, 106;
+
+  --bg: #0a0f2a;
+  --panel: #131a3f;
+  --panel2: #1c2553;
+  --line: rgba(214, 222, 255, 0.17);
+
+  --ink: #fdf8ea;
+  --mute: #c3caea;
+  --faint: #aab3dc;
+  --dim: #a4add6;
+  --lede-ink: #e6e8f8;
+  --prose-ink: #d5d9f0;
+
+  --venom: #8ff0a4;
+  --venom-rgb: 143, 240, 164;
+  --sweat: #7fe3ff;
+  --sweat-rgb: 127, 227, 255;
+  --warn: #ffb48f;
+  --warn-rgb: 255, 180, 143;
+  --sky: #a5d8ff;
+  --sky-rgb: 165, 216, 255;
+  --amber: #ffc470;
+  --amber-rgb: 255, 196, 112;
+  --caution: #ffe583;
+  --caution-rgb: 255, 229, 131;
+  --bad: #ff9dac;
+  --bad-rgb: 255, 157, 172;
+
+  --glow: 0 0 44px -14px rgba(255, 215, 106, 0.55);
+  --tex: 0.4;
+
+  --surface-deep: #070b20;
+  --surface-pop: #0e1433;
+  --rail-a: #111839;
+  --rail-b: #080c22;
+  --bar-bg: rgba(8, 12, 34, 0.95);
+  --specbar-bg: rgba(16, 22, 54, 0.94);
+  --scrim: rgba(3, 5, 18, 0.76);
+  --scrim-soft: rgba(3, 5, 18, 0.74);
+  --hue-end: #070a1e;
+  --on-hue: #fdf8ea;
+  --scroll-thumb: #38447f;
+  --scroll-thumb-hover: #4a589c;
+}
+
+/* The glow of a show going off just out of frame: gold top-right, magenta bottom-left. */
+:root[data-theme="newyear"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255, 200, 80, 0.15), transparent 46%),
+    radial-gradient(ellipse at 20% 100%, rgba(214, 70, 170, 0.15), transparent 50%);
+}
+/* Cards get a gold foil edge. */
+:root[data-theme="newyear"] .panel,
+:root[data-theme="newyear"] .sheet {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 215, 106, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 14px 28px -20px #000;
+}
+:root[data-theme="newyear"] .t-h1,
+:root[data-theme="newyear"] .t-h2 {
+  text-shadow: 0 0 24px rgba(255, 215, 106, 0.3);
+}
+/* A pair of clinking glasses after every section title. */
+:root[data-theme="newyear"] .t-h2::after {
+  content: "";
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-left: 0.4em;
+  vertical-align: -0.1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round'%3E%3Cg transform='rotate(14 7 13)'%3E%3Cpath d='M4.5 9h5l-.6 5.500a1.9 1.9 0 0 1-3.8 0z' fill='%23ffd76a'/%3E%3Cpath d='M4.2 6h5.600l-.9 8.500a1.9 1.9 0 0 1-3.8 0zM7 16.500V21M5 21.500h4' stroke='%23fff1c4' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='rotate(-14 17 13)'%3E%3Cpath d='M14.5 9h5l-.6 5.500a1.9 1.9 0 0 1-3.8 0z' fill='%23ffd76a'/%3E%3Cpath d='M14.2 6h5.600l-.9 8.500a1.9 1.9 0 0 1-3.8 0zM17 16.500V21M15 21.500h4' stroke='%23fff1c4' stroke-width='1.2'/%3E%3C/g%3E%3Cpath d='M12 1v2.500M8.8 2l1 1.800M15.2 2l-1 1.8' stroke='%23ff8fc7' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* The hero's rule becomes a trail of gold glitter. */
+:root[data-theme="newyear"] .rule-taper {
+  height: 4px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #ffd76a 0 5px, #fff1c4 5px 7px, #e0a52e 7px 11px, #ffe9a8 11px 14px);
+  -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent);
+  mask-image: linear-gradient(90deg, #000 35%, transparent);
+}
+
+.ny-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ny-back { z-index: 0; }
+.ny-front { z-index: 44; }
+.ny-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff6dc;
+  box-shadow: 0 0 5px rgba(255, 241, 196, 0.8);
+  animation: rc-twinkle-deep 4s ease-in-out infinite;
+}
+.ny-burst {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+}
+.ny-front .ny-burst { opacity: 0.6; }
+/* The rocket climbs for the first fifth of the cycle, then the bloom opens where it stopped. */
+.ny-rocket {
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 50%;
+  width: 2px;
+  height: 26px;
+  border-radius: 2px;
+  background: linear-gradient(var(--c), transparent);
+  opacity: 0;
+  animation: rc-rocket var(--d) linear var(--dl) infinite;
+}
+.ny-bloom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: rc-bloom var(--d) linear var(--dl) infinite;
+}
+.ny-balloon {
+  position: absolute;
+  top: 100%;
+  opacity: 0.62;
+  animation: rc-balloon var(--d) linear var(--dl) infinite;
+}
+.ny-glint {
+  animation: rc-glint 2.4s ease-in-out infinite;
+}
+.ny-bunting {
+  display: flex;
+  height: 36px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ny-pennant {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 30px;
+  padding-top: 3px;
+  border-top: 2px solid #b98a2a;
+  text-align: center;
+  font: 800 14px/17px var(--font-brand);
+  color: #1a1230;
+  background: var(--flag);
+  background-clip: padding-box;
+  clip-path: polygon(0 0, 100% 0, 100% 2px, 90% 2px, 50% 100%, 10% 2px, 0 2px);
+}
+.ny-pennant:nth-child(4n + 1) { --flag: #ffd76a; }
+.ny-pennant:nth-child(4n + 2) { --flag: #ff8fc7; }
+.ny-pennant:nth-child(4n + 3) { --flag: #7fe3ff; }
+.ny-pennant:nth-child(4n + 4) { --flag: #c9a6ff; }
+
+/* Phones have no room beside the text, so half the balloons stay home. */
+@media (max-width: 639px) {
+  .ny-balloon:nth-of-type(even) {
+    display: none;
+  }
+}
+
+/* The pause button (src/components/shell/MotionToggle.tsx): everything festive holds still. */
+.decor-still :is(.xmas-flake, .xmas-bulb-unit, .decor-hero-drop, .ny-star, .ny-rocket, .ny-bloom, .ny-balloon, .ny-glint),
+.decor-still .xmas-bulb-unit::after {
   animation-play-state: paused;
 }
 
@@ -502,9 +686,9 @@
   100% { transform: translateY(16px); opacity: 0; }
 }
 @keyframes rc-frost {
-  0% { box-shadow: 0 0 0 0 rgba(143, 216, 255, 0.6), 0 0 9px rgba(143, 216, 255, 0.3); }
-  70% { box-shadow: 0 0 0 10px rgba(143, 216, 255, 0), 0 0 16px rgba(143, 216, 255, 0.65); }
-  100% { box-shadow: 0 0 0 0 rgba(143, 216, 255, 0), 0 0 9px rgba(143, 216, 255, 0.3); }
+  0% { box-shadow: 0 0 0 0 rgba(var(--season-rgb), 0.6), 0 0 9px rgba(var(--season-rgb), 0.3); }
+  70% { box-shadow: 0 0 0 10px rgba(var(--season-rgb), 0), 0 0 16px rgba(var(--season-rgb), 0.65); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--season-rgb), 0), 0 0 9px rgba(var(--season-rgb), 0.3); }
 }
 @keyframes rc-snow {
   0% { transform: translate3d(0, 0, 0); }
@@ -514,6 +698,33 @@
 @keyframes rc-twinkle {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.45; }
+}
+@keyframes rc-twinkle-deep {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.2; }
+}
+@keyframes rc-rocket {
+  0% { transform: translateY(42vh); opacity: 0; }
+  4% { opacity: 0.8; }
+  17% { opacity: 0.8; }
+  20%, 100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes rc-bloom {
+  0%, 19% { transform: scale(0.04); opacity: 0; animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); }
+  22% { opacity: 1; animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); }
+  38% { transform: scale(1); opacity: 0.9; animation-timing-function: ease-in; }
+  56%, 100% { transform: scale(1.06) translateY(16px); opacity: 0; }
+}
+@keyframes rc-balloon {
+  0% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  25% { transform: translate3d(var(--x), -35vh, 0) rotate(4deg); }
+  50% { transform: translate3d(0, -70vh, 0) rotate(-4deg); }
+  75% { transform: translate3d(var(--x), -105vh, 0) rotate(4deg); }
+  100% { transform: translate3d(0, -140vh, 0) rotate(-4deg); }
+}
+@keyframes rc-glint {
+  0%, 100% { transform: scale(0.2); opacity: 0; }
+  50% { transform: scale(1); opacity: 1; }
 }
 @keyframes rc-flake {
   0% { transform: translateY(0) rotate(0deg); opacity: 0; }
@@ -1116,7 +1327,9 @@
 /* Motion preferences — the prototype ignored this; production should not.      */
 /* --------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .xmas-snow {
+  .xmas-snow,
+  .ny-front,
+  .ny-burst {
     display: none;
   }
   *,

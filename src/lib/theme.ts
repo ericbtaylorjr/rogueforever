@@ -1,14 +1,15 @@
 import type { CSSProperties } from 'react';
 import { config } from '../config';
 import { themes } from '../content/content';
+import type { Theme } from '../state/ThemeProvider';
 import { hexA } from './color';
 
 /**
  * `intensity` swaps the (dark) surface palette, `accent` recomputes the accent tint
  * and glow. Both are build config (src/config.ts), not user controls.
  */
-export function themeVars(theme: 'light' | 'dark' | 'christmas' = 'dark'): CSSProperties {
-  // `intensity` / `accent` are dark-theme knobs. The light and holiday palettes live in
+export function themeVars(theme: Theme = 'dark'): CSSProperties {
+  // `intensity` / `accent` are dark-theme knobs. The light and seasonal palettes live in
   // styles/index.css and must not be overridden by inline variables.
   if (theme !== 'dark') return {};
   const t = themes[config.intensity];

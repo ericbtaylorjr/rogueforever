@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Accessibility audit: axe-core (WCAG 2.2 A/AA) on every PAGES entry at desktop and phone
- * widths, dark and light, plus a keyboard walk that checks every tab stop shows a focus
+ * widths, dark, light and every seasonal theme, plus a keyboard walk that checks every tab stop shows a focus
  * indicator. Exit code 1 on any violation or missing focus ring.
  *
  *   AUDIT_TOOLS=/tmp/audit-tools node scripts/audit/a11y.mjs [--quick | --only=<text in page name>]
@@ -15,10 +15,13 @@ const axeSource = readFileSync(toolPath('axe-core/axe.min.js'), 'utf8');
 const browser = await launch();
 let failures = 0;
 
+// A seasonal theme only exists on its dates (src/lib/seasons.ts), so each theme is audited on a day it can show.
+const THEMES = { dark: '2026-07-01', light: '2026-07-01', christmas: '2026-12-10', newyear: '2026-12-31' };
+
 const pages = only ? PAGES.filter((p) => p.name.includes(only)) : quick ? PAGES.slice(0, 1) : PAGES;
 for (const page of pages) {
   for (const vp of VIEWPORTS) {
-    for (const theme of ['dark', 'light', 'christmas']) {
+    for (const [theme, day] of Object.entries(THEMES)) {
       const ctx = await browser.newContext({
         viewport: { width: vp.width, height: vp.height },
         isMobile: vp.isMobile,
@@ -27,12 +30,16 @@ for (const page of pages) {
         serviceWorkers: 'block',
       });
       // Pick the theme the way a visitor's saved choice does, before the page loads: the app reads it at start-up, so
-      // setting data-theme afterwards would leave its colour logic (tone()) on the default holiday theme.
-      await ctx.addInitScript((t) => localStorage.setItem('rc:theme', `${t}@xmas26`), theme);
+      // setting data-theme afterwards would leave its colour logic (tone()) on another theme. A seasonal theme is
+      // the default on its dates, so it needs no saved choice.
+      await ctx.clock.setFixedTime(new Date(`${day}T12:00:00`));
+      if (theme === 'dark' || theme === 'light') await ctx.addInitScript((t) => localStorage.setItem('rc:theme', t), theme);
       const p = await ctx.newPage();
       // The consent banner is part of what a first-time visitor sees, so audit with it showing.
       await p.goto(`${URL_BASE}/${page.query}`, { waitUntil: 'networkidle' });
       await p.waitForTimeout(800);
+      const shown = await p.evaluate(() => document.documentElement.dataset.theme);
+      if (shown !== theme) throw new Error(`expected the ${theme} theme, got ${shown}`);
       await p.evaluate(axeSource);
       const result = await p.evaluate(() =>
         // eslint-disable-next-line no-undef
