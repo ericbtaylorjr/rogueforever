@@ -22,7 +22,9 @@ so change it if the setup changes. From WSL the user's Downloads folder is
    shown as "Last updated", US Eastern) and prints each length's % behind the best build. **Re-run it any time
    the data is adjusted** so the stamp moves. Read every `!` warning: a `talents_string` that doesn't match
    the build's calculator link means the sim used other talents (kept, but tell the user).
-2. A new preset needs a line in `PRESETS` at the top of the script.
+2. A new preset needs a line in `PRESETS` at the top of the script. Subtlety Hemo Death Mark is the preset "Death Mark no
+   Slice" (it no longer uses Slice and Dice). "Death Mark with Slice" is another build: the script stops on it, so ask for a
+   new export and don't map it.
 3. `npm run typecheck`, then check it in the browser (dark and light, 390px phone).
 4. Don't commit unless asked.
 

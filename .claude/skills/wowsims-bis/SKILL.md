@@ -38,11 +38,15 @@ Searches gear (items, random suffixes, enchants) per boss and writes `.siml` fil
 - Well of Sorrow uses the Assassination Mutilate SIML; every other boss the Subtlety Hemo Death Mark SIML.
 - **Check a base SIML before using it.** `references/base/sub.siml` is the user's 25 Dec 2026 setup. When the user gives a new
   one: its talents must equal the build's calculator link in `src/content/builds/`, its poison order must match the build's
-  `poisons` there (Hemo Death Mark: Deadly main hand, Instant off hand), and its rotation must equal
+  `poisons` there (rule below), and its rotation must equal
   `ui/specs/rogue/dps/apls/default.apl.json` in the synced checkout (compare `wowsimcli siml parse -json` output). The
-  harness always runs that default rotation with `aplVars`, so a rotation in the SIML is otherwise ignored. WoWSims has a
-  similar preset, "Death Mark with Slice" (`005303012-320001-...`): it is not this build. Graft in the old base's `gear`,
+  harness always runs that default rotation with `aplVars`, so a rotation in the SIML is otherwise ignored. Hemo Death Mark
+  does not use Slice and Dice: its WoWSims preset is "Death Mark no Slice" (`005320012-320002-...`), and "Death Mark with
+  Slice" (`005303012-320001-...`) is another build. Graft in the old base's `gear`,
   `item_swap` and `encounter` sections if the new one has none, and sim any difference you can't explain.
+- **Same consumables in every base SIML and link** (the user's rule): when one changes, change `sub.siml`, `muti.siml` and
+  every boss link. Poisons are the exception: Mutilate, and any build that takes the Venom talent, uses Instant Poison main
+  hand and Deadly Poison off hand; the rest use Deadly main hand and Instant off hand. Onyxia's flask is the other.
 - Latest data: `bis.sh` runs `scripts/sync.sh` first. It fetches `origin/master` of the WoWSims checkout
   (`$FOREVER_REPO`, default `~/dev/forever`), stashes tracked local edits, fast-forwards, restores them, rebuilds the generated Go protobuf code (`make sim/core/proto/api.pb.go`; a stale one fails the build, as after a `db.proto` change), and stops
   if the checkout is off master or has edits under `sim/`, `proto/`, `assets/` or `ui/specs`. The sim code, the item

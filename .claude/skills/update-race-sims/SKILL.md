@@ -24,6 +24,8 @@ Downloads folder is `/mnt/c/Users/<name>/Downloads/` (find it with `ls -d /mnt/c
   - Preset names map to Handbook builds in `PRESETS` at the top of `scripts/update-race-sims.mjs` (add a line for a new
     build; a preset's optional `also` lists extra `talents_string`s the user accepted as equivalent, e.g. Combat BS's Nov 16 sims). The script also checks each row's `talents_string` against that build's calculator link in
     `src/content/builds/*.ts` and skips a row that doesn't match.
+  - Subtlety Hemo Death Mark is the preset "Death Mark no Slice" (it no longer uses Slice and Dice). "Death Mark with
+    Slice" is another build: the script stops on it, so ask for a new export and don't map it.
   - A row simmed with another build's gear set (the odd one out for its preset) is skipped with a warning and that
     cell shows an em dash ("no simulation"). The Nov 3 file had one: Combat Backstab's Dwarf row was labelled Combat SS
     with Daggers/BS. Tell the user so they can re-export it.
@@ -57,5 +59,5 @@ Downloads folder is `/mnt/c/Users/<name>/Downloads/` (find it with `ls -d /mnt/c
 
 Tell the user: which format it was, whether the cells link to sims, the export's `generated` date and the new "Last updated" stamp, spec/duration/race counts, and anything that moved
 notably (a different best race for a build, or the spread across races growing or shrinking). The
-Races intro tip claims races are "within about 1%": if the data now shows a wider spread, flag
+Races intro tip claims races are "within about 1-3%": if the data now shows a wider spread, flag
 that the tip is out of date rather than editing it silently.

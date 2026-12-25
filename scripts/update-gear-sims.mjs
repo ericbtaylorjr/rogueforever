@@ -25,7 +25,7 @@ const PRESETS = {
   // WoWSims renamed this preset from "Subtlety Hemo" to "Subtlety Death Mark"; both map to the Hemo Death Mark build.
   'Subtlety Hemo': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
   'Subtlety Death Mark': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
-  'Death Mark with Slice': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
+  // Hemo Death Mark no longer uses Slice and Dice. "Death Mark with Slice" is another build, so it is left out on purpose.
   'Death Mark no Slice': { id: 'subtlety_hemo_death_mark', name: 'Subtlety Hemo Death Mark', build: 'subtlety/hemo-death-mark' },
   'Hemo Seal Fate': { id: 'assassination_hemo_seal_fate', name: 'Assassination Hemo Seal Fate', build: 'assassination/hemo-seal-fate' },
 };
