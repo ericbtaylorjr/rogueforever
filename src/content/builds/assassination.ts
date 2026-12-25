@@ -217,7 +217,6 @@ export const assassination: Build[] = [
       bis: { build: 'other', neck: 'collar', rings: ['fallenAmbition', 'loop'], trinket: 'vilebranchMedallion', mainHand: 'deathbringer', offHand: 'leftClaw' },
     }),
     rotation: hemoSealFateRotation,
-    poisons: { mainHand: 'Deadly Poison', offHand: 'Instant Poison' },
   },
   {
     id: 'questing',
