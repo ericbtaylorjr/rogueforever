@@ -75,3 +75,33 @@
 - Trap: the dev site on 8081 serves whatever `dist` was last built, so links can show an old sim after a sync. A build
   of the run's commit in a scratch clone takes about a minute; all 25 form links then matched within 0.14%.
 - verify-link.cjs opens only the first form and waits a fixed 100 s; the site settles in a few seconds when idle.
+
+## 2026-12-25 The Wild King only, old and new split (forever 9cb908d22f; results in ~/wowsims-bis/2026-12-25-wild-king)
+- 49 min for two groups at BIS_SCALE 0.3 (31 and 9 min of search, then finals; the group order was new split first).
+- Old split (0.82 Elf / 0.18 Winged) and new (0.57 none / 0.32 Elf / 0.11 Winged) found the same set at 1389.8 DPS (se 0.28),
+  identical in every form: no Elf or Winged item earns its slot, so the wrong split had not cost anything here.
+- What moved was the WoWSims update: Quel'Shalla got a proc rate (2 PPM, EV-0338, one warrior's logs) and takes the main
+  hand from Deepscar Knucklebreaker, about +3 DPS at 120 s, +10 at 60 s, +4 at 300 s. Right Tusk of Umbrinoth got one too
+  (Demons), and Deathbringer went to 2 PPM, so the 22 Dec results for the other bosses predate three weapon changes.
+- Scores aren't comparable with 22 Dec's: the base SIML's consumables changed too.
+- Ranged is a tie: Boomstick, Javelin and Crystalstring Hornbow within about 1 DPS. So is Medallion against Rune (same
+  trinket for the other faction): report the Rune, the players here are Horde.
+- The user's new SIML came with Instant main hand and Deadly off hand. The build uses Deadly/Instant, which also simmed
+  about 3 DPS higher at 60, 120 and 300 s, so the base keeps that. The APL in it was the synced default, only with Start In
+  Stealth on (as `aplVars` sets) and one Dirty Deeds check without its rank.
+- Quick check of a set: append the SIML's `apl:` section (without `simple:` and `cooldowns:`) to an export and run
+  `wowsimcli sim --infile x.siml`: 12500 iterations in under a second, and it matched the harness within 0.3 DPS.
+
+## 2026-12-25 Every Humanoid and Demon boss (forever 9cb908d22f; results in ~/wowsims-bis/2026-12-25-humanoid-demon)
+- 9 groups in 1 h 55 min at BIS_SCALE 0.3. Quel'Shalla wins the main hand on all of them, over Knucklebreaker or Deathbringer,
+  by 3-5 DPS at 120 s and 5-11 at 60 s; the proc works on any target. Right Tusk of Umbrinoth only procs on Demons: +36 there
+  over the next trinket, and behind the Rune by 13 on The Wild King. Both with the Demon set: +52 at 120 s.
+- The search's ranged picks (Boomstick, Wraithfang Knives) never beat the site's Crystalstring Hornbow head to head: ties.
+- Not rerun yet on this commit: the bosses with no Humanoid or Demon part, though Quel'Shalla and the Deathbringer change could
+  move them too.
+- Compare with the site's list, not only the setup's gear: decode the boss's `raidSims.json` link for its gear, and sim both
+  sets on the run's export (weighting the forms). Council of Thorns and The Wild King used to share one link.
+- Later the same day the user made Quel'Shalla the main hand on every Hemo boss. Against Deathbringer, same gear otherwise, at
+  120 s: +3.5 to +4.6 on Chillhowl, Khalith, Amethrax, Ancient of Decay, Old Gloomlurker and Nythus, +1.0 on Onyxia, and about
+  -1.3 (se 0.6) on Gharalis (crocodile form) and Kathris, where it is ahead at 300 s (+2). Those bosses had this swap, not a
+  full search.

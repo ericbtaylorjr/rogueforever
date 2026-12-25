@@ -36,6 +36,13 @@ Searches gear (items, random suffixes, enchants) per boss and writes `.siml` fil
   (`~/dev/wcl`, 9000 points/hour) are for cross-checks, not the encounter, unless the user changes this.
 - On Onyxia the flask is Flask of Supreme Power (Natural Precision is Hyjal and Barrow only).
 - Well of Sorrow uses the Assassination Mutilate SIML; every other boss the Subtlety Hemo Death Mark SIML.
+- **Check a base SIML before using it.** `references/base/sub.siml` is the user's 25 Dec 2026 setup. When the user gives a new
+  one: its talents must equal the build's calculator link in `src/content/builds/`, its poison order must match the build's
+  `poisons` there (Hemo Death Mark: Deadly main hand, Instant off hand), and its rotation must equal
+  `ui/specs/rogue/dps/apls/default.apl.json` in the synced checkout (compare `wowsimcli siml parse -json` output). The
+  harness always runs that default rotation with `aplVars`, so a rotation in the SIML is otherwise ignored. WoWSims has a
+  similar preset, "Death Mark with Slice" (`005303012-320001-...`): it is not this build. Graft in the old base's `gear`,
+  `item_swap` and `encounter` sections if the new one has none, and sim any difference you can't explain.
 - Latest data: `bis.sh` runs `scripts/sync.sh` first. It fetches `origin/master` of the WoWSims checkout
   (`$FOREVER_REPO`, default `~/dev/forever`), stashes tracked local edits, fast-forwards, restores them, rebuilds the generated Go protobuf code (`make sim/core/proto/api.pb.go`; a stale one fails the build, as after a `db.proto` change), and stops
   if the checkout is off master or has edits under `sim/`, `proto/`, `assets/` or `ui/specs`. The sim code, the item
@@ -87,6 +94,12 @@ encounters share a group. A boss added to the handbook changes these counts: use
 Run it from a session whose working directory is the WoWSims checkout or this repo; the harness is compiled with a
 Go overlay, so neither repo is written, and `sync.sh` only fast-forwards the WoWSims checkout.
 
+## Rerun one boss
+
+Build the full job as in the runbook, then copy `run/sub.job.json` keeping only that boss's group (its id is in
+`bosses.json`) and give it its own `out`. To see whether a changed setting or a WoWSims update moved the gear, put the old
+and new versions in as two groups of one job. `run/` never goes over an earlier run's folder.
+
 ## Run it by hand
 
 ```
@@ -110,8 +123,19 @@ with flags, three runners-up per slot, links), `<group>_<k>.siml` (one per creat
 
 A setup holds one mob type and family, so `SPLITS` in `jobs.py` scores a gear set as the weighted mean of one sim
 per creature or form. Weights are Rogue damage shares from Warcraft Logs (client: `~/dev/wcl/wcl.mjs`, outside both repos; ranked zone
-ids are in its README). Re-measure them when a fight changes: `table(dataType: DamageDone, viewBy: Target,
-sourceClass: "Rogue")` over the top kills. jobs.py stops on a boss whose types its split does not cover.
+ids are in its README). Re-measure them when a fight changes:
+
+- **Several creatures:** `table(dataType: DamageDone, viewBy: Target, sourceClass: "Rogue")` over the top kills.
+- **One boss with forms:** `scripts/form-shares.mjs <encounter> <npc> <buffId=Label,...>`, which gives the damage and time
+  share per form. The forms are buffs on the boss.
+
+**A form with no confirmed family gets its own row with family `""`.** Never fold it into another form's family: The Wild
+King ran as 82% Elf until 25 Dec 2026, when only 32% of the damage lands while he is one. The handbook lists every label
+a boss ever has, not when, so the per-form evidence has to come from the logs; `references/wild-king-forms.md` is the worked
+example (which spells prove a type, and the traps). List the highest-weight form first: its SIML is the primary link.
+jobs.py stops on a boss whose types its split does not cover, but it can't tell that a weight is wrong.
+
+If `perScenario` in a result is the same for every form, the set holds no family bonus and the split can't change its DPS.
 
 ## The search
 

@@ -35,7 +35,10 @@ SPLITS = {
                             ("Astraea", 0.33, "Dragonkin", "")],
     "Sylvestris Dusksong": [("Sylvestris", 0.27, "Humanoid", "Elf"), ("Stormwraith", 0.73, "Beast", "Winged")],
     "Gharalis the Abyssal": [("Crocodile", 0.67, "Undead", "Dinosaur"), ("Ghost", 0.33, "Undead", "")],
-    "The Wild King": [("ElfForm", 0.82, "Humanoid", "Elf"), ("WingedForm", 0.18, "Humanoid", "Winged")],
+    # Elf in caster form only and Winged in Dread Raven Form only; Spider, Thunder Lizard and Wild Form have no family
+    # (references/wild-king-forms.md).
+    "The Wild King": [("OtherForms", 0.57, "Humanoid", ""), ("CasterForm", 0.32, "Humanoid", "Elf"),
+                      ("RavenForm", 0.11, "Humanoid", "Winged")],
 }
 # Labels the handbook marks tentative and EV-0323 refutes (Vaelorian takes no Winged bonus).
 DROPPED = {"Time-Lost Battalion": {"Winged"}}
