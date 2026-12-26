@@ -4,12 +4,14 @@ import { raids } from '../../content/content';
 import { raidsCopy as copy } from '../../content/copy';
 import { factionColor, qualityColor, wowheadUrl } from '../../content/gear';
 import type { Encounter, EncounterItem, Raid, StrategyPhase } from '../../content/types';
+import { updatedAt } from '../../content/updated';
 import { track } from '../../lib/analytics';
 import { useHandbook } from '../../state/HandbookProvider';
 import { useTheme } from '../../state/ThemeProvider';
 import { Droplet } from '../ui/Droplet';
 import { Tag } from '../ui/Pill';
 import { GameIcon } from '../ui/GameIcon';
+import { LastUpdated } from '../ui/LastUpdated';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Tip } from '../ui/Tip';
 import { WowheadText } from '../ui/WowheadText';
@@ -227,6 +229,7 @@ function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
           <div tabIndex={0} role="region" aria-label={copy.bestSpecTable(e.name)} className="table-scroll">
             <GearTable items={best.gear} label={copy.bestSpecTable(e.name)} />
           </div>
+          <LastUpdated at={updatedAt('boss', e.name)} className="mt-[12px]" />
         </EncounterCard>
       )}
       <EncounterCard title={copy.gear} hue={hue} empty={e.gear.length === 0}>

@@ -34,7 +34,7 @@ gear:
 item_swap: prepull_bonus_stats()
 
 consumables:
-  flask flask_of_natural_precision
+  flask flask_of_natural_aggression
   food flank_au_poivre
   conjured thistle_tea
   explosive dense_dynamite

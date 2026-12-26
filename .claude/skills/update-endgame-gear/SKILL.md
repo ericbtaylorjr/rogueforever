@@ -43,7 +43,10 @@ are different: they're generated (`leveling-milestone-gear` skill), never hand-e
    if the new export differs from the others in a shared slot for one build only, move that slot into the
    per-build options. Best in Slot lists (`bis`) are still plain `GearItem[]`. Use single quotes unless
    the name has an apostrophe; don't run prettier.
-5. `npm run icons` (downloads icons for new items; it may print names it can't resolve), then
+5. `npm run dates` stamps the "Last updated" note of every list whose items or enchants changed, including other builds
+   and raid bosses a shared piece moved. For a list confirmed unchanged by a new sim, name it:
+   `npm run dates -- bis:<spec>/<build>` (or `prebis:`). Never edit `updated.json` by hand.
+6. `npm run icons` (downloads icons for new items; it may print names it can't resolve), then
    `npm run typecheck`. Check the Gear section on the build in the browser if you can: both tabs,
    an item tooltip and an enchant tooltip. Don't commit unless asked.
 

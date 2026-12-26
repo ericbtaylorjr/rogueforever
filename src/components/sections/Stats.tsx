@@ -2,9 +2,11 @@ import { specById } from '../../content/content';
 import { stats as copy } from '../../content/copy';
 import { wowsimsLink } from '../../content/links';
 import type { StatWeight } from '../../content/types';
+import { updatedAt } from '../../content/updated';
 import { useShownBuild } from '../../state/HandbookProvider';
 import { useTheme } from '../../state/ThemeProvider';
 import { useGrown } from '../../state/useGrown';
+import { LastUpdated } from '../ui/LastUpdated';
 import { LinkedText } from '../ui/LinkedText';
 import { SectionHeading } from '../ui/SectionHeading';
 import { StaleNote } from '../ui/StaleNote';
@@ -79,6 +81,8 @@ function StatPriorityPanel() {
               </li>
             ))}
           </ul>
+
+          <LastUpdated at={updatedAt('stats', `${build.spec}/${build.id}`)} className="mt-[14px]" />
         </>
       )}
     </div>

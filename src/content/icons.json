@@ -9,9 +9,9 @@
     "icon": "inv_drink_milk_05",
     "kind": "item"
   },
-  "Flask of Natural Precision": {
-    "id": 274275,
-    "icon": "inv_potionc_3",
+  "Flask of Natural Aggression": {
+    "id": 274274,
+    "icon": "inv_potionc_1",
     "kind": "item"
   },
   "Elixir of the Mongoose": {
@@ -754,86 +754,6 @@
     "icon": "inv_shoulder_19",
     "kind": "item"
   },
-  "item:278271": {
-    "id": 278271,
-    "icon": "inv_jewelry_necklace_01",
-    "kind": "item"
-  },
-  "item:278237": {
-    "id": 278237,
-    "icon": "inv_misc_bandana_01",
-    "kind": "item"
-  },
-  "item:278497": {
-    "id": 278497,
-    "icon": "inv_belt_leather_raiddruidhyjalc60_d_01",
-    "kind": "item"
-  },
-  "item:278248": {
-    "id": 278248,
-    "icon": "inv_pants_09",
-    "kind": "item"
-  },
-  "item:278218": {
-    "id": 278218,
-    "icon": "inv_sword_1h_raidhyjalc60_d_01",
-    "kind": "item"
-  },
-  "item:278260": {
-    "id": 278260,
-    "icon": "inv_throwingknife_04",
-    "kind": "item"
-  },
-  "item:278259": {
-    "id": 278259,
-    "icon": "inv_cape_leather_raidroguehyjalc60_d_01",
-    "kind": "item"
-  },
-  "item:278269": {
-    "id": 278269,
-    "icon": "inv_jewelry_ring_37",
-    "kind": "item"
-  },
-  "item:228165": {
-    "id": 228165,
-    "icon": "inv_spear_07",
-    "kind": "item"
-  },
-  "item:18203": {
-    "id": 18203,
-    "icon": "inv_misc_monsterclaw_04",
-    "kind": "item"
-  },
-  "item:278220": {
-    "id": 278220,
-    "icon": "inv_hand_1h_raidbarrowc60_d_01",
-    "kind": "item"
-  },
-  "item:278294": {
-    "id": 278294,
-    "icon": "inv_pants_08",
-    "kind": "item"
-  },
-  "item:278219": {
-    "id": 278219,
-    "icon": "inv_bow_1h_raidhyjalc60_d_01",
-    "kind": "item"
-  },
-  "item:278298": {
-    "id": 278298,
-    "icon": "inv_jewelry_necklace_22",
-    "kind": "item"
-  },
-  "item:278273": {
-    "id": 278273,
-    "icon": "inv_helmet_17",
-    "kind": "item"
-  },
-  "item:278547": {
-    "id": 278547,
-    "icon": "inv_jewelry_ring_28",
-    "kind": "item"
-  },
   "item:278426": {
     "id": 278426,
     "icon": "inv_jewelry_ring_08",
@@ -882,6 +802,11 @@
   "item:13382": {
     "id": 13382,
     "icon": "inv_misc_bomb_04",
+    "kind": "item"
+  },
+  "item:278260": {
+    "id": 278260,
+    "icon": "inv_throwingknife_04",
     "kind": "item"
   },
   "item:278449": {
@@ -949,6 +874,81 @@
     "icon": "inv_sword_1h_raidhyjalc60_d_01",
     "kind": "item"
   },
+  "item:278271": {
+    "id": 278271,
+    "icon": "inv_jewelry_necklace_01",
+    "kind": "item"
+  },
+  "item:278237": {
+    "id": 278237,
+    "icon": "inv_misc_bandana_01",
+    "kind": "item"
+  },
+  "item:278497": {
+    "id": 278497,
+    "icon": "inv_belt_leather_raiddruidhyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:278248": {
+    "id": 278248,
+    "icon": "inv_pants_09",
+    "kind": "item"
+  },
+  "item:278218": {
+    "id": 278218,
+    "icon": "inv_sword_1h_raidhyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:278259": {
+    "id": 278259,
+    "icon": "inv_cape_leather_raidroguehyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:278269": {
+    "id": 278269,
+    "icon": "inv_jewelry_ring_37",
+    "kind": "item"
+  },
+  "item:228165": {
+    "id": 228165,
+    "icon": "inv_spear_07",
+    "kind": "item"
+  },
+  "item:18203": {
+    "id": 18203,
+    "icon": "inv_misc_monsterclaw_04",
+    "kind": "item"
+  },
+  "item:278220": {
+    "id": 278220,
+    "icon": "inv_hand_1h_raidbarrowc60_d_01",
+    "kind": "item"
+  },
+  "item:278294": {
+    "id": 278294,
+    "icon": "inv_pants_08",
+    "kind": "item"
+  },
+  "item:278219": {
+    "id": 278219,
+    "icon": "inv_bow_1h_raidhyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:278298": {
+    "id": 278298,
+    "icon": "inv_jewelry_necklace_22",
+    "kind": "item"
+  },
+  "item:278273": {
+    "id": 278273,
+    "icon": "inv_helmet_17",
+    "kind": "item"
+  },
+  "item:278547": {
+    "id": 278547,
+    "icon": "inv_jewelry_ring_28",
+    "kind": "item"
+  },
   "item:278447": {
     "id": 278447,
     "icon": "inv_sword_37",
@@ -987,6 +987,11 @@
   "item:278464": {
     "id": 278464,
     "icon": "inv_gauntlets_21",
+    "kind": "item"
+  },
+  "item:278488": {
+    "id": 278488,
+    "icon": "inv_helm_armor_wildkingc60_d_01",
     "kind": "item"
   },
   "item:280879": {
@@ -1412,11 +1417,6 @@
   "item:14024": {
     "id": 14024,
     "icon": "inv_weapon_shortblade_16",
-    "kind": "item"
-  },
-  "item:278488": {
-    "id": 278488,
-    "icon": "inv_helm_armor_wildkingc60_d_01",
     "kind": "item"
   },
   "item:280212": {

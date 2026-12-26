@@ -87,53 +87,53 @@ const dungeonsStats: StatPriority = {
   ],
 };
 
-/** Combat Venom weights from its own WoWSims run. */
+/** Combat Venom weights from its own WoWSims run (hit, crit, haste and expertise converted from per 1% at 10, 14, 10 and 10 rating). */
 const venomStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
-    { stat: 'Agility', ep: 1.85 },
-    { stat: 'Crit Rating', ep: 1.62, op: '>' },
-    { stat: 'Haste Rating', ep: 1.51, op: '>' },
-    { stat: 'Hit Rating', ep: 1.49, op: '>' },
-    { stat: 'Expertise Rating', ep: 1.19, op: '>' },
-    { stat: 'Strength', ep: 1.10, op: '>' },
-    { stat: 'Attack Power', ep: 1.00, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.81, op: '>' },
-    { stat: 'Armor Penetration', ep: 0.37, op: '>' },
-    { stat: 'Stamina', ep: 0.01, op: '>' },
-  ],
-};
-
-/** Combat Sinister Strike (slow main hand) weights from its own WoWSims run. */
-const sinisterStrikeStats: StatPriority = {
-  relativeTo: 'Attack Power',
-  stats: [
-    { stat: 'Expertise Rating', ep: 2.23 },
-    { stat: 'Agility', ep: 1.86, op: '>' },
+    { stat: 'Expertise Rating', ep: 1.95 },
+    { stat: 'Agility', ep: 1.84, op: '>' },
     { stat: 'Crit Rating', ep: 1.59, op: '>' },
-    { stat: 'Hit Rating', ep: 1.57, op: '>' },
-    { stat: 'Haste Rating', ep: 1.31, op: '>' },
+    { stat: 'Hit Rating', ep: 1.50, op: '>' },
     { stat: 'Strength', ep: 1.10, op: '>' },
     { stat: 'Attack Power', ep: 1.00, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.66, op: '>' },
+    { stat: 'Haste Rating', ep: 0.81, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.67, op: '>' },
     { stat: 'Armor Penetration', ep: 0.38, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
 };
 
-/** Combat Backstab (dagger main hand) weights from its own WoWSims run. */
+/** Combat Sinister Strike (slow main hand) weights from its own WoWSims run (hit, crit, haste and expertise converted from per 1% at 10, 14, 10 and 10 rating). */
+const sinisterStrikeStats: StatPriority = {
+  relativeTo: 'Attack Power',
+  stats: [
+    { stat: 'Expertise Rating', ep: 2.13 },
+    { stat: 'Agility', ep: 1.86, op: '>' },
+    { stat: 'Crit Rating', ep: 1.58, op: '>' },
+    { stat: 'Hit Rating', ep: 1.43, op: '>' },
+    { stat: 'Strength', ep: 1.10, op: '>' },
+    { stat: 'Attack Power', ep: 1.00, op: '>' },
+    { stat: 'Haste Rating', ep: 0.72, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.55, op: '>' },
+    { stat: 'Armor Penetration', ep: 0.39, op: '>' },
+    { stat: 'Stamina', ep: 0.01, op: '>' },
+  ],
+};
+
+/** Combat Backstab (dagger main hand) weights from its own WoWSims run (hit, crit, haste and expertise converted from per 1% at 10, 14, 10 and 10 rating). */
 const backstabStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
-    { stat: 'Expertise Rating', ep: 2.04 },
-    { stat: 'Agility', ep: 1.88, op: '>' },
+    { stat: 'Expertise Rating', ep: 2.11 },
+    { stat: 'Agility', ep: 1.89, op: '>' },
     { stat: 'Crit Rating', ep: 1.62, op: '>' },
-    { stat: 'Hit Rating', ep: 1.40, op: '>' },
-    { stat: 'Haste Rating', ep: 1.39, op: '>' },
+    { stat: 'Hit Rating', ep: 1.25, op: '>' },
     { stat: 'Strength', ep: 1.10, op: '>' },
     { stat: 'Attack Power', ep: 1.00, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.49, op: '>' },
-    { stat: 'Armor Penetration', ep: 0.41, op: '>' },
+    { stat: 'Haste Rating', ep: 0.94, op: '>' },
+    { stat: 'Armor Penetration', ep: 0.42, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.38, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
 };

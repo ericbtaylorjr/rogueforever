@@ -22,7 +22,9 @@ what the user has set. Read every row, including ones you'll drop.
    "Spell Piercing", "Stamina").
 4. Sort by `ep` descending. The first entry has no `op`. Every later entry gets `op: '>'`,
    or `op: '='` when its `ep` equals the previous entry's. Keep the numbers as shown (two decimals).
-5. `relativeTo` stays `'Attack Power'` (= 1.00).
+5. WoWSims lists hit, crit, haste and expertise **per 1%** ("1% Hit"). Convert to per rating: hit, haste and
+   expertise ÷ 10, crit ÷ 14, rounded to two decimals. Sort after converting.
+6. `relativeTo` stays `'Attack Power'` (= 1.00).
 
 ## Where
 
@@ -34,5 +36,6 @@ what the user has set. Read every row, including ones you'll drop.
 
 ## Finish
 
-Run `npm run typecheck`. If the build is a leveling build (Questing or Dungeons), its Leveling milestone gear is scored with these weights, so say the `leveling-milestone-gear` skill should be rerun. Then tell the user which build changed and note any value that moved
+Run `npm run dates` (stamps the "Last updated" note of every build whose weights changed; if a new sim gave the same
+weights, name it: `npm run dates -- stats:<spec>/<build>`), then `npm run typecheck`. If the build is a leveling build (Questing or Dungeons), its Leveling milestone gear is scored with these weights, so say the `leveling-milestone-gear` skill should be rerun. Then tell the user which build changed and note any value that moved
 a lot or reordered the priority. Don't commit unless asked.

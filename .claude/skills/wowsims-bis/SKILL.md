@@ -36,7 +36,7 @@ Searches gear (items, random suffixes, enchants) per boss and writes `.siml` fil
   (`legal()`), and a Gnome run can only pick the Medallion. Report the Medallion.
 - **Fight length stays the base SIML's 120 s** for every boss (the user's choice for now). Warcraft Logs kill times
   (`~/dev/wcl`, 9000 points/hour) are for cross-checks, not the encounter, unless the user changes this.
-- On Onyxia the flask is Flask of Supreme Power (Natural Precision is Hyjal and Barrow only).
+- On Onyxia the flask is Flask of the Titans, not Supreme Power: spell power no longer helps Rogues (Natural Aggression, the flask everywhere else since 26 Dec 2026, works in Hyjal and Barrow only).
 - Well of Sorrow uses the Assassination Mutilate SIML; every other boss the Subtlety Hemo Death Mark SIML.
 - **Check a base SIML before using it.** `references/base/sub.siml` is the user's 25 Dec 2026 setup. When the user gives a new
   one: its talents must equal the build's calculator link in `src/content/builds/`, its poison order must match the build's
@@ -93,7 +93,7 @@ encounters share a group. A boss added to the handbook changes these counts: use
 6. When it ends: `WOWSIMCLI=<built wowsimcli> scripts/summarize.py run <count jobs.py printed>` (build one with `go build -o <path>
    ./cmd/wowsimcli` in the WoWSims checkout). It checks every export and writes `RESULTS.md`; fix what it flags
    (a failed check means the result is not reportable). Then `scripts/verify-link.cjs` on three or four groups,
-   always including Onyxia (zone 2159, Supreme Power) and one multi-form boss; the site DPS should be within about
+   always including Onyxia (zone 2159, Flask of the Titans) and one multi-form boss; the site DPS should be within about
    0.3% of the run's (multi-form: compare with that form's `perScenario` value, not the weighted number).
 7. Report per the Reporting section below, and append timings and surprises to `references/learnings.md`.
 
@@ -192,3 +192,9 @@ states (exclusions, Night) is in the skill before the run, and ask before a mult
 ## Keeping it true
 
 `references/learnings.md` records traps and speed facts; append after a run.
+
+## If the user asks to put results in the handbook
+
+Boss gear is in `src/content/builds/raidBis.ts` and its links in `src/content/raidSims.json`. After changing either, run
+`npm run dates`: it stamps the "Last updated" note of each boss whose gear or link changed. After a rerun that changed
+nothing, stamp all bosses with `npm run dates -- boss:`, or one with `npm run dates -- "boss:<name>"`.

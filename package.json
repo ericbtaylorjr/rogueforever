@@ -16,6 +16,7 @@
     "talent-audit": "node scripts/audit-talents.mjs",
     "race-sims": "node scripts/update-race-sims.mjs",
     "gear-sims": "node scripts/update-gear-sims.mjs",
+    "dates": "node scripts/update-dates.mjs",
     "gathering": "node scripts/gathering/build.mjs",
     "apl": "node scripts/apl/resolve.mjs",
     "audit:a11y": "node scripts/audit/a11y.mjs",

@@ -31,6 +31,7 @@ src/
     gathering.json           per-zone Mining/Herbalism/Skinning requirements for the Gathering Reference Tool (`npm run gathering -- <export.json>`)
     raceSims.json            Race-by-build sim results for the Races chart (`npm run race-sims -- <export.json>`)
     raidSims.json            WoWSims settings per raid encounter, behind each Best Spec card's View on WoWSims button
+    updated.json             "Last updated" dates for stat weights, gear lists and raid bosses (`npm run dates` after changing any)
     searchIndex.ts           ~126-entry command palette index
   state/HandbookProvider.tsx all page state, scroll-spy, keyboard, persistence
   components/shell/          sidebar, mobile bar, drawer, palette, spec bar, top tabs

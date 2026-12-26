@@ -258,6 +258,9 @@ export const rotation = {
   poisons: { mainHand: 'Instant Poison', offHand: 'Deadly Poison' },
 } as const;
 
+/** Before the date under a stat weights or gear table (ui/LastUpdated). */
+export const lastUpdated = 'Last updated';
+
 export const stats = {
   intro:
     'These weights are relative to current BiS gear, so expect them to shift slightly as your gear changes. Weights also shift because of the dynamic interaction with caps like hit and expertise, so always sim your current gear if you want the most accurate stat weights. For more accurate values, run the EP calculator in WoWSims with your current gear setup.',

@@ -2,19 +2,19 @@ import { levelingGearFor } from '../gear';
 import type { Build, ProTip, Rotation, RotationStep, StatPriority } from '../types';
 import { combatMainHandAlternatives, endgameGarroteStep, hemoOffHandAlternatives, points, preRaidGear, trinkets, weapons, racialTips, tip, withRiposte } from './shared';
 
-/** Subtlety Hemo Death Mark (slow main hand) weights from its own WoWSims run. */
+/** Subtlety Hemo Death Mark (slow main hand) weights from its own WoWSims run (hit, crit, haste and expertise converted from per 1% at 10, 14, 10 and 10 rating). */
 const hemoDeathMarkStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
-    { stat: 'Agility', ep: 1.96 },
-    { stat: 'Crit Rating', ep: 1.76, op: '>' },
-    { stat: 'Expertise Rating', ep: 1.58, op: '>' },
-    { stat: 'Hit Rating', ep: 1.48, op: '>' },
-    { stat: 'Haste Rating', ep: 1.13, op: '>' },
+    { stat: 'Expertise Rating', ep: 2.09 },
+    { stat: 'Agility', ep: 1.74, op: '>' },
+    { stat: 'Hit Rating', ep: 1.71, op: '>' },
+    { stat: 'Crit Rating', ep: 1.31, op: '>' },
     { stat: 'Strength', ep: 1.10, op: '>' },
     { stat: 'Attack Power', ep: 1.00, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.52, op: '>' },
-    { stat: 'Armor Penetration', ep: 0.26, op: '>' },
+    { stat: 'Haste Rating', ep: 0.66, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.31, op: '>' },
+    { stat: 'Armor Penetration', ep: 0.25, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
 };

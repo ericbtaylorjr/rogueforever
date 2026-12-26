@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { gearSlots } from '../../content/content';
 import { gear as copy } from '../../content/copy';
 import { factionColor, levelingBrackets, qualityColor, wowheadUrl } from '../../content/gear';
-import type { Faction, GearAlternative, GearItem, GearSetId, LevelingItem } from '../../content/types';
+import type { EndgameBuild, Faction, GearAlternative, GearItem, GearSetId, LevelingItem } from '../../content/types';
+import { updatedAt } from '../../content/updated';
 import { useHandbook, useShownBuild } from '../../state/HandbookProvider';
 import { useTheme } from '../../state/ThemeProvider';
 import { GameIcon } from '../ui/GameIcon';
+import { LastUpdated } from '../ui/LastUpdated';
 import { FilterPill, SegmentedTabs, Tag } from '../ui/Pill';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Tip } from '../ui/Tip';
@@ -348,9 +350,9 @@ export function GearTable({ items, label }: { items: GearItem[]; label: string }
 }
 
 /** Pre-raid BiS and BiS tabs for a level 60 build. A list with no items says it's coming. */
-function EndgameGear({ gear }: { gear: Record<GearSetId, GearItem[]> }) {
+function EndgameGear({ build }: { build: EndgameBuild }) {
   const { gearSet: current, setGearSet } = useHandbook();
-  const items = gear[current];
+  const items = build.gear[current];
 
   return (
     <>
@@ -384,6 +386,7 @@ function EndgameGear({ gear }: { gear: Record<GearSetId, GearItem[]> }) {
           className="table-scroll panel mt-[16px]"
         >
           <GearTable items={items} label={copy.tableLabel} />
+          <LastUpdated at={updatedAt(current, `${build.spec}/${build.id}`)} className="border-t border-line px-[14px] py-[12px]" />
         </div>
       )}
     </>
@@ -404,7 +407,7 @@ export function Gear() {
           <LevelingPanel items={build.gear} />
         </>
       ) : (
-        <EndgameGear gear={build.gear} />
+        <EndgameGear build={build} />
       )}
     </section>
   );

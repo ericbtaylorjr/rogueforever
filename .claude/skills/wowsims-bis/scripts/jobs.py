@@ -61,7 +61,7 @@ def scenarios(raid, boss):
     missing -= used | DROPPED.get(name, set())
     if missing or used - set(mobs) - set(families):
         sys.exit(f"{name}: split does not match the handbook types {labels}")
-    flask = "Flask of Supreme Power" if raid["name"] == "Onyxia's Lair" else ""
+    flask = "Flask of the Titans" if raid["name"] == "Onyxia's Lair" else ""
     return [{"name": label, "weight": w, "areas": areas, "zone": zone, "mob": m, "family": f, "flask": flask}
             for label, w, m, f in split]
 

@@ -1,0 +1,190 @@
+{
+  "stats:assassination/mutilate": {
+    "updated": "2026-12-26T15:43:38.822Z",
+    "hash": "e7efc46222"
+  },
+  "prebis:assassination/mutilate": {
+    "updated": "2026-12-09T01:57:17.000Z",
+    "hash": "5f70fe7912"
+  },
+  "bis:assassination/mutilate": {
+    "updated": "2026-12-21T16:59:55.000Z",
+    "hash": "03bd5e9024"
+  },
+  "stats:assassination/hemo-seal-fate": {
+    "updated": "2026-12-26T15:43:38.822Z",
+    "hash": "22da62c4d8"
+  },
+  "prebis:assassination/hemo-seal-fate": {
+    "updated": "2026-12-06T17:06:48.000Z",
+    "hash": "5344b9bd2f"
+  },
+  "bis:assassination/hemo-seal-fate": {
+    "updated": "2026-12-21T16:59:55.000Z",
+    "hash": "4e67d45166"
+  },
+  "stats:assassination/questing": {
+    "updated": "2026-11-04T20:50:22.000Z",
+    "hash": "015f481885"
+  },
+  "stats:assassination/dungeons": {
+    "updated": "2026-11-04T20:50:22.000Z",
+    "hash": "c768e9b4e6"
+  },
+  "stats:combat/venom": {
+    "updated": "2026-12-26T15:43:38.822Z",
+    "hash": "02d4605c35"
+  },
+  "prebis:combat/venom": {
+    "updated": "2026-12-09T01:57:17.000Z",
+    "hash": "09adf085f5"
+  },
+  "bis:combat/venom": {
+    "updated": "2026-12-25T22:39:04.000Z",
+    "hash": "8d533b3cc9"
+  },
+  "stats:combat/sinister-strike": {
+    "updated": "2026-12-26T15:43:38.822Z",
+    "hash": "01a1eeafb7"
+  },
+  "prebis:combat/sinister-strike": {
+    "updated": "2026-12-09T01:57:17.000Z",
+    "hash": "d44d88cada"
+  },
+  "bis:combat/sinister-strike": {
+    "updated": "2026-12-21T16:59:55.000Z",
+    "hash": "931193632b"
+  },
+  "stats:combat/backstab": {
+    "updated": "2026-12-26T15:43:38.822Z",
+    "hash": "9ba82fb222"
+  },
+  "prebis:combat/backstab": {
+    "updated": "2026-12-09T01:57:17.000Z",
+    "hash": "effe0c334e"
+  },
+  "bis:combat/backstab": {
+    "updated": "2026-12-21T16:59:55.000Z",
+    "hash": "74f1cd90ae"
+  },
+  "stats:combat/questing": {
+    "updated": "2026-11-04T20:50:22.000Z",
+    "hash": "3a0cd0d86a"
+  },
+  "stats:combat/dungeons": {
+    "updated": "2026-11-04T20:50:22.000Z",
+    "hash": "0d6b4aead2"
+  },
+  "stats:subtlety/hemo-death-mark": {
+    "updated": "2026-12-26T15:43:38.822Z",
+    "hash": "c26813f1cf"
+  },
+  "prebis:subtlety/hemo-death-mark": {
+    "updated": "2026-12-08T15:35:47.000Z",
+    "hash": "2f55981a3b"
+  },
+  "bis:subtlety/hemo-death-mark": {
+    "updated": "2026-12-25T22:39:04.000Z",
+    "hash": "f27be7538e"
+  },
+  "stats:subtlety/questing": {
+    "updated": "2026-11-04T20:50:22.000Z",
+    "hash": "39a319e84d"
+  },
+  "stats:subtlety/dungeons": {
+    "updated": "2026-11-04T20:50:22.000Z",
+    "hash": "9bc53ca600"
+  },
+  "boss:Chillhowl": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "30bd45c091"
+  },
+  "boss:Elder Tangleclaw": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "f9a893b3c7"
+  },
+  "boss:Khalith the Dreadspinner & Broodweaver Arrax": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "35ccadc431"
+  },
+  "boss:Well of Sorrow": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "a9ab607487"
+  },
+  "boss:Amethrax": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "b6f5e01a74"
+  },
+  "boss:Del'lynar Songwood": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "e0a625379e"
+  },
+  "boss:Ravus and Darlissa": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "23cc52a5e2"
+  },
+  "boss:Sonya Darkhallow": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "08ccc68d40"
+  },
+  "boss:Umbrinoth": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "23cc52a5e2"
+  },
+  "boss:Bandalar": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "3059ae668b"
+  },
+  "boss:Ancient of Decay": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "edffcc0087"
+  },
+  "boss:Time-Lost Battalion": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "5e5541696d"
+  },
+  "boss:Sylvestris Dusksong": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "9db1af9618"
+  },
+  "boss:Old Gloomlurker": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "b5e6dd8978"
+  },
+  "boss:Gharalis the Abyssal": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "22c061029d"
+  },
+  "boss:Kathris the Haunted": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "7a7ca83149"
+  },
+  "boss:Anara Chillwind": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "de9582d251"
+  },
+  "boss:Elder Minderel": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "de9582d251"
+  },
+  "boss:Tracker Stillwind": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "de9582d251"
+  },
+  "boss:Council of Thorns": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "38857ef778"
+  },
+  "boss:Nythus the Dreambound": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "ae5ab58161"
+  },
+  "boss:The Wild King": {
+    "updated": "2026-12-26T16:00:13.879Z",
+    "hash": "38857ef778"
+  },
+  "boss:Onyxia": {
+    "updated": "2026-12-26T16:12:23.820Z",
+    "hash": "a13394120f"
+  }
+}

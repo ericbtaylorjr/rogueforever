@@ -2,18 +2,18 @@ import { levelingGearFor } from '../gear';
 import type { Build, Rotation, StatPriority } from '../types';
 import { combatMainHandAlternatives, endgameGarroteStep, hemoOffHandAlternatives, mutilateMainHandAlternatives, mutilateOffHandAlternatives, points, preRaidGear, trinkets, weapons, racialTips, shankStep, sliceAndDiceStep, tip } from './shared';
 
-/** Assassination Mutilate (daggers in both hands) weights from its own WoWSims run. */
+/** Assassination Mutilate (daggers in both hands) weights from its own WoWSims run (hit, crit, haste and expertise converted from per 1% at 10, 14, 10 and 10 rating). */
 const mutilateStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
-    { stat: 'Expertise Rating', ep: 2.22 },
+    { stat: 'Expertise Rating', ep: 2.27 },
     { stat: 'Agility', ep: 2.02, op: '>' },
     { stat: 'Crit Rating', ep: 1.99, op: '>' },
-    { stat: 'Haste Rating', ep: 1.54, op: '>' },
-    { stat: 'Hit Rating', ep: 1.43, op: '>' },
+    { stat: 'Hit Rating', ep: 1.58, op: '>' },
+    { stat: 'Haste Rating', ep: 1.55, op: '>' },
     { stat: 'Strength', ep: 1.10, op: '>' },
-    { stat: 'Spell Piercing', ep: 1.09, op: '>' },
     { stat: 'Attack Power', ep: 1.00, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.96, op: '>' },
     { stat: 'Armor Penetration', ep: 0.44, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
@@ -23,14 +23,14 @@ const mutilateStats: StatPriority = {
 const hemoSealFateStats: StatPriority = {
   relativeTo: 'Attack Power',
   stats: [
-    { stat: 'Expertise Rating', ep: 1.93 },
-    { stat: 'Agility', ep: 1.92, op: '>' },
-    { stat: 'Crit Rating', ep: 1.76, op: '>' },
-    { stat: 'Hit Rating', ep: 1.54, op: '>' },
+    { stat: 'Expertise Rating', ep: 2.56 },
+    { stat: 'Hit Rating', ep: 2.07, op: '>' },
+    { stat: 'Agility', ep: 1.72, op: '>' },
+    { stat: 'Crit Rating', ep: 1.36, op: '>' },
     { stat: 'Strength', ep: 1.10, op: '>' },
     { stat: 'Attack Power', ep: 1.00, op: '>' },
-    { stat: 'Haste Rating', ep: 0.94, op: '>' },
-    { stat: 'Spell Piercing', ep: 0.72, op: '>' },
+    { stat: 'Haste Rating', ep: 0.92, op: '>' },
+    { stat: 'Spell Piercing', ep: 0.69, op: '>' },
     { stat: 'Armor Penetration', ep: 0.30, op: '>' },
     { stat: 'Stamina', ep: 0.01, op: '>' },
   ],
