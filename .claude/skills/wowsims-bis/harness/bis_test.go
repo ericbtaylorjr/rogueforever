@@ -100,6 +100,7 @@ type searcher struct {
 	byID     map[int32]*proto.UIItem
 	base     *proto.RaidSimRequest
 	original gearSet
+	horde    bool // The setup's faction, from its race.
 	pool     [slotCount][]proto.ItemSpec
 	log      *os.File
 	itemProf map[int32]proto.Profession
@@ -398,10 +399,27 @@ func (s *searcher) longCooldown(it *proto.UIItem) bool {
 	return false
 }
 
+// otherFaction: the item is limited to the faction the setup's race is not in, or only that faction's quests give it.
+func (s *searcher) otherFaction(it *proto.UIItem) bool {
+	restricted, quests := proto.UIItem_FACTION_RESTRICTION_HORDE_ONLY, proto.Faction_Horde
+	if s.horde {
+		restricted, quests = proto.UIItem_FACTION_RESTRICTION_ALLIANCE_ONLY, proto.Faction_Alliance
+	}
+	if it.FactionRestriction == restricted {
+		return true
+	}
+	for _, src := range it.Sources {
+		if q := src.GetQuest(); q == nil || q.Faction != quests {
+			return false
+		}
+	}
+	return len(it.Sources) > 0
+}
+
 func (s *searcher) eligible(it *proto.UIItem) bool {
 	return !slices.Contains(s.j.Exclude, it.Id) && !s.longCooldown(it) && it.Phase <= 1 && it.ReqLvl <= 60 &&
 		it.Quality >= proto.ItemQuality_ItemQualityUncommon &&
-		it.FactionRestriction != proto.UIItem_FACTION_RESTRICTION_ALLIANCE_ONLY &&
+		!s.otherFaction(it) &&
 		(len(it.ClassAllowlist) == 0 || slices.Contains(it.ClassAllowlist, proto.Class_ClassRogue))
 	// Any profession: legal() keeps a set to two.
 }
@@ -899,6 +917,14 @@ func TestBis(t *testing.T) {
 		t.Fatal(err)
 	}
 	player := s.base.Raid.Parties[0].Players[0]
+	switch player.Race {
+	case proto.Race_RaceGnome, proto.Race_RaceHuman, proto.Race_RaceDwarf, proto.Race_RaceNightElf, proto.Race_RaceHighOrderSkyborne:
+	case proto.Race_RaceUndead, proto.Race_RaceOrc, proto.Race_RaceTroll, proto.Race_RaceTauren, proto.Race_RaceWindshaperSkyborne:
+		s.horde = true
+	default:
+		t.Fatal("no faction known for the setup's race ", player.Race)
+	}
+	s.say("race %s, horde %v", player.Race, s.horde)
 	aplData, err := os.ReadFile(s.j.APL)
 	if err != nil {
 		t.Fatal(err)

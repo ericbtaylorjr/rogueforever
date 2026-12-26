@@ -49,7 +49,7 @@
 - Well of Sorrow on Mutilate, every other boss on Subtlety Hemo Death Mark. No "Nythus without Plant": Nythus is Plant.
 - Results stay in the run folder until the user decides on the handbook UI.
 - Open improvement 1 (enchant search) is done: the single-slot pass searches enchants. Gems are not searched.
-- Horde/Undead only (no Alliance pass), any two professions. The database flags almost no profession requirement (3
+- One faction only, any two professions (Horde/Undead at the time; Alliance/Gnome since 25 Dec 2026). The database flags almost no profession requirement (3
   Tailoring items, no enchants): Bind on Pickup crafts carry no "Requires" line, so crafts.mjs reads the bind type and
   any "Requires <Profession>" from Wowhead tooltips (Dec 21: 321 crafts read, 73 items need a profession). Ring enchants
   count as Enchanting. The sim gates set bonuses (`MeetsProfession`) and explosives (Engineering) on the player's
@@ -70,8 +70,8 @@
   and Cleansed Vilebranch Medallion (Alliance quest) are the same trinket, and four winners wore both. Worked around by
   putting every item whose sources are all Alliance into the job's `exclude` and rerunning the six groups that held the
   Medallion (91 min). Fixed afterwards by the user's rule: `legal()` rejects a set
-  with both. Only this pair is covered; other Alliance-only quest items are still in the pool, and `references/base/*.siml`
-  still wear the Medallion (same stats).
+  with both. Since the move to Gnome (25 Dec), `eligible()` also
+  drops items that only the other faction's quests give, so no `exclude` list is needed for them.
 - Trap: the dev site on 8081 serves whatever `dist` was last built, so links can show an old sim after a sync. A build
   of the run's commit in a scratch clone takes about a minute; all 25 form links then matched within 0.14%.
 - verify-link.cjs opens only the first form and waits a fixed 100 s; the site settles in a few seconds when idle.
@@ -85,7 +85,7 @@
   (Demons), and Deathbringer went to 2 PPM, so the 22 Dec results for the other bosses predate three weapon changes.
 - Scores aren't comparable with 22 Dec's: the base SIML's consumables changed too.
 - Ranged is a tie: Boomstick, Javelin and Crystalstring Hornbow within about 1 DPS. So is Medallion against Rune (same
-  trinket for the other faction): report the Rune, the players here are Horde.
+  trinket for the other faction): report the Medallion, the standard is now Gnome (it was the Rune while runs were Undead).
 - The user's new SIML came with Instant main hand and Deadly off hand. The build uses Deadly/Instant, which also simmed
   about 3 DPS higher at 60, 120 and 300 s, so the base keeps that. The APL in it was the synced default, only with Start In
   Stealth on (as `aplVars` sets) and one Dirty Deeds check without its rank.

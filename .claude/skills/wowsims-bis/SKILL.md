@@ -21,7 +21,9 @@ Searches gear (items, random suffixes, enchants) per boss and writes `.siml` fil
   in jobs.py; Gnomish Battle Chicken 30, Arcanite Dragonling 60, Heart of the Scale 30, Six Demon Bag 30, the
   field transporters) is never picked, and ids 10725 and 16022 are also in the job's `exclude`. The harness stops
   if a result still holds one (the base setup's own gear can). Do not offer such items as alternatives or caveats.
-- **Horde, Undead**, as in the base SIMLs (the user's choice: faction parity, and run time). No Alliance pass.
+- **Alliance, Gnome**, as in the base SIMLs (the user's standard since 25 Dec 2026; it was Horde, Undead before). No Horde
+  pass. The harness takes the faction from the base SIML's race and drops the other faction's items, including rewards
+  only that faction's quests give. If the user supplies a SIML with another race, ask before running it.
 - **Any two professions.** Gear that needs a profession (a Bind on Pickup craft, or "Requires <Profession>" on the item,
   from `scripts/crafts.mjs`; ring enchants count as Enchanting) may be picked, as long as a set needs no more than two.
   Each set is simmed with the professions it needs, plus the setup's Engineering in a free slot, so a set that drops
@@ -31,7 +33,7 @@ Searches gear (items, random suffixes, enchants) per boss and writes `.siml` fil
   (a quest is done once). An item with no recorded source is allowed and flagged. Say so when a result wears two.
 - **Rune of the Guard Captain (19120) and Cleansed Vilebranch Medallion (270275) are never worn together**: they are the
   Horde and Alliance versions of one quest trinket, with the same stats. The harness rejects any set with both
-  (`legal()`). A set may still name either one; for the user's Horde Undead read the Medallion as the Rune.
+  (`legal()`), and a Gnome run can only pick the Medallion. Report the Medallion.
 - **Fight length stays the base SIML's 120 s** for every boss (the user's choice for now). Warcraft Logs kill times
   (`~/dev/wcl`, 9000 points/hour) are for cross-checks, not the encounter, unless the user changes this.
 - On Onyxia the flask is Flask of Supreme Power (Natural Precision is Hyjal and Barrow only).
@@ -144,7 +146,7 @@ If `perScenario` in a result is the same for every form, the set holds no family
 ## The search
 
 Pool from the site's gear picker data (`db.json`, not the leftover items): Phase 1, level 60, uncommon or better,
-Horde, cloth or leather, Rogue weapons, any profession (at most two per set, checked on every candidate). One broad screen per job keeps each slot's 90 strongest
+Alliance (the base SIML's faction), cloth or leather, Rogue weapons, any profession (at most two per set, checked on every candidate). One broad screen per job keeps each slot's 90 strongest
 plus every item with a conditional bonus. Then per group: single slots with enchants, weapon, ring and trinket
 pairs, every pair of slots, set-bonus mixes and pairs of sets, until a pass changes nothing. A change is kept only
 if it beats the current set by two paired standard errors on a seed the screen did not use. Winners are then tried
@@ -173,14 +175,14 @@ unobtainable (list them; the group JSON flags them). PvP-rank weapons can appear
 handbook's types are taken as given: the handbook marks Time-Lost Battalion's Winged tentative and EV-0323 shows
 Vaelorian takes no Winged bonus, so it is dropped (tell the user). Nythus himself is Plant (confirmed by the user), so he is run as
 Plant only. Multi-form bosses are weighted by Rogue damage share in Warcraft
-Logs, one SIML per form; the primary link is the highest-weight form. Phase 1 items only, Horde (Undead), any two
+Logs, one SIML per form; the primary link is the highest-weight form. Phase 1 items only, Alliance (Gnome), any two
 professions (name the pair each result uses; Bind on Pickup crafts need the player to have that profession). State the exclusion rule, Night, the commits used, and that a pull changed the database since
 the first run.
 
 ## Reporting
 
 Compare with the previous run when one exists (`~/wowsims-bis/bosses`, which used Dragonling and daytime and an older
-database commit): say which items changed and why the numbers moved (the rules, the new database, or noise).
+database commit; runs up to 25 Dec 2026 were Undead, so their DPS isn't comparable with a Gnome run's): say which items changed and why the numbers moved (the rules, the new database, or noise).
 Results stay in the run folder (`RESULTS.md`, group JSONs, SIMLs); the user has not decided how the handbook will show
 them, so do not edit the handbook with them. Give a table: boss, group, DPS, gain over the setup's gear, notable differences, and one link per form for
 multi-form bosses; write the full links to `RESULTS.md` in the run folder (they are very long). The site link of a

@@ -4,7 +4,7 @@ talents "00530311231251031-32030302020103-001"
 
 settings:
   name "Player"
-  race undead
+  race gnome
   profession1 engineering
   reaction_time 100ms
   distance_from_target 5
