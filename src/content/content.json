@@ -70,16 +70,16 @@
   "foreverOutlook": [],
   "races": [
     {
-      "name": "Undead",
-      "racials": "Life drain damage proc (15s ICD). Charm/Fear/Sleep removal CD.",
-      "grade": "S",
-      "note": "Consistent minor damage proc. CC removal may yield higher uptime in some encounters."
-    },
-    {
       "name": "Gnome",
       "racials": "2min reduced Energy cost CD (8s duration). Root/Snare removal & 3s immune CD. Reduced Engineering failure.",
       "grade": "S",
       "note": "Strong choice for short encounters. CC removal & immunity may yield higher uptime in some encounters. Improved Engineering could yield benefit with failure reduction."
+    },
+    {
+      "name": "Undead",
+      "racials": "Life drain damage proc (15s ICD). Charm/Fear/Sleep removal CD.",
+      "grade": "S",
+      "note": "Consistent minor damage proc. CC removal may yield higher uptime in some encounters."
     },
     {
       "name": "Night Elf",
@@ -2897,7 +2897,7 @@
   "changelog": [
     {
       "date": "Dec 25th, 2026",
-      "text": "Added a New Year theme with fireworks, stars, balloons and a golden party hat on the logo. It runs from December 26th to January 14th. The holiday theme now runs from December 1st to 25th each year. Each one is the default when it starts, until you change it with the theme button. Assassination Hemo Seal Fate now recommends Instant Poison on the main hand and Deadly Poison on the off hand. Repopulated the Raid BiS Performance and Race performance charts with fresh sims, and the Races note now says races are within about 1-3% of each other. Quel'Shalla, the Perfect Darkness is now the Best in Slot main hand for Subtlety Hemo Death Mark and Combat Venom, with Deathbringer as an alternative, and for every raid boss except Well of Sorrow, and Right Tusk of Umbrinoth is Best in Slot against Ravus and Darlissa and Umbrinoth, now that their proc rates are in WoWSims. Every boss's WoWSims link now has the current gear and consumables."
+      "text": "Added a New Year theme with fireworks, stars, balloons and a golden party hat on the logo. It runs from December 26th to January 14th. The holiday theme now runs from December 1st to 25th each year. Each one is the default when it starts, until you change it with the theme button. Assassination Hemo Seal Fate now recommends Instant Poison on the main hand and Deadly Poison on the off hand. Repopulated the Raid BiS Performance and Race performance charts with fresh sims, and the Races note now says races are within about 1-3% of each other. Quel'Shalla, the Perfect Darkness is now the Best in Slot main hand for Subtlety Hemo Death Mark and Combat Venom, with Deathbringer as an alternative, and for every raid boss except Well of Sorrow, and Right Tusk of Umbrinoth is Best in Slot against Ravus and Darlissa and Umbrinoth, now that their proc rates are in WoWSims. Every boss's WoWSims link now has the current gear and consumables. Gnome now leads the Racial meta, and the Race performance chart opens on Subtlety Hemo Death Mark. The Raid BiS Performance chart is now simulated as Gnome. Cleansed Vilebranch Medallion replaces Rune of the Guard Captain as Best in Slot for raid bosses. They are the same trinket, one from an Alliance quest and one from a Horde quest. Every boss's WoWSims link now uses a Gnome."
     },
     {
       "date": "Dec 23rd, 2026",

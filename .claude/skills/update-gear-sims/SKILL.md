@@ -12,7 +12,7 @@ The table (`src/components/sections/GearSims.tsx`, under Spec Meta on the End Ga
 
 `batch.csv`, one row per build × encounter length (`talents` = the WoWSims preset name, `talents_string`,
 `duration` in seconds, `dps`, `dps_margin_95`, `gear_set`, `settings` = the race). The current runs are
-**Undead** (the CSV tags it with the poison order, e.g. "Undead (DP/IP)", which the script strips), 1/2/3/5 minutes, no mob type, in Hyjal Summit with its raid-wide biome; the table intro in `gearSimsCopy` (`copy.ts`) says so,
+**Gnome** (the CSV tags it with the poison order, e.g. "Gnome (DP/IP)", which the script strips), 1/2/3/5 minutes, no mob type, in Hyjal Summit with its raid-wide biome; the table intro in `gearSimsCopy` (`copy.ts`) says so,
 so change it if the setup changes. From WSL the user's Downloads folder is
 `/mnt/c/Users/<name>/Downloads/` (`ls -d /mnt/c/Users/*/Downloads/*.csv`).
 

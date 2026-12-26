@@ -24,8 +24,7 @@ const royalSeal: Piece = {
 };
 const wildGodsFavor: Piece = { itemId: 278487, name: "Wild God's Favor", quality: 'epic', source: 'The Wild King (Hyjal Summit)' };
 const houndmastersRifle: Piece = { itemId: 11629, name: "Houndmaster's Rifle", quality: 'rare', source: 'Houndmaster Grebmar (Blackrock Depths)' };
-const rune = bisAlt.runeGuardCaptain;
-const { maelstrom } = bisTrinkets;
+const { maelstrom, vilebranchMedallion: medallion } = bisTrinkets;
 const heart = trinkets.heartOfWyrmthalak;
 
 const elementalSlayer = { enchant: 'Lesser Elemental Slayer', enchantSpellId: 13655 };
@@ -59,10 +58,10 @@ const gearFor = (b: BossGear): GearItem[] => {
 
 const abyssWrists: GearItem = { ...bisPieces.wrists, ...bisAlt.bandsOfTheAbyss };
 
-const humanoid = gearFor({ trinkets: [royalSeal, rune] });
+const humanoid = gearFor({ trinkets: [royalSeal, medallion] });
 const humanoidMaelstrom = gearFor({ trinkets: [royalSeal, maelstrom] });
 const beast = gearFor({ trinkets: [wildGodsFavor, maelstrom], ranged: houndmastersRifle });
-const dragonkin = gearFor({ trinkets: [maelstrom, rune], ranged: bisAlt.javelin });
+const dragonkin = gearFor({ trinkets: [maelstrom, medallion], ranged: bisAlt.javelin });
 const demon = gearFor({ trinkets: [bisTrinkets.rightTusk, maelstrom] });
 
 interface EncounterBis {
@@ -83,7 +82,7 @@ export const encounterBis: Record<string, EncounterBis | undefined> = {
   'Well of Sorrow': {
     spec: 'Mutilate Assassination',
     gear: gearFor({
-      trinkets: [maelstrom, rune],
+      trinkets: [maelstrom, medallion],
       neck: bisPieces.locket,
       mainHand: { slot: 'Main hand', ...bisWeapons.secarealas, ...elementalSlayer },
       offHand: weaponWith('Off hand', bisWeapons.felstriker, 'crusader'),
@@ -96,12 +95,12 @@ export const encounterBis: Record<string, EncounterBis | undefined> = {
   Umbrinoth: hemo(demon),
   // Hyjal Summit
   Bandalar: hemo(humanoid),
-  'Ancient of Decay': hemo(gearFor({ trinkets: [maelstrom, rune] })),
+  'Ancient of Decay': hemo(gearFor({ trinkets: [maelstrom, medallion] })),
   'Time-Lost Battalion': hemo(dragonkin),
-  'Sylvestris Dusksong': hemo(gearFor({ trinkets: [wildGodsFavor, rune], ranged: houndmastersRifle })),
-  'Old Gloomlurker': hemo(gearFor({ trinkets: [maelstrom, rune], offHand: { slot: 'Off hand', ...bisWeapons.leftClaw, ...elementalSlayer } })),
-  'Gharalis the Abyssal': hemo(gearFor({ trinkets: [sealOfTheDawn, rune], wrists: abyssWrists, ranged: wraithfangKnives })),
-  'Kathris the Haunted': hemo(gearFor({ trinkets: [sealOfTheDawn, rune], wrists: abyssWrists, ranged: wraithfangKnives })),
+  'Sylvestris Dusksong': hemo(gearFor({ trinkets: [wildGodsFavor, medallion], ranged: houndmastersRifle })),
+  'Old Gloomlurker': hemo(gearFor({ trinkets: [maelstrom, medallion], offHand: { slot: 'Off hand', ...bisWeapons.leftClaw, ...elementalSlayer } })),
+  'Gharalis the Abyssal': hemo(gearFor({ trinkets: [sealOfTheDawn, medallion], wrists: abyssWrists, ranged: wraithfangKnives })),
+  'Kathris the Haunted': hemo(gearFor({ trinkets: [sealOfTheDawn, medallion], wrists: abyssWrists, ranged: wraithfangKnives })),
   'Anara Chillwind': hemo(humanoid),
   'Elder Minderel': hemo(humanoid),
   'Tracker Stillwind': hemo(humanoid),

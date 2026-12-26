@@ -7,6 +7,8 @@ import { FilterPill } from '../ui/Pill';
 
 const copy = racesCopy.sims;
 const WOWSIMS = 'https://www.wowsims.com';
+/** The build the chart opens on. */
+const DEFAULT_BUILD = 'subtlety_hemo_death_mark';
 
 type Sims = typeof import('../../content/raceSims.json');
 type Tier = 'best' | 'close' | 'far';
@@ -75,7 +77,7 @@ function BuildPill({
 /** Every build × race × encounter length, as the % each race trails the best one. */
 export function RaceSims() {
   const { ref, data, failed } = useSims();
-  const [specId, setSpecId] = useState<string>('');
+  const [specId, setSpecId] = useState<string>(DEFAULT_BUILD);
   /** Whether this export came with simulation links (the CSV doesn't). */
   const linked = !!data?.specs.some((sp) =>
     Object.values(sp.sims).some((cells) => (cells as { link?: string }[]).some((c) => c.link)),

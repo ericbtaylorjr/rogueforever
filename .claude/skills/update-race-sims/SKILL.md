@@ -50,7 +50,7 @@ Downloads folder is `/mnt/c/Users/<name>/Downloads/` (find it with `ls -d /mnt/c
   merge into "Skyborne", keeping the better of the two (the JSON's numbers and link; for the CSV, the higher DPS).
   The script warns if they differ by more than the export allows (zero for JSON, the sims' combined 95% margin for
   CSV), since the merge then hides a real gap.
-- **Races are alphabetical**, top to bottom, and **builds are alphabetical** left to right (the filter pills).
+- **Races are alphabetical**, top to bottom, and **builds are alphabetical** left to right (the filter pills). The chart opens on Subtlety Hemo Death Mark (`DEFAULT_BUILD` in the component).
 - Only `pct` and (when the export has one) `link` are kept; a missing sim is `pct: null`; the best race in each duration has `pct` 0 and shows "BEST".
 - Colours (`tierOf` in the component): green for the best race and anything within 0.5% of it (`pct >= -0.5`; the best race itself says "BEST", the rest show their %), yellow up to 2% behind (`pct >= -2`), red past 2%. Keep the legend labels in `racesCopy.sims.legend` in step.
 - Links get the `https://www.wowsims.com` prefix in the component, and open in a new tab.

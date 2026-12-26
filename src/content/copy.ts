@@ -202,7 +202,7 @@ export const racesCopy = {
 export const gearSimsCopy = {
   title: 'Raid BiS Performance',
   intro:
-    "How far each build falls behind the best one in its Best in Slot gear, per encounter length. These are WoWSims results simulated as Undead with no mob type, in the Hyjal Summit zone with its raid-wide biome type active. This comparison only reflects single target damage, so it doesn't reflect the benefit of cleave via Blade Flurry or multi-dotting.",
+    "How far each build falls behind the best one in its Best in Slot gear, per encounter length. These are WoWSims results simulated as Gnome with no mob type, in the Hyjal Summit zone with its raid-wide biome type active. This comparison only reflects single target damage, so it doesn't reflect the benefit of cleave via Blade Flurry or multi-dotting.",
   buildHeader: 'Build',
   durationLabel: (m: number) => `${m} min`,
   best: 'BEST',
