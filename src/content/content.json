@@ -1157,6 +1157,12 @@
               "name": "Nightwarden Bindings",
               "quality": "epic",
               "slot": "Wrist"
+            },
+            {
+              "itemId": 278957,
+              "name": "Buriza-Do Kyanon",
+              "quality": "epic",
+              "slot": "Ranged"
             }
           ],
           "gear": [
@@ -1201,13 +1207,53 @@
           "name": "Umbrinoth",
           "mobType": "Demon, Winged",
           "biome": "Haunted, Cavernous or Underground, Wasteland, Stronghold and Cities",
-          "strategy": [],
+          "strategy": [
+            {
+              "heading": "Starting Phase",
+              "lines": [
+                "The tank pulls the boss to the north. Stay spread 5 yards on its back right leg.",
+                "Infernal Slash: the tank turns the boss to the raid, so help soak it.",
+                "Mark of Chaos: run to the right and drop it along the wall.",
+                "Use Dragonfire Potion and Goblin Sapper Charge on the imps at 10% with the raid."
+              ]
+            },
+            {
+              "heading": "65%",
+              "lines": [
+                "The tank brings the boss to the center of the room."
+              ]
+            },
+            {
+              "heading": "60%: Felguard",
+              "lines": [
+                "The Felguard is kited to melee. Crowd control and kill it once it is there."
+              ]
+            },
+            {
+              "heading": "40%: Felhunters",
+              "lines": [
+                "Felhunters spawn. Others handle them, so ignore them."
+              ]
+            },
+            {
+              "heading": "20%: All portals",
+              "lines": [
+                "All portals spawn. Others handle them, so ignore them and tunnel the boss."
+              ]
+            }
+          ],
           "drops": [
             {
               "itemId": 278948,
               "name": "Destructive Bindings",
               "quality": "epic",
               "slot": "Wrist"
+            },
+            {
+              "itemId": 280573,
+              "name": "Right Tusk of Umbrinoth",
+              "quality": "epic",
+              "slot": "Trinket"
             }
           ],
           "gear": [
@@ -2635,6 +2681,24 @@
               "name": "Wild God's Favor",
               "quality": "epic",
               "slot": "Trinket"
+            },
+            {
+              "itemId": 280209,
+              "name": "Gloves of Stolen Divinity",
+              "quality": "epic",
+              "slot": "Hands"
+            },
+            {
+              "itemId": 280212,
+              "name": "Band of Fallen Ambition",
+              "quality": "epic",
+              "slot": "Finger"
+            },
+            {
+              "itemId": 280207,
+              "name": "Amalgamation Splitter",
+              "quality": "epic",
+              "slot": "One-Hand"
             }
           ],
           "gear": [
@@ -2897,7 +2961,7 @@
   "changelog": [
     {
       "date": "Dec 26th, 2026",
-      "text": "Updated the stat weights for all six end game builds. Stat weights, Pre-raid BiS and Best in Slot lists, and each raid boss's Best in Slot gear now show when they were last updated. Flask of Natural Aggression replaces Flask of Natural Precision in Consumables and in the WoWSims link of every Barrow Deeps and Hyjal Summit boss. Onyxia's link now uses Flask of the Titans."
+      "text": "Updated the stat weights for all six end game builds. Stat weights, Pre-raid BiS and Best in Slot lists, and each raid boss's Best in Slot gear now show when they were last updated. Flask of Natural Aggression replaces Flask of Natural Precision in Consumables and in the WoWSims link of every Barrow Deeps and Hyjal Summit boss. Onyxia's link now uses Flask of the Titans. Added the Umbrinoth strategy. Added confirmed Rogue drops: Right Tusk of Umbrinoth (Umbrinoth), Buriza-Do Kyanon (Sonya Darkhallow), and Gloves of Stolen Divinity, Band of Fallen Ambition and Amalgamation Splitter (The Wild King)."
     },
     {
       "date": "Dec 25th, 2026",

@@ -729,6 +729,11 @@
     "icon": "inv_bracer_leather_raiddruidhyjalc60_d_01",
     "kind": "item"
   },
+  "item:278957": {
+    "id": 278957,
+    "icon": "inv_bow_2h_skybornec60_b_01",
+    "kind": "item"
+  },
   "item:278948": {
     "id": 278948,
     "icon": "inv_bracer_01",
@@ -997,6 +1002,21 @@
   "item:280879": {
     "id": 280879,
     "icon": "inv_robe_leather_raidroguehyjalc60_d_01",
+    "kind": "item"
+  },
+  "item:280209": {
+    "id": 280209,
+    "icon": "inv_gauntlets_25",
+    "kind": "item"
+  },
+  "item:280212": {
+    "id": 280212,
+    "icon": "inv_jewelry_ring_ahnqiraj_05",
+    "kind": "item"
+  },
+  "item:280207": {
+    "id": 280207,
+    "icon": "spell_fire_enchantweapon",
     "kind": "item"
   },
   "item:17075": {
@@ -1419,11 +1439,6 @@
     "icon": "inv_weapon_shortblade_16",
     "kind": "item"
   },
-  "item:280212": {
-    "id": 280212,
-    "icon": "inv_jewelry_ring_ahnqiraj_05",
-    "kind": "item"
-  },
   "item:272596": {
     "id": 272596,
     "icon": "inv_weapon_shortblade_13",
@@ -1432,11 +1447,6 @@
   "item:273930": {
     "id": 273930,
     "icon": "inv_shoulder_leather_raidroguehyjalc60_d_01",
-    "kind": "item"
-  },
-  "item:280209": {
-    "id": 280209,
-    "icon": "inv_gauntlets_25",
     "kind": "item"
   },
   "item:275981": {
