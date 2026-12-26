@@ -28,6 +28,19 @@
   Curse of Recklessness and Trueshot Aura: 0 in the sim.
 - Pressing everything 1 s late costs only 0.5%.
 
+## Do two buffs stack? Flask of Natural Aggression and Elixir of the Mongoose do (2026-12-26, WoWSims 38e7a8bce8)
+- Logs: 2,701 Rogue pulls in 585 reports started with both auras up, so neither removes the other. Over 249 Rogue raid nights (about 534,000
+  attacks), adding the flask with Mongoose up gave +2.6% crit (95% range 1.8 to 3.5). Adding Mongoose with the flask up gave +1.6% beyond its
+  Agility (0.0 to 3.2; few Rogues run the flask without it). Loss from having both: 0.0% (-1.6 to +1.5; no stacking would be -2). Placebo, Flask of the Titans: -0.2% (-0.8 to +0.4).
+- Sim, `sub.siml` in Hyjal: the flask adds exactly 2% crit with or without Mongoose, about 20 DPS (1264.0 neither, 1283.5 flask, 1303.6 Mongoose,
+  1323.3 both). With Mongoose, Precision is 7 DPS lower and Titans 20 lower. In Onyxia's Lair the flask gives no crit.
+- WoWSims' ruling R-0054 says only one 2% crit elixir counts (Mongoose, Grizzly, Owl, Sages, Whale), and that flasks stack with elixirs.
+- Method, for the next buff: `combatantinfo` has crit rating, not percent buffs, so measure crit rates. Take Rogues who had the buff on only some
+  pulls of one night (elixirs drop on death, flasks don't), and compare each with themselves: crits / attacks from the DamageDone table's
+  `critHitCount`, `hitCount` and `missCount`, less Agility x 0.0345 and crit rating / 14, with a fixed effect per boss and errors clustered by Rogue night.
+  Run a buff with no crit as a placebo. Leave out white hits of Rogues near the crit cap (few plain hits): added crit is wasted there.
+- Cost: about 3 points a report for `combatantinfo` and 1 per Rogue pull for damage tables. `filterExpression` returns no `combatantinfo`; use `sourceID`.
+
 ## Bosses
 - Time-Lost Battalion: a raid can stall for a minute or more between waves. Compare DPS before the stall, not the parse.
 - Elder Minderel and Onyxia: long stretches out of melee are normal; compare with the raid's DPS in the same seconds.
