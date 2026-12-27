@@ -337,12 +337,6 @@
       "note": "Increases your melee attack power by 35 and your size for 20 minutes. An easy-to-get stand-in when you skip the sweaty consumables."
     },
     {
-      "n": "Oil of Immolation",
-      "s": true,
-      "k": "Misc",
-      "note": "Deals 50 fire damage every 3 seconds to enemies within 5 yards for 15 seconds. Extra AoE damage on big pulls."
-    },
-    {
       "n": "Living Action Potion",
       "s": true,
       "k": "Potion",
@@ -2959,6 +2953,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "Dec 27th, 2026",
+      "text": "Removed Oil of Immolation from Consumables. We found that with slower weapons, using it resets the swing timer, which was a substantial DPS loss even when optimized. Deathbringer is now the Best in Slot main hand for Subtlety Hemo Death Mark and Combat Venom, with Quel'Shalla, the Perfect Darkness as an alternative."
+    },
     {
       "date": "Dec 26th, 2026",
       "text": "Updated the stat weights for all six end game builds. Stat weights, Pre-raid BiS and Best in Slot lists, and each raid boss's Best in Slot gear now show when they were last updated. Flask of Natural Aggression replaces Flask of Natural Precision in Consumables and in the WoWSims link of every Barrow Deeps and Hyjal Summit boss. Onyxia's link now uses Flask of the Titans. Added the Umbrinoth strategy. Added confirmed Rogue drops: Right Tusk of Umbrinoth (Umbrinoth), Buriza-Do Kyanon (Sonya Darkhallow), and Gloves of Stolen Divinity, Band of Fallen Ambition and Amalgamation Splitter (The Wild King)."

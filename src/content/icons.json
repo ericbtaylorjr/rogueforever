@@ -154,11 +154,6 @@
     "icon": "inv_potion_92",
     "kind": "item"
   },
-  "Oil of Immolation": {
-    "id": 8956,
-    "icon": "inv_potion_11",
-    "kind": "item"
-  },
   "Living Action Potion": {
     "id": 20008,
     "icon": "inv_potion_07",

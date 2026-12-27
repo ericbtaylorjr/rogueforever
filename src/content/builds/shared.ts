@@ -520,6 +520,8 @@ interface BestInSlot {
   /** Both hands carry Crusader. */
   mainHand: keyof typeof bisWeapons;
   offHand: keyof typeof bisWeapons;
+  /** A main hand alternative only this build lists, shown first. */
+  mainHandAlternative?: keyof typeof bisWeapons;
 }
 
 const bandalar = 'Bandalar, Summit Guardian (Hyjal Summit)';
@@ -638,6 +640,7 @@ export const bestInSlot = (b: BestInSlot): GearItem[] => {
     const alts = (bisAlternatives[item.slot] ?? [])
       .filter((r) => (!r.only || r.only.includes(b.build)) && (!r.not || !r.not.includes(b.build)) && !worn.has(r.item.itemId))
       .map((r) => r.item);
+    if (item.slot === 'Main hand' && b.mainHandAlternative) alts.unshift(bisWeapons[b.mainHandAlternative]);
     return alts.length ? { ...item, alternatives: alts } : item;
   });
 };
