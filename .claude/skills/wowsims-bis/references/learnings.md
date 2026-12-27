@@ -105,3 +105,12 @@
   120 s: +3.5 to +4.6 on Chillhowl, Khalith, Amethrax, Ancient of Decay, Old Gloomlurker and Nythus, +1.0 on Onyxia, and about
   -1.3 (se 0.6) on Gharalis (crocodile form) and Kathris, where it is ahead at 300 s (+2). Those bosses had this swap, not a
   full search.
+
+## 2026-12-27 Oil of Immolation removed; Deathbringer against Quel'Shalla (forever 98b4a38efc; a swap, not a search)
+- The user's rule: no Oil of Immolation anywhere. Taking it out cost 0 to 4 sim DPS on the Hemo bosses and about 8 on
+  Well of Sorrow (site sim; the APL stand-in used here showed 0 for Mutilate, so trust the site for that boss).
+- Same gear and consumables, only the main hand changed, 8 paired seeds of 12,500: Deathbringer wins 20 of 22 Hemo bosses by 7.5 to 10.3 DPS.
+  Quel'Shalla stays on Ravus and Darlissa and Umbrinoth (Demon, Right Tusk of Umbrinoth) by 1.7 (se 0.26). The site agreed on all 22.
+  This reverses the 25 Dec result above; the cause was not looked into. Multi-form bosses were simmed in their link's form only.
+- To edit a link, decode it (base64, zlib, IndividualSimSettings protobuf), change the field and encode it again. One 12,500 iteration sim takes about 7 s
+  on one core: run bosses in parallel.

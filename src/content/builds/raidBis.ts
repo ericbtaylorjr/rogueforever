@@ -31,7 +31,7 @@ const elementalSlayer = { enchant: 'Lesser Elemental Slayer', enchantSpellId: 13
 
 interface BossGear {
   trinkets: [Piece, Piece];
-  /** Defaults to Quel'Shalla, the Perfect Darkness with Crusader. */
+  /** Defaults to Deathbringer with Crusader. */
   mainHand?: GearItem;
   /** Defaults to Eskhandar's Left Claw with +15 Agility. */
   offHand?: GearItem;
@@ -50,7 +50,7 @@ const gearFor = (b: BossGear): GearItem[] => {
     { slot: 'Ring 2', ...bisRings.loop },
     { slot: 'Trinket 1', ...b.trinkets[0] },
     { slot: 'Trinket 2', ...b.trinkets[1] },
-    b.mainHand ?? weaponWith('Main hand', bisWeapons.quelshalla, 'crusader'),
+    b.mainHand ?? weaponWith('Main hand', bisWeapons.deathbringer, 'crusader'),
     b.offHand ?? weaponWith('Off hand', bisWeapons.leftClaw, 'agility'),
     { slot: 'Ranged', ...(b.ranged ?? bisAlt.hornbow) },
   ];
@@ -62,7 +62,7 @@ const humanoid = gearFor({ trinkets: [royalSeal, medallion] });
 const humanoidMaelstrom = gearFor({ trinkets: [royalSeal, maelstrom] });
 const beast = gearFor({ trinkets: [wildGodsFavor, maelstrom], ranged: houndmastersRifle });
 const dragonkin = gearFor({ trinkets: [maelstrom, medallion], ranged: bisAlt.javelin });
-const demon = gearFor({ trinkets: [bisTrinkets.rightTusk, maelstrom] });
+const demon = gearFor({ trinkets: [bisTrinkets.rightTusk, maelstrom], mainHand: weaponWith('Main hand', bisWeapons.quelshalla, 'crusader') });
 
 interface EncounterBis {
   spec: string;

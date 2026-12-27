@@ -22,7 +22,8 @@
 - Precision 3 with Lethality 1, the most common top talents: -0.2%, no real difference.
 - Flask of Natural Aggression +1.5%, Natural Precision +1.1%, Accuracy +0.6%, Titans 0. Ground Scorpok Assay 1.6%. Thistle Tea 1.5%. Juju Power over Greater Strength +0.2%.
 - Greater Arcane Elixir and Elixir of Fire Power: 0.
-- Oil of Immolation: the sim gives +1.2% (14 DPS), but 24 top Hyjal parses that used it got a median of 5 DPS, at best 24. Report the logs' number.
+- Oil of Immolation: never sim or recommend it (the user's rule, 27 Dec 2026). It resets the swing timer, a substantial DPS loss with slow weapons.
+  If a log shows it ("Fire Shield"), tell the Rogue to stop using it.
 - What losing each costs (baseline 1,193 with Battle Shout up): Sunder Armor 12.8%, Windfury Totem 8.4%, Strength of Earth with Grace of Air 6.4%,
   Battle Shout 3.9%, Faerie Fire 3.5%, a crit aura 2.3%, Gift of Arthas 1.5%, Curse of the Elements 0.8%. Hunter's Mark, both Judgements,
   Curse of Recklessness and Trueshot Aura: 0 in the sim.

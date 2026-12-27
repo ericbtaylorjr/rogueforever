@@ -49,6 +49,8 @@ Searches gear (items, random suffixes, enchants) per boss and writes `.siml` fil
 - **Same consumables in every base SIML and link** (the user's rule): when one changes, change `sub.siml`, `muti.siml` and
   every boss link. Poisons are the exception: Mutilate, and any build that takes the Venom talent, uses Instant Poison main
   hand and Deadly Poison off hand; the rest use Deadly main hand and Instant off hand. Onyxia's flask is the other.
+- **Never use Oil of Immolation** (item 8956; the user's rule, 27 Dec 2026): not in a base SIML, a link, a variant or advice. Using it
+  resets the swing timer, a substantial DPS loss with slow weapons that the sim doesn't show. If the user's new base SIML has it, remove it and say so.
 - Latest data: `bis.sh` runs `scripts/sync.sh` first. It fetches `origin/master` of the WoWSims checkout
   (`$FOREVER_REPO`, default `~/dev/forever`), stashes tracked local edits, fast-forwards, restores them, rebuilds the generated Go protobuf code (`make sim/core/proto/api.pb.go`; a stale one fails the build, as after a `db.proto` change), and stops
   if the checkout is off master or has edits under `sim/`, `proto/`, `assets/` or `ui/specs`. The sim code, the item

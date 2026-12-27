@@ -80,7 +80,6 @@ for n, i in ELIXIR.items():
 if 12451 not in extras:
     add('Juju Power for Greater Strength', patch=cons(elixirIds=[i for i in elixirs if i != 9206], extraIds=extras + [12451]))
 add('no Ground Scorpok Assay' if 8412 in extras else 'add Ground Scorpok Assay', patch=cons(extraIds=[i for i in extras if i != 8412] if 8412 in extras else extras + [8412]))
-add('add Oil of Immolation (logs show less: see learnings)', patch=cons(extraIds=extras + [8956]))
 add('no Thistle Tea', patch=cons(conjuredId=0))
 add('no Battle Shout', patch=buffs(battleShout=0))
 add('no Strength of Earth or Grace of Air', patch=buffs(strengthOfEarthTotem=0, graceOfAirTotem=0))
