@@ -58,8 +58,9 @@ const gearFor = (b: BossGear): GearItem[] => {
 
 const abyssWrists: GearItem = { ...bisPieces.wrists, ...bisAlt.bandsOfTheAbyss };
 
-const humanoid = gearFor({ trinkets: [royalSeal, medallion] });
-const humanoidMaelstrom = gearFor({ trinkets: [royalSeal, maelstrom] });
+const knucklebreaker = weaponWith('Main hand', bisAlt.knucklebreaker, 'crusader');
+const humanoid = gearFor({ trinkets: [royalSeal, medallion], mainHand: knucklebreaker });
+const humanoidMaelstrom = gearFor({ trinkets: [royalSeal, maelstrom], mainHand: knucklebreaker });
 const beast = gearFor({ trinkets: [wildGodsFavor, maelstrom], ranged: houndmastersRifle });
 const dragonkin = gearFor({ trinkets: [maelstrom, medallion], ranged: bisAlt.javelin });
 const demon = gearFor({ trinkets: [bisTrinkets.rightTusk, maelstrom], mainHand: weaponWith('Main hand', bisWeapons.quelshalla, 'crusader') });

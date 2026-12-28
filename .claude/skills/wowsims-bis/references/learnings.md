@@ -114,3 +114,11 @@
   This reverses the 25 Dec result above; the cause was not looked into. Multi-form bosses were simmed in their link's form only.
 - To edit a link, decode it (base64, zlib, IndividualSimSettings protobuf), change the field and encode it again. One 12,500 iteration sim takes about 7 s
   on one core: run bosses in parallel.
+
+## 2026-12-27 Deepscar Knucklebreaker against Deathbringer on every Humanoid boss (forever 98b4a38efc; a swap, not a search)
+- Same method as the Deathbringer test above. Knucklebreaker wins by 2.9 to 3.6 DPS (se 0.2-0.3, 8/8 seeds) on Elder Tangleclaw, Del'lynar
+  Songwood, Sonya Darkhallow, Bandalar, Anara Chillwind, Elder Minderel, Tracker Stillwind, Council of Thorns and The Wild King (all three
+  forms). The site sims agreed.
+- Deathbringer stays on Time-Lost Battalion (-8.8 weighted) and Sylvestris Dusksong (-8.5): Knucklebreaker's 42 attack power only counts
+  against Humanoids, and it loses 13-14 DPS on their other creatures or form. Time-Lost Battalion's link opens the Humanoid form, where it wins
+  by 3, so score every form (jobs.py `SPLITS`), not only the link's.
