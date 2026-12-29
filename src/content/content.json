@@ -2954,6 +2954,10 @@
   ],
   "changelog": [
     {
+      "date": "Dec 28th, 2026",
+      "text": "Added two Best in Slot alternatives: Premier Grand Marshal's Swiftblade in the off hand for every end game build except Assassination Mutilate, and Premier Grand Marshal's Handaxe in the main hand for Subtlety Hemo Death Mark, Combat Sinister Strike, Assassination Hemo Seal Fate and Combat Venom."
+    },
+    {
       "date": "Dec 27th, 2026",
       "text": "Removed Oil of Immolation from Consumables. We found that with slower weapons, using it resets the swing timer, which was a substantial DPS loss even when optimized. Deathbringer is now the Best in Slot main hand for Subtlety Hemo Death Mark and Combat Venom, with Quel'Shalla, the Perfect Darkness as an alternative. For raid bosses, Deathbringer replaces Quel'Shalla on most, Deepscar Knucklebreaker is now the main hand for nine Humanoid bosses (Elder Tangleclaw, Del'lynar Songwood, Sonya Darkhallow, Bandalar, Anara Chillwind, Elder Minderel, Tracker Stillwind, Council of Thorns and The Wild King), and Quel'Shalla stays for Ravus and Darlissa and Umbrinoth. Every boss's WoWSims link no longer uses Oil of Immolation."
     },

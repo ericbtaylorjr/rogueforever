@@ -1459,6 +1459,16 @@
     "icon": "inv_weapon_shortblade_26",
     "kind": "item"
   },
+  "item:272839": {
+    "id": 272839,
+    "icon": "inv_axe_24",
+    "kind": "item"
+  },
+  "item:272859": {
+    "id": 272859,
+    "icon": "inv_sword_05",
+    "kind": "item"
+  },
   "item:252428": {
     "id": 252428,
     "icon": "inv_belt_04",
