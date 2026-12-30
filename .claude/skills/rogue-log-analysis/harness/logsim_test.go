@@ -34,6 +34,7 @@ type logSimJob struct {
 	Seeds      int             `json:"seeds"`
 	Baseline   logSimVariant   `json:"baseline"`
 	Variants   []logSimVariant `json:"variants"`
+	Target     map[string]any  `json:"target"` // Fields set on every enemy (mobType, creatureFamily).
 }
 
 func mergeJSON(dst, src map[string]any) {
@@ -80,6 +81,11 @@ func TestLogSim(t *testing.T) {
 		all := map[string]any{}
 		json.Unmarshal(js, &all)
 		player := all["raid"].(map[string]any)["parties"].([]any)[0].(map[string]any)["players"].([]any)[0].(map[string]any)
+		if enc, ok := all["encounter"].(map[string]any); ok && len(j.Target) > 0 {
+			for _, x := range enc["targets"].([]any) {
+				mergeJSON(x.(map[string]any), j.Target)
+			}
+		}
 		text := string(compact)
 		vars := map[string]string{}
 		for _, v := range vs {
@@ -129,6 +135,16 @@ func TestLogSim(t *testing.T) {
 	setups = append(setups, j.Variants...)
 	type cell struct{ mean, sd float64 }
 	got := make([][]cell, len(setups))
+	// The baseline in full, for the audit's hit sizes and luck check (written when LOGSIM_OUT is set).
+	type action struct {
+		ID                                                            string
+		Tag                                                           int32
+		Casts, Hits, Crits, Ticks, CritTicks, Misses, Dodges, Glances float64
+		Damage, CritDamage                                            float64
+	}
+	actions := map[string]*action{}
+	hist := map[int32]int32{}
+	var mu sync.Mutex
 	var wg sync.WaitGroup
 	limit := make(chan struct{}, max(1, runtime.NumCPU()-4))
 	for i, v := range setups {
@@ -148,6 +164,34 @@ func TestLogSim(t *testing.T) {
 				}
 				d := res.RaidMetrics.Parties[0].Players[0].Dps
 				got[i][k] = cell{d.Avg, d.Stdev}
+				if i == 0 {
+					mu.Lock()
+					for b, n := range d.Hist {
+						hist[b] += n
+					}
+					n := float64(j.Iterations) * float64(j.Seeds)
+					for _, a := range res.RaidMetrics.Parties[0].Players[0].Actions {
+						key := fmt.Sprintf("%v/%d", a.Id.RawId, a.Id.Tag)
+						x := actions[key]
+						if x == nil {
+							x = &action{ID: fmt.Sprint(a.Id.RawId), Tag: a.Id.Tag}
+							actions[key] = x
+						}
+						for _, t := range a.Targets {
+							x.Casts += float64(t.Casts) / n
+							x.Hits += float64(t.Hits) / n
+							x.Crits += float64(t.Crits) / n
+							x.Ticks += float64(t.Ticks) / n
+							x.CritTicks += float64(t.CritTicks) / n
+							x.Misses += float64(t.Misses) / n
+							x.Dodges += float64(t.Dodges) / n
+							x.Glances += float64(t.Glances) / n
+							x.Damage += t.Damage / n
+							x.CritDamage += t.CritDamage / n // ticks included
+						}
+					}
+					mu.Unlock()
+				}
 				if k == 0 && i == 0 {
 					for _, a := range res.RaidMetrics.Parties[0].Players[0].Actions {
 						casts, dmg := int32(0), 0.0
@@ -174,8 +218,23 @@ func TestLogSim(t *testing.T) {
 	}
 	b, bse := mean(got[0])
 	fmt.Printf("SIM %-60s %8.1f\n", "baseline", b)
+	type row struct {
+		Name          string
+		DPS, Diff, SE float64
+	}
+	rows := []row{{Name: "baseline", DPS: b}}
 	for i := 1; i < len(setups); i++ {
 		m, se := mean(got[i])
 		fmt.Printf("SIM %-60s %8.1f %+7.1f (%+.1f%%) se %.1f\n", setups[i].Name, m, m-b, 100*(m-b)/b, math.Hypot(se, bse))
+		rows = append(rows, row{setups[i].Name, m, m - b, math.Hypot(se, bse)})
+	}
+	if out := os.Getenv("LOGSIM_OUT"); out != "" {
+		js, err := json.Marshal(map[string]any{"rows": rows, "actions": actions, "hist": hist})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(out, js, 0o644); err != nil {
+			t.Fatal(err)
+		}
 	}
 }
