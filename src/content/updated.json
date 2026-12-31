@@ -4,24 +4,24 @@
     "hash": "e7efc46222"
   },
   "prebis:assassination/mutilate": {
-    "updated": "2026-12-09T01:57:17.000Z",
-    "hash": "5f70fe7912"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "25f89bf124"
   },
   "bis:assassination/mutilate": {
-    "updated": "2026-12-21T16:59:55.000Z",
-    "hash": "03bd5e9024"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "88e16dc646"
   },
   "stats:assassination/hemo-seal-fate": {
     "updated": "2026-12-26T15:43:38.822Z",
     "hash": "22da62c4d8"
   },
   "prebis:assassination/hemo-seal-fate": {
-    "updated": "2026-12-06T17:06:48.000Z",
-    "hash": "5344b9bd2f"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "cafeeefbfa"
   },
   "bis:assassination/hemo-seal-fate": {
-    "updated": "2026-12-29T01:27:14.000Z",
-    "hash": "6c5b21dc2b"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "bc0a7e6862"
   },
   "stats:assassination/questing": {
     "updated": "2026-11-04T20:50:22.000Z",
@@ -36,36 +36,36 @@
     "hash": "02d4605c35"
   },
   "prebis:combat/venom": {
-    "updated": "2026-12-09T01:57:17.000Z",
-    "hash": "09adf085f5"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "26306a9ab8"
   },
   "bis:combat/venom": {
-    "updated": "2026-12-29T01:27:14.000Z",
-    "hash": "ea40a1a0b1"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "d3f9d9ba4f"
   },
   "stats:combat/sinister-strike": {
     "updated": "2026-12-26T15:43:38.822Z",
     "hash": "01a1eeafb7"
   },
   "prebis:combat/sinister-strike": {
-    "updated": "2026-12-09T01:57:17.000Z",
-    "hash": "d44d88cada"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "fa7b2a93ac"
   },
   "bis:combat/sinister-strike": {
-    "updated": "2026-12-29T01:27:14.000Z",
-    "hash": "aac360e7a2"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "9ca53ed682"
   },
   "stats:combat/backstab": {
     "updated": "2026-12-26T15:43:38.822Z",
     "hash": "9ba82fb222"
   },
   "prebis:combat/backstab": {
-    "updated": "2026-12-09T01:57:17.000Z",
-    "hash": "effe0c334e"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "e7e7b91df8"
   },
   "bis:combat/backstab": {
-    "updated": "2026-12-29T01:27:14.000Z",
-    "hash": "1b11d77c13"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "fc519c3b92"
   },
   "stats:combat/questing": {
     "updated": "2026-11-04T20:50:22.000Z",
@@ -80,12 +80,12 @@
     "hash": "c26813f1cf"
   },
   "prebis:subtlety/hemo-death-mark": {
-    "updated": "2026-12-08T15:35:47.000Z",
-    "hash": "2f55981a3b"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "f78598745b"
   },
   "bis:subtlety/hemo-death-mark": {
-    "updated": "2026-12-29T01:27:14.000Z",
-    "hash": "f1df05f782"
+    "updated": "2026-12-30T23:31:31.047Z",
+    "hash": "2dda2f4e68"
   },
   "stats:subtlety/questing": {
     "updated": "2026-11-04T20:50:22.000Z",

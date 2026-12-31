@@ -318,7 +318,7 @@ const preRaidShared: Record<string, GearItem> = {
   wrists: { slot: 'Wrists', itemId: 226830, name: 'Darkmantle Bracers', quality: 'rare', ...darkmantleSource, enchant: '+9 Agility', enchantSpellId: 1248599, alternatives: [shadowcraftBracers, bracersOfTheEclipse, deepfuryBracers] },
   hands: { slot: 'Hands', itemId: 21278, name: 'Stormshroud Gloves', quality: 'rare', source: 'Elemental Leatherworking (BoE)', enchant: '+10 Agility', enchantSpellId: 20012, alternatives: [devilsaurGauntlets, darkmantleGrips, shadowcraftGloves] },
   waist: { slot: 'Waist', itemId: 272395, name: "Assassin's Waistguard", quality: 'epic', source: 'Tarnished Undermine Reals', sourceLinks: [{ text: 'Tarnished Undermine Reals', href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real', wowhead: { kind: 'currency', id: 3469 } }], alternatives: [mightOfTheTimbermaw, defilersLeatherGirdle, highlandersLeatherGirdle, darkmantleBelt, shadowcraftBelt] },
-  feet: { slot: 'Feet', itemId: 226831, name: 'Darkmantle Footpads', quality: 'epic', ...darkmantleSource, enchant: 'Minor Speed', enchantSpellId: 13889, alternatives: [shadowcraftBoots, swiftwalkerBoots, mongooseBoots] },
+  feet: { slot: 'Feet', itemId: 226831, name: 'Darkmantle Footpads', quality: 'epic', ...darkmantleSource, enchant: 'Speed', enchantSpellId: 1328948, alternatives: [shadowcraftBoots, swiftwalkerBoots, mongooseBoots] },
   ring1: { slot: 'Ring 1', itemId: 19325, name: "Don Julio's Band", quality: 'epic', source: 'Alterac Valley exalted reputation' },
   ring2: { slot: 'Ring 2', itemId: 272408, name: "Cutthroat's Signet", quality: 'rare', source: 'Tarnished Undermine Reals', sourceLinks: [{ text: 'Tarnished Undermine Reals', href: 'https://www.wowhead.com/forever/currency=3469/tarnished-undermine-real', wowhead: { kind: 'currency', id: 3469 } }], alternatives: [blackstoneRing, tarnishedElvenRing] },
   ranged: { slot: 'Ranged', itemId: 2100, name: 'Precisely Calibrated Boomstick', quality: 'epic', source: 'BoE Drop', alternatives: [satyrsBow, deepJungleRifle, blackcrow] },
@@ -482,7 +482,7 @@ export const bisPieces = {
   hands: { slot: 'Hands', itemId: 280875, name: 'Grimstitch Gloves', quality: 'epic', source: 'Ravus and Darlissa (Barrow Deeps)', enchant: '+10 Agility', enchantSpellId: 20012 },
   waist: { slot: 'Waist', itemId: 278308, name: 'Moonsplitter Cord', quality: 'epic', source: 'Anara Chillwind (Hyjal Summit)' },
   legs: { slot: 'Legs', itemId: 280872, name: 'Grimstitch Pants', quality: 'epic', source: 'Sonya Darkhallow (Barrow Deeps)', enchant: '+8 Agility', enchantSpellId: 15401 },
-  feet: { slot: 'Feet', itemId: 280878, name: 'Grimstitch Boots', quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)', enchant: 'Minor Speed', enchantSpellId: 13889 },
+  feet: { slot: 'Feet', itemId: 280878, name: 'Grimstitch Boots', quality: 'epic', source: 'Tracker Stillwind (Hyjal Summit)', enchant: 'Speed', enchantSpellId: 1328948 },
 } as const satisfies Record<string, GearItem>;
 
 export const bisRings = {

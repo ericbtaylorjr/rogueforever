@@ -2954,6 +2954,10 @@
   ],
   "changelog": [
     {
+      "date": "Dec 30th, 2026",
+      "text": "Speed (8% movement speed) replaces Minor Speed as the boot enchant in Pre-raid BiS and Best in Slot for every end game build."
+    },
+    {
       "date": "Dec 28th, 2026",
       "text": "Added two Best in Slot alternatives: Premier Grand Marshal's Swiftblade in the off hand for every end game build except Assassination Mutilate, and Premier Grand Marshal's Handaxe in the main hand for Subtlety Hemo Death Mark, Combat Sinister Strike, Assassination Hemo Seal Fate and Combat Venom."
     },
