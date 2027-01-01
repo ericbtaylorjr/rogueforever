@@ -401,10 +401,10 @@ export const raidsCopy = {
   strategy: 'Rogue Strategy',
   drops: 'Rogue Drops',
   dropCols: { item: 'Item', slot: 'Slot' },
-  /** Title of the per-boss Best in Slot card (data: builds/raidBis.ts). */
+  /** Title of the per-boss Best in Slot card (data: raidGear.json). */
   bestSpec: (spec: string) => `Best Spec: ${spec}`,
-  bestSpecNote:
-    "This is the highest simulated configuration of gear for the top performing spec on this boss, based on a 2 minute kill time and considers the boss's mob types and biome types.",
+  bestSpecNote: (seconds: number, flask: string) =>
+    `This is the highest simulated configuration of gear for the top performing spec on this boss, based on a ${seconds % 60 ? `${seconds} second` : `${seconds / 60} minute`} kill time and ${flask}, and considers the boss's mob types and biome types.`,
   noteLabel: 'Note:',
   viewSim: 'View on WoWSims',
   /** Read by screen readers after "View on WoWSims". */

@@ -122,3 +122,17 @@
 - Deathbringer stays on Time-Lost Battalion (-8.8 weighted) and Sylvestris Dusksong (-8.5): Knucklebreaker's 42 attack power only counts
   against Humanoids, and it loses 13-14 DPS on their other creatures or form. Time-Lost Battalion's link opens the Humanoid form, where it wins
   by 3, so score every form (jobs.py `SPLITS`), not only the link's.
+
+## 2027-01-01 per-boss fight length, trinket search, flask comparison, Google Sheet (tested on forever 27016c4c45; no full run yet)
+- Before this, trinkets were trimmed and shortlisted from single swaps, and the trim ran on the first group only, at 120 s: an on-use
+  trinket that is best in a 60 s kill could be dropped before its boss came up.
+- The Sheet: a linked number stays a number only through the Sheets API (`textFormat.link`); rich text would turn it into text.
+- Timing at BIS_SCALE 0.3, 32 cores, 60 s bosses: 10 min of search and about 4 min of finals per group (two groups, 27 min). 23 groups: expect
+  5 to 6 hours. The four-minute finals are the trinket, flask and fight-length tables.
+- Test results (Anara Chillwind, Ravus and Darlissa, two groups only, so nothing tried other bosses' winners): Chained Essence of Eranikus takes a trinket slot at 60 s and
+  loses it by 90 s (-8 to the Medallion on Anara, -2.5 to Maelstrom on Ravus). It is a poison cloud around the wearer: check in a log that it hits the boss for
+  what the sim says before advising it. Natural Precision trailed Aggression by 4.6 and 2.5. The site matched a 60 s export within 0.1%.
+- Blackhand's Breadth pairs best with Natural Precision, since its crit overlaps with the critical strike flask: why trinkets and flask are searched together.
+- `wowsimcli` must be built with `--tags=with_db`, or every export "does not parse".
+- The Handbook's boss gear moved from hand-written pieces in raidBis.ts to raidGear.json, so a run can write it; all 23 bosses compared identical after the move.
+- Enchants: the database's `spellId` is the effect; the Handbook links the spell that applies it (`applySpellIds`).

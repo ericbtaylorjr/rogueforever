@@ -218,7 +218,7 @@ function EncounterPanel({ e, hue }: { e: Encounter; hue: string }) {
             )
           }
         >
-          <p className="mb-[12px] text-[12.5px] leading-[1.55] text-prose">{copy.bestSpecNote}</p>
+          <p className="mb-[12px] text-[12.5px] leading-[1.55] text-prose">{copy.bestSpecNote(best.seconds, best.flask)}</p>
           {best.note && (
             <div className="mb-[12px]">
               <Tip label={copy.noteLabel}>

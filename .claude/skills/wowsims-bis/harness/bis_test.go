@@ -4,7 +4,7 @@ package cmd
 
 // Per-boss BiS search of the wowsims-bis skill. It is compiled into the cmd package through `go test -overlay`, so the
 // repository never holds it. BIS_JOB names the job file (see SKILL.md). Only gear, and each scenario's zone, area
-// types, mob type, creature family and (where stated) flask, differ from the base setup.
+// types, mob type, creature family, fight length and (where stated) flask, differ from the base setup.
 
 import (
 	"bytes"
@@ -12,6 +12,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"io"
 	"math"
 	"os"
 	"runtime"
@@ -42,7 +43,14 @@ type jobScenario struct {
 }
 
 type jobGroup struct {
-	ID        string        `json:"id"`
+	ID string `json:"id"`
+	// Duration is the fight length in seconds, from the boss's fastest kill (killtimes.mjs).
+	Duration float64 `json:"duration"`
+	// Flasks are the names searched along with the gear; the first is the starting one. Empty keeps the scenario's.
+	Flasks []string `json:"flasks"`
+	// Handbook holds the encoded setups the Rogue Handbook shows for the group's bosses now. Their gear is a candidate, and
+	// stays unless the run finds better by more than noise.
+	Handbook  []string      `json:"handbook"`
 	Scenarios []jobScenario `json:"scenarios"`
 }
 
@@ -64,8 +72,11 @@ type job struct {
 
 const slotCount = 17
 
-// A gear set as one ItemSpec per slot.
-type gearSet [slotCount]proto.ItemSpec
+// flaskSlot holds the flask's consumable id after the gear, so the search treats it as one more slot; 0 is the setup's.
+const flaskSlot = slotCount
+
+// A gear set as one ItemSpec per slot, then the flask.
+type gearSet [slotCount + 1]proto.ItemSpec
 
 func toGear(e *proto.EquipmentSpec) gearSet {
 	var g gearSet
@@ -79,7 +90,7 @@ func toGear(e *proto.EquipmentSpec) gearSet {
 
 func (g *gearSet) spec() *proto.EquipmentSpec {
 	out := &proto.EquipmentSpec{}
-	for i := range g {
+	for i := range slotCount {
 		out.Items = append(out.Items, &proto.ItemSpec{Id: g[i].Id, RandomSuffix: g[i].RandomSuffix, Enchant: g[i].Enchant})
 	}
 	return out
@@ -105,6 +116,7 @@ type searcher struct {
 	log      *os.File
 	itemProf map[int32]proto.Profession
 	baseProf []proto.Profession // The setup's own professions, used for any slot the gear leaves free.
+	oneFlask bool               // Keep the current flask while searching.
 }
 
 type scored struct {
@@ -126,6 +138,10 @@ func (s *searcher) requests(group jobGroup) []*proto.RaidSimRequest {
 	for _, sc := range group.Scenarios {
 		r := googleProto.Clone(s.base).(*proto.RaidSimRequest)
 		enc := r.Encounter
+		if group.Duration < 30 {
+			s.t.Fatalf("%s: no fight length in the job", group.ID)
+		}
+		enc.Duration = group.Duration
 		enc.ZoneId = sc.Zone
 		enc.TimeOfDay = proto.AreaType_AreaTypeNight // Every run is at night, whatever the base setup says.
 		enc.AreaTypes = nil
@@ -156,6 +172,34 @@ func (s *searcher) requests(group jobGroup) []*proto.RaidSimRequest {
 		out = append(out, r)
 	}
 	return out
+}
+
+func (s *searcher) flasks(group jobGroup) []int32 {
+	var out []int32
+	for _, name := range group.Flasks {
+		out = append(out, s.consumable(name))
+	}
+	return out
+}
+
+// fit gives a gear set a flask the group allows: its own if listed, else the group's first, else the setup's.
+func (s *searcher) fit(group jobGroup, g gearSet) gearSet {
+	list := s.flasks(group)
+	if len(list) == 0 {
+		g[flaskSlot].Id = 0
+	} else if !slices.Contains(list, g[flaskSlot].Id) {
+		g[flaskSlot].Id = list[0]
+	}
+	return g
+}
+
+func (s *searcher) consumableName(id int32) string {
+	for _, c := range s.db.Consumables {
+		if c.Id == id {
+			return c.Name
+		}
+	}
+	return ""
 }
 
 func (s *searcher) consumable(name string) int32 {
@@ -193,6 +237,9 @@ func (s *searcher) eval(group jobGroup, reqs []*proto.RaidSimRequest, gears []ge
 					r := googleProto.Clone(req).(*proto.RaidSimRequest)
 					player := r.Raid.Parties[0].Players[0]
 					player.Equipment = list[i].spec()
+					if f := list[i][flaskSlot].Id; f != 0 {
+						player.Consumables.FlaskId = f
+					}
 					pair := s.professionPair(&list[i])
 					player.Profession1, player.Profession2 = pair[0], pair[1]
 					player.Prof1Rank, player.Prof2Rank = 0, 0 // 0 is the maximum skill.
@@ -246,7 +293,7 @@ func pairedDiff(a, b scored) (float64, float64) {
 func (s *searcher) legal(g *gearSet) bool {
 	seen := map[int32]int{}
 	cats := map[int32]int{}
-	for i := range g {
+	for i := range slotCount {
 		it := s.byID[g[i].Id]
 		if it == nil {
 			continue
@@ -298,7 +345,7 @@ func (s *searcher) professions(g *gearSet) []proto.Profession {
 			out = append(out, p)
 		}
 	}
-	for slot := range g {
+	for slot := range slotCount {
 		it := s.byID[g[slot].Id]
 		if it == nil {
 			continue
@@ -543,14 +590,18 @@ func (s *searcher) shortlist(group jobGroup, reqs []*proto.RaidSimRequest, cur g
 }
 
 // trim keeps each slot's strongest items against the first group, plus every item whose bonus depends on the target or
-// the place, so later passes and groups search a far smaller pool.
+// the place or that is used on demand (its worth changes with the fight length), so later passes and groups search a far
+// smaller pool. Trinkets are never trimmed: every group ranks all of them at its own fight length.
 func (s *searcher) trim(group jobGroup, reqs []*proto.RaidSimRequest, cur gearSet) {
 	for slot := range slotCount {
+		if slot == trinket1 || slot == trinket2 {
+			continue
+		}
 		var cands []gearSet
 		var keep []proto.ItemSpec
 		for i := range s.pool[slot] {
 			it := s.byID[s.pool[slot][i].Id]
-			if len(it.AreaTypes)+len(it.MobTypes)+len(it.CreatureFamilies) > 0 {
+			if conditional(it) || onUse(it) {
 				keep = append(keep, proto.ItemSpec{Id: it.Id, RandomSuffix: s.pool[slot][i].RandomSuffix})
 				continue
 			}
@@ -564,6 +615,52 @@ func (s *searcher) trim(group jobGroup, reqs []*proto.RaidSimRequest, cur gearSe
 		s.pool[slot] = keep
 		s.say("trimmed %s: %d", proto.ItemSlot(slot), len(keep))
 	}
+}
+
+const trinket1, trinket2 = int(proto.ItemSlot_ItemSlotTrinket1), int(proto.ItemSlot_ItemSlotTrinket2)
+
+func conditional(it *proto.UIItem) bool {
+	return len(it.AreaTypes)+len(it.MobTypes)+len(it.CreatureFamilies) > 0
+}
+
+func onUse(it *proto.UIItem) bool {
+	return slices.ContainsFunc(it.ItemEffects, func(e *proto.ItemEffect) bool { return e.GetOnUse() != nil })
+}
+
+// trinketPairs sims every pair of the group's strongest trinkets with every flask it allows, best first. Trinkets are
+// ranked here, per group, since an on-use effect is worth far more in a short fight and a bonus depends on the boss.
+// Two on-use trinkets can share a cooldown category, which only a pair shows.
+func (s *searcher) trinketPairs(group jobGroup, reqs []*proto.RaidSimRequest, cur gearSet, seed int64) []scored {
+	var singles []gearSet
+	for i := range s.pool[trinket1] {
+		for _, slot := range []int{trinket1, trinket2} {
+			singles = append(singles, s.with(cur, slot, &s.pool[trinket1][i]))
+		}
+	}
+	var list []int32
+	for _, r := range s.eval(group, reqs, singles, s.iters(2000), seed) {
+		for _, slot := range []int{trinket1, trinket2} {
+			// The slot that kept cur's trinket adds only cur's own pair, which belongs in the list too.
+			if id := r.gear[slot].Id; id != 0 && !slices.Contains(list, id) && len(list) < 60 {
+				list = append(list, id)
+			}
+		}
+	}
+	flasks := s.flasks(group)
+	if s.oneFlask || len(flasks) == 0 {
+		flasks = []int32{cur[flaskSlot].Id}
+	}
+	var pairs []gearSet
+	for i := range list {
+		for k := i; k < len(list); k++ {
+			for _, f := range flasks {
+				g := s.with(s.with(cur, trinket1, &proto.ItemSpec{Id: list[i]}), trinket2, &proto.ItemSpec{Id: list[k]})
+				g[flaskSlot].Id = f
+				pairs = append(pairs, g)
+			}
+		}
+	}
+	return s.eval(group, reqs, pairs, s.iters(800), seed+1)
 }
 
 // setCandidates: every way of wearing pieces of one set over cur.
@@ -648,7 +745,6 @@ func (s *searcher) sets(group jobGroup, reqs []*proto.RaidSimRequest, cur *gearS
 func (s *searcher) search(group jobGroup, reqs []*proto.RaidSimRequest, start gearSet, maxPass int) (gearSet, [slotCount][]proto.ItemSpec) {
 	const mh, oh = int(proto.ItemSlot_ItemSlotMainHand), int(proto.ItemSlot_ItemSlotOffHand)
 	f1, f2 := int(proto.ItemSlot_ItemSlotFinger1), int(proto.ItemSlot_ItemSlotFinger2)
-	t1, t2 := int(proto.ItemSlot_ItemSlotTrinket1), int(proto.ItemSlot_ItemSlotTrinket2)
 	cur := start
 	var short [slotCount][]proto.ItemSpec
 	for pass := 1; pass <= maxPass; pass++ {
@@ -656,6 +752,10 @@ func (s *searcher) search(group jobGroup, reqs []*proto.RaidSimRequest, start ge
 		changed := false
 		short = s.shortlist(group, reqs, cur, seed)
 		s.say(" pass %d shortlisted", pass)
+		trinkets := func(what string, seed int64) {
+			changed = s.improve(group, reqs, &cur, what, top(s.trinketPairs(group, reqs, cur, seed), 150), 5000, seed+2) || changed
+		}
+		trinkets("trinkets and flask", seed+50)
 
 		for slot := range slotCount {
 			var cands []gearSet
@@ -695,7 +795,7 @@ func (s *searcher) search(group jobGroup, reqs []*proto.RaidSimRequest, start ge
 		}
 		pairs("weapon pair", mh, oh, 16)
 		pairs("ring pair", f1, f2, 20)
-		pairs("trinket pair", t1, t2, 24)
+		trinkets("trinkets and flask, after the other slots", seed+60)
 
 		var cross []gearSet
 		for a := range slotCount {
@@ -724,25 +824,63 @@ type altRow struct {
 	SE   float64 `json:"se"`
 }
 
+type trinketRow struct {
+	Trinkets string  `json:"trinkets"`
+	Flask    string  `json:"flask"`
+	Diff     float64 `json:"diff"`
+	SE       float64 `json:"se"`
+}
+
+// One flask with the best gear found for it, and with the winner's gear unchanged.
+type flaskRow struct {
+	Flask    string   `json:"flask"`
+	Diff     float64  `json:"diff"`
+	SE       float64  `json:"se"`
+	SwapDiff float64  `json:"swapDiff"`
+	SwapSE   float64  `json:"swapSe"`
+	Changes  []string `json:"changes"` // Items that differ from the winner's.
+}
+
+type timingRow struct {
+	Trinket string  `json:"trinket"`
+	When    string  `json:"when"`
+	Diff    float64 `json:"diff"` // Against the rotation's own timing, with the first Death Mark (or Slice and Dice).
+	SE      float64 `json:"se"`
+}
+
 type groupResult struct {
-	ID           string              `json:"id"`
-	DPS          float64             `json:"dps"`
-	OriginalDPS  float64             `json:"originalDps"`
-	Gain         float64             `json:"gain"`
-	GainSE       float64             `json:"gainSe"`
-	PerScenario  map[string]float64  `json:"perScenario"`
-	Gear         []gearRow           `json:"gear"`
-	Alternatives map[string][]altRow `json:"alternatives"`
-	Links        map[string]string   `json:"links"`
-	Professions  []string            `json:"professions"` // The pair the result is simmed and exported with.
+	ID       string  `json:"id"`
+	Duration float64 `json:"duration"`
+	Flask    string  `json:"flask"`
+	// Each strong trinket's best pair, against the winner's; then the best pairs at other fight lengths.
+	Trinkets []trinketRow `json:"trinkets"`
+	// The gain over the handbook's present set for the boss, at this run's fight length; 0 when that set is kept.
+	HandbookGain  float64                 `json:"handbookGain"`
+	HandbookSE    float64                 `json:"handbookSe"`
+	HandbookKept  bool                    `json:"handbookKept"`
+	OtherLengths  map[string][]trinketRow `json:"otherLengths"`
+	Flasks        []flaskRow              `json:"flasks"`
+	TrinketTiming []timingRow             `json:"trinketTiming"`
+	DPS           float64                 `json:"dps"`
+	OriginalDPS   float64                 `json:"originalDps"`
+	Gain          float64                 `json:"gain"`
+	GainSE        float64                 `json:"gainSe"`
+	PerScenario   map[string]float64      `json:"perScenario"`
+	Gear          []gearRow               `json:"gear"`
+	Alternatives  map[string][]altRow     `json:"alternatives"`
+	Links         map[string]string       `json:"links"`
+	Professions   []string                `json:"professions"` // The pair the result is simmed and exported with.
 }
 
 type gearRow struct {
-	Slot    string   `json:"slot"`
-	ID      int32    `json:"id"`
-	Name    string   `json:"name"`
-	Enchant string   `json:"enchant"`
-	Flags   []string `json:"flags"`
+	Slot    string `json:"slot"`
+	ID      int32  `json:"id"`
+	Name    string `json:"name"`
+	Enchant string `json:"enchant"`
+	// Effect id and suffix, for the handbook's own names and enchant spells.
+	EnchantID int32    `json:"enchantId"`
+	Suffix    int32    `json:"suffix"`
+	Flags     []string `json:"flags"`
 }
 
 func (s *searcher) name(spec *proto.ItemSpec) string {
@@ -766,7 +904,7 @@ func (s *searcher) rows(g gearSet) []gearRow {
 		if it == nil {
 			continue
 		}
-		row := gearRow{Slot: strings.TrimPrefix(proto.ItemSlot(slot).String(), "ItemSlot"), ID: it.Id, Name: s.name(&g[slot])}
+		row := gearRow{Slot: strings.TrimPrefix(proto.ItemSlot(slot).String(), "ItemSlot"), ID: it.Id, Name: s.name(&g[slot]), EnchantID: g[slot].Enchant, Suffix: g[slot].RandomSuffix}
 		for _, e := range s.db.Enchants {
 			if e.EffectId == g[slot].Enchant && e.EffectId != 0 && rowFits(e, it) {
 				row.Enchant = e.Name
@@ -801,7 +939,11 @@ func (s *searcher) export(path string, req *proto.RaidSimRequest, g gearSet) str
 	pair := s.professionPair(&g)
 	f.Settings.Player.Profession1, f.Settings.Player.Profession2 = pair[0], pair[1]
 	f.Settings.Player.Consumables.FlaskId = req.Raid.Parties[0].Players[0].Consumables.FlaskId
+	if g[flaskSlot].Id != 0 {
+		f.Settings.Player.Consumables.FlaskId = g[flaskSlot].Id
+	}
 	enc := f.Settings.Encounter
+	enc.Duration = req.Encounter.Duration
 	enc.ZoneId, enc.AreaTypes = req.Encounter.ZoneId, slices.Clone(req.Encounter.AreaTypes)
 	enc.TimeOfDay = proto.AreaType_AreaTypeNight
 	for i, target := range enc.Targets {
@@ -824,10 +966,188 @@ func (s *searcher) export(path string, req *proto.RaidSimRequest, g gearSet) str
 	return linkBase() + "#" + base64.StdEncoding.EncodeToString(buf.Bytes())
 }
 
+// handbookSets reads the gear and flask out of the handbook's links. A set the rules no longer allow is left out.
+func (s *searcher) handbookSets(group jobGroup) []gearSet {
+	var out []gearSet
+	for _, text := range group.Handbook {
+		raw, err := base64.StdEncoding.DecodeString(text)
+		if err != nil {
+			s.t.Fatal(err)
+		}
+		r, err := zlib.NewReader(bytes.NewReader(raw))
+		if err != nil {
+			s.t.Fatal(err)
+		}
+		data, err := io.ReadAll(r)
+		if err != nil {
+			s.t.Fatal(err)
+		}
+		settings := &proto.IndividualSimSettings{}
+		if err := googleProto.Unmarshal(data, settings); err != nil {
+			s.t.Fatal(err)
+		}
+		g := toGear(settings.Player.Equipment)
+		g[flaskSlot].Id = settings.Player.Consumables.GetFlaskId()
+		g = s.fit(group, g)
+		ok := s.legal(&g)
+		for slot := range slotCount {
+			if it := s.byID[g[slot].Id]; g[slot].Id != 0 && (it == nil || !s.eligible(it)) {
+				ok = false
+			}
+		}
+		if ok {
+			out = append(out, g)
+		} else {
+			s.say("  a handbook set for %s breaks the rules, not used", group.ID)
+		}
+	}
+	return out
+}
+
+func find(list []scored, g gearSet) scored {
+	for _, r := range list {
+		if r.gear.key() == g.key() {
+			return r
+		}
+	}
+	return scored{}
+}
+
+// trinketReport fills the result's trinket, flask and timing tables. Nothing here changes the winner.
+func (s *searcher) trinketReport(group jobGroup, reqs []*proto.RaidSimRequest, best gearSet, byFlask map[int32]gearSet, out *groupResult) {
+	flaskOf := func(g gearSet) string {
+		if g[flaskSlot].Id != 0 {
+			return s.consumableName(g[flaskSlot].Id)
+		}
+		return s.consumableName(reqs[0].Raid.Parties[0].Players[0].Consumables.FlaskId)
+	}
+	out.Duration, out.Flask = group.Duration, flaskOf(best)
+	row := func(r, base scored) trinketRow {
+		diff, se := pairedDiff(r, base)
+		names := []string{s.name(&r.gear[trinket1]), s.name(&r.gear[trinket2])}
+		slices.Sort(names)
+		return trinketRow{strings.Join(names, " + "), flaskOf(r.gear), diff, se}
+	}
+
+	// Each trinket's best pair.
+	seen := map[int32]bool{}
+	var cands []gearSet
+	for _, r := range s.eval(group, reqs, top(s.trinketPairs(group, reqs, best, 7001), 400), s.iters(5000), 7003) {
+		a, b := r.gear[trinket1].Id, r.gear[trinket2].Id
+		if (!seen[a] || !seen[b]) && len(cands) < 15 {
+			cands = append(cands, r.gear)
+		}
+		seen[a], seen[b] = true, true
+	}
+	res := s.eval(group, reqs, append(cands, best), s.iters(20000), 7004)
+	base := find(res, best)
+	for _, r := range res {
+		if r.gear.key() != best.key() {
+			out.Trinkets = append(out.Trinkets, row(r, base))
+		}
+	}
+
+	// The same gear in a shorter and in longer fights: which trinkets to bring when the raid's kill is not the fastest.
+	out.OtherLengths = map[string][]trinketRow{}
+	for _, d := range []float64{group.Duration - 30, group.Duration + 30, group.Duration + 60} {
+		if d < 30 {
+			continue
+		}
+		other := group
+		other.Duration = d
+		rs := s.requests(other)
+		res := s.eval(other, rs, append(top(s.trinketPairs(other, rs, best, 7101), 12), best), s.iters(20000), 7104)
+		base := find(res, best)
+		var rows []trinketRow
+		for i := 0; i < len(res) && i < 3; i++ {
+			rows = append(rows, row(res[i], base))
+		}
+		out.OtherLengths[fmt.Sprint(d)] = rows
+	}
+
+	for _, f := range s.flasks(group) {
+		alt, swap := byFlask[f], best
+		swap[flaskSlot].Id = f
+		if f == best[flaskSlot].Id {
+			alt = best
+		}
+		alt[flaskSlot].Id = f
+		res := s.eval(group, reqs, []gearSet{best, alt, swap}, s.iters(50000), 7204)
+		base := find(res, best)
+		fr := flaskRow{Flask: s.consumableName(f)}
+		fr.Diff, fr.SE = pairedDiff(find(res, alt), base)
+		fr.SwapDiff, fr.SwapSE = pairedDiff(find(res, swap), base)
+		if fr.SwapDiff > fr.Diff { // The flask's own search found nothing better than the plain swap.
+			alt, fr.Diff, fr.SE = swap, fr.SwapDiff, fr.SwapSE
+		}
+		for slot := range slotCount {
+			if alt[slot].Id != best[slot].Id || alt[slot].RandomSuffix != best[slot].RandomSuffix {
+				fr.Changes = append(fr.Changes, s.name(&alt[slot]))
+			}
+		}
+		out.Flasks = append(out.Flasks, fr)
+	}
+
+	// When to press each on-use trinket. An APL row that names the item takes it from Autocast Other Cooldowns.
+	for _, slot := range []int{trinket1, trinket2} {
+		it := s.byID[best[slot].Id]
+		if it == nil || !onUse(it) {
+			continue
+		}
+		base := s.eval(group, reqs, []gearSet{best}, s.iters(20000), 7304)[0]
+		for _, at := range []int{0, 10, 20, 30, 45, 60} {
+			if float64(at) > group.Duration-10 {
+				break
+			}
+			cond := fmt.Sprintf(`{"cmp":{"op":"OpGe","lhs":{"currentTime":{}},"rhs":{"const":{"val":"%ds"}}}}`, at)
+			action := &proto.APLListItem{}
+			if err := protojson.Unmarshal([]byte(fmt.Sprintf(`{"action":{"condition":%s,"castSpell":{"spellId":{"itemId":%d}}}}`, cond, it.Id)), action); err != nil {
+				s.t.Fatal(err)
+			}
+			var rs []*proto.RaidSimRequest
+			for _, req := range reqs {
+				r := googleProto.Clone(req).(*proto.RaidSimRequest)
+				rot := r.Raid.Parties[0].Players[0].Rotation
+				rot.PriorityList = append([]*proto.APLListItem{action}, rot.PriorityList...)
+				rs = append(rs, r)
+			}
+			when := "on the pull"
+			if at > 0 {
+				when = fmt.Sprintf("held to %d s", at)
+			}
+			diff, se := pairedDiff(s.eval(group, rs, []gearSet{best}, s.iters(20000), 7304)[0], base)
+			out.TrinketTiming = append(out.TrinketTiming, timingRow{it.Name, when, diff, se})
+		}
+	}
+}
+
+// flaskSearch runs one more pass with each other flask held, since a flask can need other gear around it, and returns
+// the best set found for every flask. cur takes the winner.
+func (s *searcher) flaskSearch(group jobGroup, reqs []*proto.RaidSimRequest, cur *gearSet) map[int32]gearSet {
+	out := map[int32]gearSet{}
+	s.oneFlask = true
+	defer func() { s.oneFlask = false }()
+	for _, f := range s.flasks(group) {
+		g := *cur
+		if f != cur[flaskSlot].Id {
+			g[flaskSlot].Id = f
+			s.say(" with %s", s.consumableName(f))
+			g, _ = s.search(group, reqs, g, 1)
+		}
+		out[f] = g
+	}
+	var all []gearSet
+	for _, g := range out {
+		all = append(all, g)
+	}
+	s.improve(group, reqs, cur, "the other flask's own set", all, 0, 515151)
+	return out
+}
+
 // finish confirms the winner against the original setup gear on fresh seeds and lists each slot's runners-up.
 func (s *searcher) finish(group jobGroup, reqs []*proto.RaidSimRequest, best gearSet, short [slotCount][]proto.ItemSpec) groupResult {
-	for _, spec := range best { // The base setup's own gear may hold an item the rules leave out.
-		if it := s.byID[spec.Id]; it != nil && (slices.Contains(s.j.Exclude, it.Id) || s.longCooldown(it)) {
+	for slot := range slotCount { // The base setup's own gear may hold an item the rules leave out.
+		if it := s.byID[best[slot].Id]; it != nil && (slices.Contains(s.j.Exclude, it.Id) || s.longCooldown(it)) {
 			s.t.Fatalf("%s: the result holds %s, which the exclusion rules forbid", group.ID, it.Name)
 		}
 	}
@@ -840,7 +1160,7 @@ func (s *searcher) finish(group jobGroup, reqs []*proto.RaidSimRequest, best gea
 	var variance float64
 	const seeds = 4
 	for k := range seeds {
-		res := s.eval(group, reqs, []gearSet{best, s.original}, s.iters(50000), int64(900001+1000000*k))
+		res := s.eval(group, reqs, []gearSet{best, s.fit(group, s.original)}, s.iters(50000), int64(900001+1000000*k))
 		b, o := res[0], res[len(res)-1]
 		if b.gear.key() != best.key() {
 			b, o = o, b
@@ -988,15 +1308,18 @@ func TestBis(t *testing.T) {
 	// Each group starts from the previous winner, so only the first searches from the setup's gear.
 	bests := map[string]gearSet{}
 	shorts := map[string][slotCount][]proto.ItemSpec{}
+	byFlask := map[string]map[int32]gearSet{}
 	start := s.original
 	for _, group := range s.j.Groups {
 		began := time.Now()
 		s.say("== %s", group.ID)
 		reqs := s.requests(group)
+		start = s.fit(group, start)
 		if len(bests) == 0 {
 			s.trim(group, reqs, start)
 		}
 		best, short := s.search(group, reqs, start, s.j.MaxPass)
+		byFlask[group.ID] = s.flaskSearch(group, reqs, &best)
 		bests[group.ID], shorts[group.ID] = best, short
 		start = best
 		s.say("== %s done in %s", group.ID, time.Since(began).Round(time.Second))
@@ -1006,15 +1329,37 @@ func TestBis(t *testing.T) {
 	for _, group := range s.j.Groups {
 		reqs := s.requests(group)
 		best := bests[group.ID]
-		cands := []gearSet{s.original}
+		cands := []gearSet{s.fit(group, s.original)}
 		for _, other := range s.j.Groups {
-			cands = append(cands, bests[other.ID])
+			cands = append(cands, s.fit(group, bests[other.ID]))
 		}
+		handbook := s.handbookSets(group)
+		cands = append(cands, handbook...)
 		if s.improve(group, reqs, &best, group.ID+" takes another group's gear", cands, 0, 424242) {
 			again, short := s.search(group, reqs, best, 2)
 			bests[group.ID], shorts[group.ID] = again, short
 		}
+		// A tie keeps what the handbook shows: readers should see a change only when it is an upgrade.
+		var gain, gainSE float64
+		kept := false
+		if len(handbook) > 0 {
+			best := bests[group.ID]
+			res := s.eval(group, reqs, append(slices.Clone(handbook), best), s.iters(100000), 616161)
+			present := res[0]
+			for _, r := range res {
+				if slices.ContainsFunc(handbook, func(g gearSet) bool { return g.key() == r.gear.key() }) {
+					present = r
+					break
+				}
+			}
+			gain, gainSE = pairedDiff(find(res, best), present)
+			if present.gear.key() == best.key() || gain <= 2*gainSE || gain < 0.5 {
+				bests[group.ID], kept, gain = present.gear, true, 0
+			}
+		}
 		result := s.finish(group, reqs, bests[group.ID], shorts[group.ID])
+		result.HandbookGain, result.HandbookSE, result.HandbookKept = gain, gainSE, kept
+		s.trinketReport(group, reqs, bests[group.ID], byFlask[group.ID], &result)
 		// One file per creature or form: a setup holds one mob type and family.
 		result.Links = map[string]string{}
 		for k, sc := range group.Scenarios {
@@ -1022,7 +1367,7 @@ func TestBis(t *testing.T) {
 		}
 		js, _ := json.MarshalIndent(result, "", " ")
 		os.WriteFile(s.j.Out+"/"+group.ID+".json", js, 0o644)
-		s.say("RESULT %s dps=%.1f original=%.1f gain=%+.2f se=%.2f", group.ID, result.DPS, result.OriginalDPS, result.Gain, result.GainSE)
+		s.say("RESULT %s dps=%.1f original=%.1f gain=%+.2f se=%.2f duration=%.0f flask=%s", group.ID, result.DPS, result.OriginalDPS, result.Gain, result.GainSE, result.Duration, result.Flask)
 	}
 }
 

@@ -106,8 +106,10 @@ const levelingItems = Object.values(levelingJson.builds ?? {}).flat();
 const unlistedIcons = new Map(levelingItems.filter((i) => i.noWowhead && i.icon).map((i) => [i.itemId, i.icon]));
 // Raid drops and gear are listed in content.json.
 const raidItemIds = content.raids.flatMap((r) => r.encounters.flatMap((e) => [...e.drops, ...e.gear].map((i) => i.itemId)));
+// Best in Slot per raid boss, written by the wowsims-bis skill.
+const raidBisIds = Object.keys(JSON.parse(readFileSync(root('src/content/raidGear.json'), 'utf8')).items).map(Number);
 const gearIds = [
-  ...new Set([...raidItemIds, ...[...gearSrc.matchAll(/itemId: (\d+)/g)].map((m) => Number(m[1])), ...levelingItems.map((i) => i.itemId)]),
+  ...new Set([...raidItemIds, ...[...gearSrc.matchAll(/itemId: (\d+)/g)].map((m) => Number(m[1])), ...raidBisIds, ...levelingItems.map((i) => i.itemId)]),
 ];
 
 async function search(name, type) {

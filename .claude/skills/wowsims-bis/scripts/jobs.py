@@ -44,6 +44,11 @@ SPLITS = {
 DROPPED = {"Time-Lost Battalion": {"Winged"}}
 
 
+# Searched along with the gear: the critical strike flask and the expertise flask. Their bonus works in Hyjal Summit and
+# the Barrow Deeps only, so Onyxia keeps Flask of the Titans. The first is the starting one (the setup's own).
+FLASKS = ["Flask of Natural Aggression", "Flask of Natural Precision"]
+
+
 def scenarios(raid, boss):
     zone = ZONES[raid["name"]]
     areas = [AREAS[a.strip()] for a in boss["biome"].split(",")]
@@ -66,13 +71,18 @@ def scenarios(raid, boss):
             for label, w, m, f in split]
 
 
-def signature(scs):
-    return json.dumps([[s["weight"], sorted(s["areas"]), s["zone"], s["mob"], s["family"], s["flask"]] for s in scs])
+def signature(scs, duration, flasks):
+    return json.dumps([duration, flasks] + [[s["weight"], sorted(s["areas"]), s["zone"], s["mob"], s["family"], s["flask"]] for s in scs])
 
 
 def main():
     sub, muti, out = map(os.path.abspath, sys.argv[1:4])
     data = json.load(open(HANDBOOK))
+    kill_file = f"{out}/killtimes.json"
+    if not os.path.exists(kill_file):
+        sys.exit(f"No {kill_file}: run scripts/killtimes.mjs {out} first")
+    kills = json.load(open(kill_file))["kills"]
+    sims = json.load(open(os.path.join(os.path.dirname(HANDBOOK), "raidSims.json")))
     jobs = {"sub": {}, "muti": {}}
     bosses = []
     # Grouped by raid so each search starts from a neighbour's winner.
@@ -82,9 +92,18 @@ def main():
             # Nythus himself is Plant (confirmed by the user, Dec 2026), so there is no "without Plant" variant.
             variants = [(boss["name"], scenarios(raid, boss))]
             for name, scs in variants:
-                sig = signature(scs)
-                group = jobs[spec].setdefault(sig, {"id": f"{spec}{len(jobs[spec]) + 1:02d}", "scenarios": scs})
-                bosses.append({"raid": raid["name"], "boss": name, "spec": spec, "group": group["id"], "scenarios": scs})
+                if name not in kills:
+                    sys.exit(f"{name}: no kill time in {kill_file}")
+                duration = kills[name]["duration"]
+                flasks = [] if raid["name"] == "Onyxia's Lair" else FLASKS
+                sig = signature(scs, duration, flasks)
+                group = jobs[spec].setdefault(sig, {"id": f"{spec}{len(jobs[spec]) + 1:02d}", "duration": duration,
+                                                    "flasks": flasks, "handbook": [], "scenarios": scs})
+                # The handbook's present set for the boss: a candidate, and kept on a tie.
+                if name in sims and sims[name] not in group["handbook"]:
+                    group["handbook"].append(sims[name])
+                bosses.append({"raid": raid["name"], "boss": name, "spec": spec, "group": group["id"],
+                               "duration": duration, "fastest": kills[name]["fastest"], "scenarios": scs})
     os.makedirs(out, exist_ok=True)
     # crafts.mjs writes which items need a profession (Bind on Pickup crafts, "Requires <Profession>"); the harness
     # allows any two professions per gear set and sims each set with the pair it uses.
@@ -103,7 +122,7 @@ def main():
                   open(f"{out}/{spec}.job.json", "w"), indent=1)
     json.dump(bosses, open(f"{out}/bosses.json", "w"), indent=1)
     for b in bosses:
-        print(b["group"], b["boss"], "|", "; ".join(
+        print(b["group"], b["boss"], "|", f"{b['duration']} s (fastest {b['fastest']:.1f})", "|", "; ".join(
             f"{s['weight']:.2f} {s['mob']}/{s['family'] or '-'}" for s in b["scenarios"]), "|", ",".join(b["scenarios"][0]["areas"]))
     print(f"{len(bosses)} bosses, {len(jobs['sub'])} sub groups, {len(jobs['muti'])} muti groups")
 
