@@ -136,3 +136,12 @@
 - `wowsimcli` must be built with `--tags=with_db`, or every export "does not parse".
 - The Handbook's boss gear moved from hand-written pieces in raidBis.ts to raidGear.json, so a run can write it; all 23 bosses compared identical after the move.
 - Enchants: the database's `spellId` is the effect; the Handbook links the spell that applies it (`applySpellIds`).
+
+## 2027-01-01 first full run at per-boss fight lengths (forever ecea465565, BIS_SCALE 0.3, all 23 bosses, published)
+- It took 9 h 55 min, not 5 to 6: search 7 h 15 min (7 to 22 min a group, but The Wild King 53, Time-Lost Battalion 49, Sylvestris 29, Umbrinoth 60) and finals
+  2 h 40 min. Time grows with fight length times the number of forms.
+- 13 bosses kept the Handbook's set. The ten others won by 1.4 (Time-Lost Battalion) to 14.3 (Ravus and Darlissa). Most of the higher DPS on the Sheet is the
+  shorter fight, not gear: compare with `handbookGain`, never with the old numbers.
+- The Sheet's old Time-Lost Battalion number (1,395) was Vaelorian's form alone; the new one is the weighted mean of three forms (that form alone: 1,406).
+- Site against run: Onyxia, Ravus and Darlissa, Ancient of Decay, and one form of Time-Lost Battalion all within 0.1%.
+- Chained Essence of Eranikus won a slot at 60 s on Ravus and Darlissa and Ancient of Decay, still not checked against a log.

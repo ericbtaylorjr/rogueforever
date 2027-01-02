@@ -288,8 +288,13 @@ export const gear = {
     text: "This list is scanned and assessed from gear taken directly from the game client as it's discovered, then analyzed against the stat weights and EP values for each spec build. Items still encrypted in the client aren't included yet. As more items are discovered, this list will shift to recommend the best of what's confirmed as available.",
   },
   /** Shown above the Best in Slot list, rendered with <Tip>. */
-  bisTip:
-    'This gear is optimized for Hyjal Summit and its raid-wide biome. Always sim for the best combination per boss, which may increase your DPS depending on your gear and kill time.',
+  bisTip: {
+    before:
+      'This gear is optimized for Hyjal Summit and its raid-wide biome. Always sim for the best combination per boss, which may increase your DPS depending on your gear and kill time. For the Best in Slot gear on each boss, for its top performing spec, open that boss under ',
+    /** Jumps to the Raids section. */
+    link: 'Raids',
+    after: '.',
+  },
   cols: { slot: 'SLOT', item: 'ITEM', source: 'SOURCE', enchant: 'ENCHANT' },
   tableLabel: 'Gear by slot',
   alternatives: {

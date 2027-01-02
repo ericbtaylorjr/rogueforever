@@ -351,7 +351,7 @@ export function GearTable({ items, label }: { items: GearItem[]; label: string }
 
 /** Pre-raid BiS and BiS tabs for a level 60 build. A list with no items says it's coming. */
 function EndgameGear({ build }: { build: EndgameBuild }) {
-  const { gearSet: current, setGearSet } = useHandbook();
+  const { gearSet: current, setGearSet, jump } = useHandbook();
   const items = build.gear[current];
 
   return (
@@ -365,7 +365,22 @@ function EndgameGear({ build }: { build: EndgameBuild }) {
         />
       </div>
 
-      {current === 'bis' && !!items.length && <Tip>{copy.bisTip}</Tip>}
+      {current === 'bis' && !!items.length && (
+        <Tip>
+          {copy.bisTip.before}
+          <a
+            href="#raid"
+            onClick={(e) => {
+              e.preventDefault();
+              jump('raid');
+            }}
+            className="text-accent underline underline-offset-2"
+          >
+            {copy.bisTip.link}
+          </a>
+          {copy.bisTip.after}
+        </Tip>
+      )}
 
       {!items.length ? (
         <div

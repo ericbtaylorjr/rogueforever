@@ -1469,6 +1469,11 @@
     "icon": "inv_sword_05",
     "kind": "item"
   },
+  "item:10455": {
+    "id": 10455,
+    "icon": "inv_stone_03",
+    "kind": "item"
+  },
   "item:252428": {
     "id": 252428,
     "icon": "inv_belt_04",

@@ -2954,6 +2954,10 @@
   ],
   "changelog": [
     {
+      "date": "Jan 1st, 2027",
+      "text": "Raid boss Best in Slot gear is now simmed at each boss's fastest Warcraft Logs kill time, rounded to the nearest 30 seconds, instead of 2 minutes for every boss. Each boss lists its kill time and flask, and every WoWSims link is updated. New gear for Chillhowl, Khalith the Dreadspinner & Broodweaver Arrax, Ravus and Darlissa, Umbrinoth, Gharalis the Abyssal, Kathris the Haunted, Ancient of Decay, Time-Lost Battalion, Sylvestris Dusksong and Onyxia. Flask of Natural Precision is now the pick for Chillhowl and Ancient of Decay."
+    },
+    {
       "date": "Dec 30th, 2026",
       "text": "Speed (8% movement speed) replaces Minor Speed as the boot enchant in Pre-raid BiS and Best in Slot for every end game build."
     },
